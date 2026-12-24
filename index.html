@@ -131,7 +131,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <div><label for="ghtoken">깃허브 토큰</label><input id="ghtoken" type="password" autocomplete="off"></div>
 <div class="row"><button id="ghgo" class="go">연결하고 맞추기</button><button id="ghoff" hidden>동기화 끄기</button></div><p id="ghmsg" role="status"></p></div>
 <div class="stack"><h3>5. 백업</h3><p class="sub">기록은 이 브라우저 안에만 있습니다. 브라우저 데이터를 지우거나 컴퓨터를 바꾸기 전에 백업해 두세요.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">이 파일을 만든 때: 2026년 12월 25일 08시 11분</p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">이 파일을 만든 때: 2026년 12월 25일 08시 28분</p></div>
 <div class="stack"><h3>6. 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 </section></main>
@@ -4063,7 +4063,8 @@ function paintShapes() {
   paintGlyph(); B.el.querySelector('#ink')?.remove(); if (!W?.cur) return;
   const n = W.cur, study = quiet(n) || n.role === 'game' ? [] : (n.parent ? n.mv?.sh : W.sh) || [], mine = drawn.get(inkKey()) || [], all = [...study.filter(x => !mine.some(y => y.slice(1) === x.slice(1))), ...mine];
   const eng = E.on && E.cur === fenOf(n) ? engArrows().reverse() : []; if (!all.length && !pen && !eng.length) return;
-  B.el.insertAdjacentHTML('beforeend', `<svg id="ink" viewBox="0 0 8 8" aria-hidden="true">${eng.map(x => shapeSvg('P' + x.uci, false, x.k)).join('')}${all.map(x => shapeSvg(x)).join('')}${pen?.to ? shapeSvg(pen.c + pen.from + (pen.to === pen.from ? '' : pen.to), true) : ''}</svg>`);
+  const now = pen?.to && pen.to !== pen.from ? pen.from + pen.to : '', over = new Set([...all.map(x => x.slice(1)), now]); // 같은 칸을 잇는 화살표는 하나만: 내가 그은 것 > 연구 > 엔진
+  B.el.insertAdjacentHTML('beforeend', `<svg id="ink" viewBox="0 0 8 8" aria-hidden="true">${eng.filter(x => !over.has(x.uci.slice(0, 4))).map(x => shapeSvg('P' + x.uci, false, x.k)).join('')}${all.filter(x => x.slice(1) !== now).map(x => shapeSvg(x)).join('')}${pen?.to ? shapeSvg(pen.c + pen.from + (pen.to === pen.from ? '' : pen.to), true) : ''}</svg>`);
 }
 B.el.addEventListener('contextmenu', e => e.preventDefault());
 B.el.addEventListener('pointerdown', e => {
@@ -4956,10 +4957,10 @@ function chapterHit(st, c) { // null: 안 맞음, '': 이름이 맞음, 글: 맞
   for (const e of c.edges) { const x = S.fix.ed[e.k + '|' + e.s], t = x?.c ?? e.c; if (t && !x?.del && has(t)) return t; } return null;
 }
 const cutAt = t => { const i = Math.max(0, Math.max(...terms(sq).map(x => t.toLowerCase().indexOf(x.w))) - 25); return (i ? '…' : '') + t.slice(i, i + 90).replace(/\s+/g, ' ') + (t.length > i + 90 ? '…' : ''); };
-// 챕터 한 줄. bad: 실전에서 벗어난 횟수 + 연습에서 틀린 횟수
+// 챕터 한 줄. real: 실전에서 벗어난 횟수, drill: 연습에서 틀린 횟수
 function chapterInfo(x, c, i, j, miss) {
   const ks = [...new Set(c.edges.filter(e => e.m === c.side).map(e => e.k))], real = ks.reduce((a, k) => a + (miss.get(c.side + k) || 0), 0), drill = ks.reduce((a, k) => { const l = S.lines[c.side + k]; return a + (l ? l.w ?? l.bad : 0); }, 0);
-  return { x, c, i, j, real, drill, bad: real + drill, hit: chapterHit(x, c) };
+  return { x, c, i, j, real, drill, hit: chapterHit(x, c) };
 }
 function chapterRow({ x, c, i, j, real, drill, hit }, flat) {
   const [n, ok] = learned(c), key = c.edges.filter(e => e.m === c.side && (e.n === 1 || e.n === 3)).length, wrong = [real && `실전에서 ${real}번 벗어남`, drill && `연습에서 ${drill}번 틀림`].filter(Boolean).join(', ');
@@ -4969,13 +4970,13 @@ function studyList() {
   const miss = new Map(); for (const c of myCards) miss.set(c.side + c.k, c.occ.length);
   const all = S.studies.map((x, i) => x.chapters.map((c, j) => chapterInfo(x, c, i, j, miss)).filter(v => v.hit !== null)), rows = (l, flat) => `<div class="rows" style="padding:0">${l.map(v => chapterRow(v, flat)).join('')}</div>`;
   const none = `<div class="pan"><p>${S.studies.length ? '찾는 연구나 챕터가 없어요.' : '아직 가져온 연구가 없어요.'}</p></div>`;
-  if (S.cfg.stSort === 'bad') { // 연구를 나누지 않고 많이 틀린 챕터부터. 틀린 적 없는 챕터는 원래 순서로 뒤에
-    const l = all.flat().sort((a, b) => b.bad - a.bad); return l.length ? `<div class="pan sec">${rows(l, true)}</div>` : none;
+  if (S.cfg.stSort === 'bad') { // 연구를 나누지 않고 실전에서 많이 벗어난 챕터부터. 연습에서 틀린 횟수는 보지 않고, 횟수가 같으면 원래 순서
+    const l = all.flat().sort((a, b) => b.real - a.real); return l.length ? `<div class="pan sec">${rows(l, true)}</div>` : none;
   }
   return S.studies.map((x, i) => { const l = all[i]; return sq.trim() && !l.length ? '' : `<div class="pan sec"><div class="ph"><h3>${esc(x.name)}</h3>${pickBtn(l.filter(v => learned(v.c)[0]).map(v => chKey(x, v.c)), true)}</div>${rows(l)}</div>`; }).join('') || none;
 }
 function renderStudyPage() {
-  $('#v-study').innerHTML = `<div class="ph"><h2 style="margin-right:auto">내 연구 ${S.studies.length}개</h2>${S.studies.some(x => x.chapters.some(c => progKeys(c).length)) ? '<button data-pr="all">진행도 모두 리셋</button>' : ''}${S.studies.some(x => !x.id.startsWith('pgn:')) ? '<button data-h="refetch">연구 새로 받기</button>' : ''}<button data-h="setup">연구 추가, 백/흑 지정</button></div>${S.studies.length ? `<div class="tools"><input id="sq" type="search" placeholder="연구, 챕터, 코멘트 찾기" aria-label="연구, 챕터, 코멘트 찾기" value="${esc(sq)}">${sel('stsort', '정렬', S.cfg.stSort || 'own', [['own', '연구 순서대로'], ['bad', '많이 틀린 순']])}</div>` : ''}<div id="slist">${studyList()}</div>${fixHtml()}`;
+  $('#v-study').innerHTML = `<div class="ph"><h2 style="margin-right:auto">내 연구 ${S.studies.length}개</h2>${S.studies.some(x => x.chapters.some(c => progKeys(c).length)) ? '<button data-pr="all">진행도 모두 리셋</button>' : ''}${S.studies.some(x => !x.id.startsWith('pgn:')) ? '<button data-h="refetch">연구 새로 받기</button>' : ''}<button data-h="setup">연구 추가, 백/흑 지정</button></div>${S.studies.length ? `<div class="tools"><input id="sq" type="search" placeholder="연구, 챕터, 코멘트 찾기" aria-label="연구, 챕터, 코멘트 찾기" value="${esc(sq)}">${sel('stsort', '정렬', S.cfg.stSort || 'own', [['own', '연구 순서대로'], ['bad', '많이 벗어난 순']])}</div>` : ''}<div id="slist">${studyList()}</div>${fixHtml()}`;
 }
 $('#v-study').onchange = e => { if (e.target.id === 'stsort') { S.cfg.stSort = e.target.value; save('cfg'); $('#slist').innerHTML = studyList(); } };
 $('#v-study').oninput = e => { if (e.target.id === 'sq') { sq = e.target.value; $('#slist').innerHTML = studyList(); } };
@@ -5149,9 +5150,9 @@ async function cloudLoad() { // 다른 탭이 그사이 맞췄거나 기록이 �
   const m = await idbGet('ghm'), rr = await idbGet('ghr'); if (!CL.m) { CL.m = m || { dev: newId(), r: '', login: '', base: null, push: null, pend: [] }; if (m && rr !== m.r) CL.m.base = CL.m.push = null; }
   else if (m && m.r !== CL.m.r) { CL.m = { ...m, base: null, push: null }; }
 }
-function cloudSoon(ms = 6000) { clearTimeout(CL.timer); CL.timer = setTimeout(() => { CL.timer = 0; cloud(); }, ms); }
+function cloudSoon(ms = 6000) { clearTimeout(CL.timer); CL.since ||= Date.now(); CL.timer = setTimeout(() => { CL.timer = 0; cloud(); }, Math.max(0, Math.min(ms, ms > 3e4 ? ms : CL.since + 3e4 - Date.now()))); } // 쉬지 않고 풀어도 30초 안에는 맞춘다
 async function cloud(manual) {
-  if (demo || !S.cfg.gh) return; if (CL.busy) { CL.again = true; return; } CL.busy = true; clearTimeout(CL.timer); CL.timer = 0; if (manual) cmsg('기록을 맞추는 중'); let fin = false;
+  if (demo || !S.cfg.gh) return; if (CL.busy) { CL.again = true; return; } CL.busy = true; clearTimeout(CL.timer); CL.timer = CL.since = 0; if (manual) cmsg('기록을 맞추는 중'); let fin = false;
   const keepAll = more => { CL.m.r = newId(); const o = { ghm: CL.m, ghr: CL.m.r }; if (more) for (const k of [...SYPARTS, 'games']) o[k] = S[k]; return idbPut(o); };
   try {
     await cloudLoad(); if (!CL.ok) await ghReady(); const url = `/repos/${CL.m.login}/${REPO}/contents/record.json`;
