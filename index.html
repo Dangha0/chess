@@ -70,7 +70,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 #moves.all{grid-template-columns:42px 1fr 1fr;padding:0;font-size:16px;line-height:1.45}#moves.all .ix{background:var(--pan2);border-right:1px solid var(--line);align-self:stretch;padding:6px 0;font-size:14px}#moves.all .e{padding:6px 10px}
 #moves.all>.m{padding:6px 10px;border-radius:0;gap:0}#moves.all .m b{margin-left:1px}#moves.all .mid{color:#9a5a00;color:light-dark(#9a5a00,#e0a040)}
 #moves.all .int{grid-column:1/-1;background:var(--pan2);border-block:1px solid var(--line);padding:7px 10px;font-size:15px}#moves.all .int .m{display:inline;padding:1px 4px;font-size:15px;font-weight:500;border-radius:3px;white-space:nowrap}#moves.all .n{color:var(--sub);font-weight:400}
-.stgo{border:0;background:none;padding:2px 0;min-height:32px;color:var(--acc);font-weight:600;font-size:15px;text-align:left}.stgo:hover{text-decoration:underline}#moves.all .stgo{padding:0 2px}#moves.all .c{white-space:pre-line;color:var(--ink);margin:0 4px 0 2px}#moves.all .c.bad{color:var(--red);font-weight:600}#moves.all .c.sub{color:var(--sub)}#moves.all .cm{padding:1px 2px 3px}#moves.all .cm .c{display:block;margin:0 0 2px}
+.stgo{border:0;background:none;padding:2px 0;min-height:32px;color:var(--acc);font-weight:600;font-size:15px;text-align:left}.stgo:hover{text-decoration:underline}#note .rt{margin:2px 0}#note .rt .ok{font-weight:600;margin-right:4px}#moves.all .stgo{padding:0 2px}#moves.all .c{white-space:pre-line;color:var(--ink);margin:0 4px 0 2px}#moves.all .c.bad{color:var(--red);font-weight:600}#moves.all .c.ok{color:var(--ok);font-weight:600}#moves.all .c.sub{color:var(--sub)}#moves.all .cm{padding:1px 2px 3px}#moves.all .cm .c{display:block;margin:0 0 2px}
 #moves.all .vs{display:grid;gap:3px;margin:2px 0 0 4px}#moves.all .v{position:relative;padding-left:13px;border-left:2px solid #c4c0ba;border-left:2px solid light-dark(#c4c0ba,#57534d)}#moves.all .v::before{content:"";position:absolute;left:0;top:11px;width:9px;border-top:2px solid #c4c0ba;border-top:2px solid light-dark(#c4c0ba,#57534d)}
 #note{flex:none;min-height:92px;max-height:46%;overflow-y:auto;font-size:16px;line-height:1.55;padding:10px 14px;border-bottom:1px solid var(--line)}#note .memo{margin:0 0 6px}#note .nh{font-size:14px;font-weight:700;color:var(--acc);margin-bottom:1px}#note .real{font-size:15px}#note .memo+.real{border-top:1px solid var(--line);margin-top:8px;padding-top:7px}.gm{min-height:0;border:0;background:none;padding:0 2px;font-weight:500}.gm:first-of-type{color:var(--red)}.gm:hover{background:var(--pan2)}
 
@@ -132,7 +132,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <div><label for="ghtoken">깃허브 토큰</label><input id="ghtoken" type="password" autocomplete="off"></div>
 <div class="row"><button id="ghgo" class="go">연결하고 맞추기</button><button id="ghoff" hidden>동기화 끄기</button></div><p id="ghmsg" role="status"></p></div>
 <div class="stack"><h3>5. 백업</h3><p class="sub">기록은 이 브라우저 안에만 있습니다. 브라우저 데이터를 지우거나 컴퓨터를 바꾸기 전에 백업해 두세요.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">이 파일을 만든 때: <span id="build">2026년 12월 25일 10시 04분</span></p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">이 파일을 만든 때: <span id="build">2026년 12월 25일 10시 26분</span></p></div>
 <div class="stack"><h3>6. 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 </section></main>
@@ -4202,7 +4202,7 @@ addEventListener('keydown', e => {
 const quiet = n => W.D && !W.D.done && n === W.D.q; // 답하기 전에는 상대 수의 메모를 가린다
 // 기본: 지금 보는 수순만 백/흑 두 칸 표로. 메모가 있으면 점, 다른 수가 있으면 갈래 표시.
 // 기보에서 오른쪽 클릭: 그 수를 빨간색으로. 같은 자리의 같은 수면 어디서 보든 함께 칠해진다
-const markKey = n => (n.parent.k || (fenOf(n.parent), n.parent.k)) + '|' + n.s, autoRed = n => n.role === 'game' && (n.tag === '실전' || n.tag === '여기서 벗어남' || n.tag === '여기서 다시 벗어남');
+const markKey = n => (n.parent.k || (fenOf(n.parent), n.parent.k)) + '|' + n.s, autoRed = n => n.role === 'game' && (n.tag?.startsWith('실전') || n.tag === '여기서 벗어남' || n.tag === '여기서 다시 벗어남');
 const isRed = n => S.marks[markKey(n)] ?? autoRed(n), redCls = n => isRed(n) ? 'red' : '';
 function paintLine(el) {
   const path = []; for (let n = W.cur; n.parent; n = n.parent) path.unshift(n); let n = W.cur; while ((n = nextOf(n))) path.push(n);
@@ -4243,11 +4243,12 @@ function renderNote() {
   }
   // 실전에서 둔 수에만 띄운다. 연습하다 틀린 수나 판에서 직접 둬 본 수에는 띄우지 않는다
   if (n?.s && (n.role === 'game' || W.kind === 'game' && n.role !== 'try')) { fenOf(n); fenOf(n.parent); const o = offBook(W.r, W.side, n.parent.k, n.s, n.k, n.parent === W.root); if (o) { talk = o + talk; at = n.m?.to; key = n.id; } }
-  if (n?.back && !busy) { const b = `<p class="off ok">연구에 있는 자리로 돌아왔어요</p><p class="small sub">둔 순서는 달라도 같은 자리예요. 여기서부터 다시 연구와 비교합니다.</p>${stBtn(n)}`; talk = b + talk; h = b + h; at = n.m?.to; key = n.id; }
+  if (n?.back && (!busy || n === W.cur && n.role === 'game' && (D.hold || D.away))) { const b = `<p class="off ok">연구에 있는 자리로 돌아왔어요</p><p class="small sub">둔 순서는 달라도 같은 자리예요. 여기서부터 다시 연구와 비교합니다.</p>${stBtn(n)}`; talk = b + talk; h = b + h; at = n.m?.to; key = n.id; }
   // 실전에서는: 이 경기에서 둔 수순과, 같은 자리에서 내가 둔 수들
-  let g = ''; const gv = W.gv && W.q0.kids.find(k => k.role === 'game');
-  if (gv) { const l = []; for (let q = gv; q && l.length < 6; q = q.kids[0]) l.push(q); const o = W.o.g; g += `<p>이 경기: ${l.map((q, i) => { const p = q.ply - 1; return `<button class="gm" data-id="${q.id}">${p % 2 ? (i ? '' : `${(p >> 1) + 1}...`) : `${(p >> 1) + 1}.`}${esc(q.s)}</button>`; }).join(' ')} <span class="sub">(${o.r === 1 ? '승' : o.r === 0 ? '패' : '무'})</span></p>`; }
-  const mine = g; if (n?.s && turnOf(n) !== W.side) { fenOf(n); const a = played(W.side, n.parent.k), sum = a.reduce((t, v) => t + v[1], 0), good = answersAt(W.r, W.side, n.parent.k, S.cfg.strict).map(v => v.s); if (sum) g += `<p>이 자리(${((n.ply - 1) >> 1) + 1}수) ${sum}번 만남: ${a.slice(0, 4).map(([m, c]) => `<span class="${good.length ? (good.includes(m) ? 'ok' : 'bad') : ''}">${esc(m)}</span> ${c}번`).join(', ')}</p>`; }
+  let g = '', rt = ''; const gv = W.gv && W.q0.kids.find(k => k.role === 'game');
+  if (gv) { const l = []; for (let q = gv; q && l.length < 6; q = q.kids[0]) l.push(q); const o = W.o.g; g += `<p>이 경기: ${l.map((q, i) => { const p = q.ply - 1; return `<button class="gm" data-id="${q.id}">${p % 2 ? (i ? '' : `${(p >> 1) + 1}...`) : `${(p >> 1) + 1}.`}${esc(q.s)}</button>`; }).join(' ')} <span class="sub">(${o.r === 1 ? '승' : o.r === 0 ? '패' : '무'})</span></p>`;
+    const bk = []; for (let q = gv; q; q = q.kids[0]) if (q.back) bk.push(q); rt = bk.slice(0, 2).map(q => `<p class="rt"><span class="ok">${esc(num(q.s, q.ply - 1))}에서 연구로 돌아옴</span> ${stBtn(q)}</p>`).join(''); }
+  const mine = g; g += rt; if (n?.s && turnOf(n) !== W.side) { fenOf(n); const a = played(W.side, n.parent.k), sum = a.reduce((t, v) => t + v[1], 0), good = answersAt(W.r, W.side, n.parent.k, S.cfg.strict).map(v => v.s); if (sum) g += `<p>이 자리(${((n.ply - 1) >> 1) + 1}수) ${sum}번 만남: ${a.slice(0, 4).map(([m, c]) => `<span class="${good.length ? (good.includes(m) ? 'ok' : 'bad') : ''}">${esc(m)}</span> ${c}번`).join(', ')}</p>`; }
   if (g) h += `<div class="real"><p class="nh">실전에서는</p>${g}</div>`;
   const showQ = askRev() && !(D.hold && !D.memo) && (D.done || asking || W.cur === D.lastMine), qbar = showQ ? `<div class="qrev"><span class="small sub">방금 푼 문제: ${esc(D.lastT)}</span>${questionIn(D.lastK) ? '<span class="small ok">복습에 있음</span>' : '<button data-qrev>복습에 넣기</button>'}</div>` : '';
   $('#note').innerHTML = qbar + (h || `<p class="sub small">${busy ? '수를 맞히면 내 코멘트와 실전에서 둔 수가 나와요.' : '이 수에는 코멘트가 없어요.'}</p>`); $('#note').hidden = !!W.all || (!h && !qbar && (E.on || DB.on));
@@ -4283,7 +4284,7 @@ function studyAt(n) {
 const stBtn = n => { const l = studyAt(n); return l.length ? `<button class="stgo" data-st="${n.id}">${esc(l[0].name)}에서 보기 →</button>` : ''; };
 // 지금 보던 것은 그대로 두고 따로 연 연구에서 그 자리를 보여 준다. '돌아가기'나 뒤로 가기로 돌아온다
 function openStudyAt(n) {
-  if (!n || W.back) return; const l = studyAt(n), old = W, id = runId, at = n.k; note();
+  if (!n) return; const l = studyAt(n), old = W, id = runId, at = n.k; note();
   const D = W.D; if (D && !D.done) { holdOn(); if (D.q) { D.hint = 1; D.flaw = true; if (W.kind === 'card' && D.first && !W.graded) gradeCard(false); } }
   for (const c of l) { openChapter(c.si, c.ci, 'view'); const f = [...W.nodes.values()].filter(x => keyOf(fenOf(x)) === at), q = f.find(x => x.kids.length) || f[0]; if (!q) continue; W.back = { W: old, id }; W.all = true; go(q, { still: true }); renderBox(); return paintList(); }
   W = old; runId = id; go(W.cur, { still: true }); renderBox(); paintList(); toast('연구에서 그 자리를 찾지 못했어요.');
@@ -4560,7 +4561,13 @@ function viewAll() {
   W.D = null; expand(W.q0, W.r, W.side); if (W.kind === 'card') gameVar(); W.dirtyTree = true; go(W.kind === 'card' ? W.q0 : W.cur || W.root); renderBox(); paintList();
 }
 // 실전에서 둔 수순을 곁가지로 붙인다
-function gameVar() { if (W.gv) return; W.gv = true; const { o } = W; let n = add(W.q0, o.played, mvIn(rep, W.side, W.q0.k, o.played), 'game'); n.tag = '실전'; for (const s of o.g.m.slice(o.ply + 1, o.ply + 9)) n = add(n, s, undefined, 'game'); W.dirtyTree = true; }
+// 이 경기에서 연구로 돌아온 때(둔 수의 개수)
+function backsOf(g) { const l = new Set(); for (let x = res.get(g.u); x; x = x.next) { for (const o of x.outs || []) l.add(o.back); if (x.back) l.add(x.back); } return l; }
+function gameVar() {
+  if (W.gv) return; W.gv = true; const { o } = W, bk = backsOf(o.g), far = Math.max(o.ply + 9, Math.min(...[...bk].filter(b => b > o.ply), 1e9) % 1e9 || 0); let n = add(W.q0, o.played, mvIn(rep, W.side, W.q0.k, o.played), 'game'), p = o.ply + 1; n.tag = '실전';
+  const mark = () => { if (bk.has(p)) { fenOf(n); n.back = true; n.tag = n.tag ? n.tag + ', 연구로 돌아옴' : '연구로 돌아옴'; } }; mark();
+  for (const s of o.g.m.slice(o.ply + 1, far)) { n = add(n, s, undefined, 'game'); p++; mark(); } W.dirtyTree = true;
+}
 
 // ---------- 진행 속도 ----------
 // 기다리는 동안 기보를 넘기면 그대로 멈추고, '계속'을 누르면 이어진다
