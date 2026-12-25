@@ -132,7 +132,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <div><label for="ghtoken">깃허브 토큰</label><input id="ghtoken" type="password" autocomplete="off"></div>
 <div class="row"><button id="ghgo" class="go">연결하고 맞추기</button><button id="ghoff" hidden>동기화 끄기</button></div><p id="ghmsg" role="status"></p></div>
 <div class="stack"><h3>5. 백업</h3><p class="sub">기록은 이 브라우저 안에만 있습니다. 브라우저 데이터를 지우거나 컴퓨터를 바꾸기 전에 백업해 두세요.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">이 파일을 만든 때: <span id="build">2026년 12월 25일 10시 26분</span></p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">이 파일을 만든 때: <span id="build">2026년 12월 25일 10시 31분</span></p></div>
 <div class="stack"><h3>6. 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 </section></main>
@@ -4260,7 +4260,7 @@ function paintAll(el) {
   if (el._w === W && el._n === W.nodes.size) return; el._w = W; el._n = W.nodes.size;
   const no = (x, f) => { const p = x.ply - 1; return p % 2 ? (f ? `${(p >> 1) + 1}... ` : '') : `${(p >> 1) + 1}. `; };
   const btn = (x, pre = '') => { const g = x.role === 'game' ? '' : x.mv?.g || ''; return `<button class="m ${redCls(x)} ${x.role === 'game' ? '' : x.role === 'try' ? 'try' : ''}" data-id="${x.id}">${pre ? `<span class="n">${pre}</span>` : ''}${esc(x.s)}${g ? `<b class="${g === '!' || g === '!!' ? 'ok' : g === '!?' ? 'mid' : 'bad'}">${g}</b>` : ''}</button>`; };
-  const words = x => (x.tag ? `<span class="c ${x.back ? 'ok' : 'bad'}">${esc(x.tag)}</span>` : '') + (x.role === 'game' ? '' : (x.mv?.notes || []).map(t => `<span class="c">${esc(t.c)}</span>`).join('')) + (x.back ? stBtn(x) : '') + (x.trans && !x.kids.length ? '<span class="c sub">앞에 나온 자리와 같음</span>' : '');
+  const words = x => { const tag = (x.tag || '').replace(/(, )?연구로 돌아옴$/, ''); /* 돌아온 표시는 기보와 코멘트 칸에서만 */ return (tag ? `<span class="c bad">${esc(tag)}</span>` : '') + (x.role === 'game' ? '' : (x.mv?.notes || []).map(t => `<span class="c">${esc(t.c)}</span>`).join('')) + (x.trans && !x.kids.length ? '<span class="c sub">앞에 나온 자리와 같음</span>' : ''); };
   const side = x => { // 곁가지: 갈라질 때까지 이어 쓰고, 갈라지면 갈래마다 한 줄씩
     let h = '', n = x, f = true;
     for (;;) { h += btn(n, no(n, f)); const w = words(n); h += w; f = !!w; if (!n.kids.length) return h; if (n.kids.length > 1) return h + vars(n.kids); n = n.kids[0]; }
