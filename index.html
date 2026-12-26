@@ -155,7 +155,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <ul class="sub small" style="margin:0;padding-left:20px"><li>5번 동기화가 연결되어 있어야 합니다. 알림을 받을 기기마다 위 단추를 한 번씩 누르세요. 시간은 모든 기기가 같습니다.</li><li>깃허브가 붐비면 정한 시간보다 늦게 올 수 있어요.</li><li>PC는 크롬이 켜져 있을 때 뜹니다. 꺼져 있었다면 크롬을 켤 때 나와요.</li><li>아이폰과 아이패드는 홈 화면에 추가한 체화노트에서만 됩니다.</li></ul></div>
 <div class="stack"><h3>7. 백업</h3><p>기록을 파일 하나로 저장해 둡니다. 기록은 지금 쓰는 브라우저(또는 앱) 안에 있어서, 인터넷 사용 기록을 지우거나 앱을 삭제하면 함께 사라질 수 있어요. 가끔 백업해 두세요.</p>
 <p class="sub small">백업을 불러오면 이 기기의 기록이 백업 내용으로 바뀝니다. 5번 동기화를 켜 두었다면 바뀌지 않고 합쳐져요. 백업 파일에 토큰은 들어가지 않습니다.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 26일 20시 53분</span></p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 26일 21시 42분</span></p></div>
 <div class="stack"><h3>8. 내 연구를 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 </section></main>
@@ -4749,6 +4749,33 @@ function dbUrl(fen) {
   if (a) q.set('since', c.db === 'masters' ? a.slice(0, 4) : a); if (b) q.set('until', c.db === 'masters' ? b.slice(0, 4) : b);
   return `https://explorer.lichess.org/${c.db}?${q}`;
 }
+// ---------- 마스터스 통계 ----------
+// 1,279만 판에서 센 자리별 통계(5판 이상 나온 자리). stats-0.bin이 칸 목록이고, 자리를 볼 때마다 그 자리가 든 몇 KB만 받는다
+const ST = { ix: undefined, seen: new Map(), full: new Map() };
+let stP = null; const stIndex = () => stP ||= (async () => {
+  ST.ix = null; if (!/^http/.test(location.protocol)) return null;
+  try { const q = await fetch('stats-0.bin'); if (!q.ok) return null; const b = await q.arrayBuffer(), n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), l = new Uint16Array(b.slice(4 + n + (4 - n % 4) % 4)), at = new Uint32Array(l.length), f = new Uint8Array(l.length); let o = 0, k = 1; for (let i = 0; i < l.length; i++) { if (h.cut.includes(i)) { k++; o = 0; } at[i] = o; f[i] = k; o += l[i]; } ST.ix = { ...h, l, at, f }; } catch { stP = null; }
+  return ST.ix;
+})();
+async function stCell(i) {
+  if (ST.seen.has(i)) return ST.seen.get(i); const X = ST.ix, n = `stats-${X.f[i]}.bin`, a = X.at[i], z = a + X.l[i]; let b = ST.full.get(n)?.slice(a, z);
+  if (!b) { const q = await fetch(n, { headers: { Range: `bytes=${a}-${z - 1}` } }); if (!q.ok) throw Error('stats ' + q.status); b = await q.arrayBuffer(); if (q.status === 200) { ST.full.set(n, b); b = b.slice(a, z); } } // 일부만 주지 않는 곳이면 받은 파일을 그대로 쓴다
+  const u = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); if (ST.seen.size > 400) ST.seen.clear(); ST.seen.set(i, u); return u;
+}
+async function stQuery(fen) { // 리체스 DB와 같은 모양으로 돌려준다. 없는 자리면 null
+  if (!await stIndex()) return null; const [ha, hb] = msHash(fen), u = await stCell(ha >>> 18), hi = ha & 0x3ffff, lo = hb >>> 0; let o = 0; const vi = () => { let v = 0, m = 1, x; do { x = u[o++]; v += (x & 127) * m; m *= 128; } while (x > 127); return v; };
+  const n = vi(), H = []; let p = 0; for (let i = 0; i < n; i++) H.push(p += vi()); const v = new DataView(u.buffer, u.byteOffset); let at = -1; for (let i = 0; i < n; i++) if (H[i] === hi && v.getUint32(o + i * 4, true) === lo) at = i; if (at < 0) return null; o += n * 4;
+  const N = u.subarray(o, o + n); let mo = o + n, tot = 0, before = 0, skip = 0; for (let i = 0; i < n; i++) { const k = N[i] & 127; if (i < at) { before += k; skip += k * 3 + (N[i] > 127 ? 3 : 0); } tot += k; }
+  o = mo + tot * 2; for (let i = 0; i < skip; i++) vi(); const k = N[at] & 127, T = [0, 0, 0], ch = new Chess(fen), moves = [];
+  for (let j = 0; j < k; j++) { const q = msUci(v.getUint16(mo + (before + j) * 2, true)), r = [vi(), vi(), vi()]; r.forEach((x, i) => T[i] += x); try { const x = ch.move({ from: q.slice(0, 2), to: q.slice(2, 4), promotion: q[4] }); ch.undo(); moves.push({ uci: q, san: x.san, white: r[0], draws: r[1], black: r[2] }); } catch {} }
+  if (N[at] > 127) for (let i = 0; i < 3; i++) T[i] += vi(); return { white: T[0], draws: T[1], black: T[2], moves, st: true };
+}
+async function stLoad(url, fen) { // 통계는 큰 표본에서, 대표 경기와 오프닝 이름은 리체스 마스터스에서
+  const li = dbUrl(fen), put = d => { DB.seen.set(url, d); if (DB.seen.size > 300) DB.seen.delete(DB.seen.keys().next().value); if (DB.url === url) { DB.data = d; DB.err = ''; renderDb(); } };
+  let d = null; try { d = await stQuery(fen); } catch (e) { console.error(e); } if (d) put(d);
+  try { const q = await fetch(li); if (q.ok) { const x = await q.json(); if (!d) DB.seen.set(li, x); return put(d ? { ...d, topGames: x.topGames, opening: x.opening } : x); } if (!d && DB.url === url) { DB.err = q.status === 429 ? '요청이 너무 잦아 잠시 막혔어요. 1분쯤 뒤 다시 열어 주세요.' : `데이터베이스가 오류(${q.status})를 돌려줬어요.`; renderDb(); } }
+  catch { if (!d && DB.url === url) { DB.err = '데이터베이스에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.'; renderDb(); } }
+}
 async function dbLoad(url) {
   const li = S.cfg.dbs.db !== 'masters'; let err = '', d = null;
   if (li && !S.cfg.token) err = 'token';
@@ -4869,8 +4896,8 @@ $('#msset').onclick = async e => { if (e.target.id === 'msup') return msShare();
 function renderDb() {
   const X = $('#db'), B2 = $('#dbbtn'); B2.hidden = !(canEng() || DB.on) || !W?.cur; B2.textContent = 'DB'; B2.title = DB.on ? 'DB 끄기' : 'DB 켜기'; X.hidden = !DB.on; if (!DB.on || !W?.cur) return;
   if (!['masters', 'lichess'].includes(S.cfg.dbs.db)) S.cfg.dbs.db = 'lichess'; // 없앤 선수 DB를 쓰던 설정
-  const c = S.cfg.dbs, fen = fenOf(W.cur), pl = c.db === 'masters' && c.pl, url = pl ? 'ms' : dbUrl(fen), ply = W.cur.ply;
-  if (pl) { clearTimeout(DB.tm); DB.url = url; if (MS.key !== fen + pl) { MS.key = fen + pl; MS.more = 0; } if (MS.cur !== pl) { if (!MS.err || MS.last !== pl) { MS.last = pl; msLoad(); } } DB.err = MS.cur === pl ? '' : MS.err; DB.data = MS.cur === pl ? msQuery(fen) : null; } else if (DB.url !== url) { DB.url = url; DB.err = ''; DB.data = DB.seen.get(url) || null; clearTimeout(DB.tm); if (!DB.data) DB.tm = setTimeout(() => dbLoad(url), 250); }
+  const c = S.cfg.dbs, fen = fenOf(W.cur), pl = c.db === 'masters' && c.pl, big = c.db === 'masters' && !pl && ST.ix !== null && !c.since.masters && !c.until.masters, url = pl ? 'ms' : big ? 'st|' + fen : dbUrl(fen), ply = W.cur.ply;
+  if (pl) { clearTimeout(DB.tm); DB.url = url; if (MS.key !== fen + pl) { MS.key = fen + pl; MS.more = 0; } if (MS.cur !== pl) { if (!MS.err || MS.last !== pl) { MS.last = pl; msLoad(); } } DB.err = MS.cur === pl ? '' : MS.err; DB.data = MS.cur === pl ? msQuery(fen) : null; } else if (DB.url !== url) { DB.url = url; DB.err = ''; DB.data = DB.seen.get(url) || null; clearTimeout(DB.tm); if (!DB.data) DB.tm = setTimeout(() => big ? stLoad(url, fen) : dbLoad(url), big ? 60 : 250); }
   const nf = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : n.toLocaleString('ko-KR');
   const bar = (w, d, b) => { const t = w + d + b || 1; return `<div class="wdl" title="백 ${Math.round(w / t * 100)}%, 무 ${Math.round(d / t * 100)}%, 흑 ${Math.round(b / t * 100)}%">${[w, d, b].map(v => { const p = v / t * 100; return `<i style="width:${p}%">${p >= 14 ? Math.round(p) + '%' : ''}</i>`; }).join('')}</div>`; };
   let h = `<div class="dbh"><button data-db="masters" aria-pressed="${c.db === 'masters'}">마스터스</button><button data-db="lichess" aria-pressed="${c.db === 'lichess'}">리체스</button><button data-gear aria-pressed="${DB.gear}">설정</button></div>`;
@@ -4883,7 +4910,7 @@ function renderDb() {
   else if (!DB.data) h += '<p class="small sub dbm">불러오는 중</p>';
   else {
     const d = DB.data, t = d.white + d.draws + d.black;
-    h += t ? `${d.opening ? `<p class="small sub dbm">${esc(d.opening.eco)} ${esc(d.opening.name)}</p>` : ''}<table>${d.moves.map(m => { const n = m.white + m.draws + m.black; return `<tr data-s="${esc(m.san)}"><td><button>${ply % 2 ? '' : ''}${esc(m.san)}</button></td><td>${Math.round(n / t * 100)}%</td><td class="sub">${nf(n)}</td><td>${bar(m.white, m.draws, m.black)}</td></tr>`; }).join('')}<tr class="sum"><td>합계</td><td>100%</td><td class="sub">${nf(t)}</td><td>${bar(d.white, d.draws, d.black)}</td></tr></table>${gameTbl(d)}` : '<p class="small sub dbm">이 자리의 경기가 없어요.</p>';
+    h += t ? `${d.opening ? `<p class="small sub dbm">${esc(d.opening.eco)} ${esc(d.opening.name)}</p>` : ''}<table>${d.moves.map(m => { const n = m.white + m.draws + m.black; return `<tr data-s="${esc(m.san)}"><td><button>${ply % 2 ? '' : ''}${esc(m.san)}</button></td><td>${Math.round(n / t * 100)}%</td><td class="sub">${nf(n)}</td><td>${bar(m.white, m.draws, m.black)}</td></tr>`; }).join('')}<tr class="sum"><td>합계</td><td>100%</td><td class="sub">${nf(t)}</td><td>${bar(d.white, d.draws, d.black)}</td></tr></table>${gameTbl(d)}${c.db === 'masters' && !pl ? `<p class="small sub dbm">${d.st ? `통계: Lumbra's Gigabase ${Math.round(ST.ix.games / 1e4).toLocaleString('ko-KR')}만 판 (${esc(ST.ix.at)}, CC BY-NC 4.0)` : '통계: 리체스 마스터스'}</p>` : ''}` : '<p class="small sub dbm">이 자리의 경기가 없어요.</p>';
   }
   X.innerHTML = h;
 }

@@ -3,7 +3,7 @@ const C = 'chehwa-1', F = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-1
 addEventListener('install', e => { skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F))); });
 addEventListener('activate', e => e.waitUntil(clients.claim()));
 addEventListener('fetch', e => {
-  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || /(sw\.js|engine-\d\.bin)$/.test(u.pathname)) return; // 체스닷컴과 리체스는 건드리지 않는다
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || /(sw\.js|(engine|stats)-\d\.bin)$/.test(u.pathname)) return; // 체스닷컴과 리체스는 건드리지 않는다
   const nav = e.request.mode === 'navigate', key = nav ? './' : e.request;
   // 엔진이 코어를 여러 개 쓰려면 화면에 이 머리글이 있어야 한다
   const iso = r => { if (!nav || !r.ok) return r; const h = new Headers(r.headers); h.set('Cross-Origin-Opener-Policy', 'same-origin'); h.set('Cross-Origin-Embedder-Policy', 'require-corp'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h }); };
