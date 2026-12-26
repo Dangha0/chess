@@ -145,7 +145,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <div class="row"><button id="ghgo" class="go">연결하고 맞추기</button><button id="ghoff" hidden>동기화 끄기</button></div><p id="ghmsg" role="status"></p></div>
 <div class="stack"><h3>6. 백업</h3><p>기록을 파일 하나로 저장해 둡니다. 기록은 지금 쓰는 브라우저(또는 앱) 안에 있어서, 인터넷 사용 기록을 지우거나 앱을 삭제하면 함께 사라질 수 있어요. 가끔 백업해 두세요.</p>
 <p class="sub small">백업을 불러오면 이 기기의 기록이 백업 내용으로 바뀝니다. 5번 동기화를 켜 두었다면 바뀌지 않고 합쳐져요. 백업 파일에 토큰은 들어가지 않습니다.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 25일 12시 12분</span></p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 25일 12시 58분</span></p></div>
 <div class="stack"><h3>7. 내 연구를 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 </section></main>
@@ -4923,8 +4923,10 @@ function gameList() {
   const n = new Map(myCards.map(c => [c.id, c.occ.length])), k = g => { const a = res.get(g.u); return a.t === 'mine' && !a.ignored ? n.get(a.id) || 0 : 0; };
   return l.sort((a, b) => k(b) - k(a) || (res.get(a.u).id || '').localeCompare(res.get(b.u).id || '') || b.e - a.e);
 }
-// 한꺼번에 담을 때 같은 자리에서 틀린 경기는 한 판만
-function bulk(l) { const had = new Set(), o = []; for (const g of l) { const a = res.get(g.u), k = a.id || g.u; if (had.has(k)) continue; had.add(k); o.push(g.u); if (o.length === 30) break; } return o; }
+// 오늘 둔 경기 가운데 새로 담을 것. 이미 연습 목록에 있는 경기와 같은 자리에서 벗어난 경기, 복습에 있는 자리는 뺀다
+const spotOf = u => { const g = S.games[u], a = res.get(u); return !g || !a ? u : a.id || (a.t === 'opp' ? `${g.c}|${g.k[a.ply]}|${a.played}` : u); };
+const todays = l => { const t = midnight(Date.now()); return l.filter(g => g.e * 1000 >= t && ['mine', 'opp'].includes(res.get(g.u).t) && !(res.get(g.u).t === 'mine' && !cardOf(g))); };
+function bulk(l) { const had = new Set(picks().map(spotOf)), o = []; for (const g of todays(l)) { const k = spotOf(g.u); if (had.has(k) || inRev(k)) continue; had.add(k); o.push(g.u); } return o; }
 const gameRows = l => l.slice(0, lim).map(g => {
   const x = res.get(g.u), c = cardOf(g), p = x.t === 'mine' || x.t === 'opp' ? x.ply : x.t === 'done' ? x.ply : Math.min(10, g.m.length), b = new Chess(); let last = null; for (const m of g.m.slice(0, p)) last = b.move(m);
   const f = b.fen(), mv = x.t === 'mine' ? b.move(x.played) : x.t === 'opp' ? b.move(x.played) : last, a = x.t === 'mine' ? answersAt(rep, g.c, g.k[x.ply], S.cfg.strict) : [], no = (x.ply >> 1) + 1, rv = c && inRev(c.id);
@@ -4934,7 +4936,7 @@ const gameRows = l => l.slice(0, lim).map(g => {
     ${wentBack(x) ? `<p class="small">${backLine(x)}</p>` : ''}${studyLine(g)}<p class="small sub">${day(g.e)}, ${TC[g.tc] || esc(g.tc)}${g.ec || g.op ? ', ' + esc([g.ec, g.op].filter(Boolean).join(' ')) : ''} ${link(g.u, '체스닷컴')}</p></div>
     <div class="row act">${rv ? pickBtn([g.u]).replace('class="go"', 'class=""') : pickBtn([g.u])}<button data-game="${esc(g.u)}">기보 보기</button>${x.t === 'opp' ? `<button data-en="${esc(g.u)}">엔진과 DB</button>` : ''}${c ? `<button class="txt" data-ig="${esc(c.id)}" title="일부러 둔 수라면 이탈로 세지 않아요">제외</button>` : ''}</div></div>`; }).join('') || '<p class="sub" style="padding:20px 0">해당하는 경기가 없어요.</p>';
 const sel = (id, label, v, o) => `<select id="${id}" aria-label="${label}">${o.map(([k, t]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
-const bulkBtn = l => { const n = bulk(l).length; return n ? `<button class="go" data-all>${n}판 담기</button>` : ''; };
+const bulkBtn = l => { const n = bulk(l).length; return n ? `<button class="go" data-all title="이미 담은 것과 같은 자리, 복습에 있는 자리는 빼고 담아요">오늘 경기 ${n}판 담기</button>` : `<button disabled>${todays(l).length ? '오늘 경기 모두 담음' : '담을 오늘 경기 없음'}</button>`; };
 // 오늘(내 컴퓨터 날짜) 둔 경기 가운데 내가 벗어난 것. 같은 자리에서 틀린 경기는 하나로
 const todayGames = () => { const t = midnight(Date.now()), seen = new Set(); return myGames().filter(g => g.e * 1000 >= t && res.has(g.u)).sort((a, b) => b.e - a.e).filter(g => { const c = cardOf(g); return c && !seen.has(c.id) && seen.add(c.id); }).map(g => g.u); };
 function renderGames() {
@@ -4950,7 +4952,7 @@ function renderGames() {
 $('#v-games').onclick = e => {
   const d = e.target.closest('button')?.dataset; if (!d) return;
   if ('today' in d) { const l = todayGames(); return l.length ? startRev(l, true) : keep(renderGames); }
-  if (d.c) { gf = d.c; go2 = gf === 'many' ? 'many' : 'new'; lim = 60; } else if ('more' in d) lim += 60; else if (d.pk) setPick(d.pk.split('\n'), !d.on); else if ('all' in d) setPick(bulk(gameList()), true);
+  if (d.c) { gf = d.c; go2 = gf === 'many' ? 'many' : 'new'; lim = 60; } else if ('more' in d) lim += 60; else if (d.pk) setPick(d.pk.split('\n'), !d.on); else if ('all' in d) { const l = bulk(gameList()), skip = todays(gameList()).length - l.length; setPick(l, true); toast(`오늘 경기 ${l.length}판을 연습 목록에 담았어요.${skip ? ` 겹치는 ${skip}판은 뺐어요.` : ''}`, () => { setPick(l, false); if (view === 'games') keep(renderGames); }); }
   else if (d.ig) { const c = cards.find(x => x.id === d.ig); for (const o of c.occ) S.ignored[c.id + '|' + o.played] = o.g.m.slice(0, o.ply + 1).join(' '); save('ignored'); if (W?.c?.id === c.id) W = null; recalc(); }
   else if (d.un) { delete S.ignored[d.un]; save('ignored'); recalc(); } else return act(d);
   keep(renderGames);
