@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 체화노트 (Chehwa Note)  (c) 2026 Dangha0.  만든이 Dangha0.  무단 복제 및 배포 금지. -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>체화노트</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="체화노트"><meta name="format-detection" content="telephone=no"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#262421" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -155,10 +156,10 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <ul class="sub small" style="margin:0;padding-left:20px"><li>5번 동기화가 연결되어 있어야 합니다. 알림을 받을 기기마다 위 단추를 한 번씩 누르세요. 시간은 모든 기기가 같습니다.</li><li>깃허브가 붐비면 정한 시간보다 늦게 올 수 있어요.</li><li>PC는 크롬이 켜져 있을 때 뜹니다. 꺼져 있었다면 크롬을 켤 때 나와요.</li><li>아이폰과 아이패드는 홈 화면에 추가한 체화노트에서만 됩니다.</li></ul></div>
 <div class="stack"><h3>7. 백업</h3><p>기록을 파일 하나로 저장해 둡니다. 기록은 지금 쓰는 브라우저(또는 앱) 안에 있어서, 인터넷 사용 기록을 지우거나 앱을 삭제하면 함께 사라질 수 있어요. 가끔 백업해 두세요.</p>
 <p class="sub small">백업을 불러오면 이 기기의 기록이 백업 내용으로 바뀝니다. 5번 동기화를 켜 두었다면 바뀌지 않고 합쳐져요. 백업 파일에 토큰은 들어가지 않습니다.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 26일 21시 42분</span></p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 26일 22시 58분</span></p></div>
 <div class="stack"><h3>8. 내 연구를 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
-</section></main>
+<p class="sub small" style="text-align:center;padding-top:18px">체화노트 · 만든이 <b>Dangha0</b> · 2026 · 무단 복제 금지</p></section></main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="p-wk" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.000000, 5.000000)" stroke="#000000" stroke-width="1.5">
         <line x1="15" y1="4.96764706" x2="15" y2="0" />
         <line x1="12.8571429" y1="1.76470588" x2="17.1428571" y2="1.76470588" />
@@ -4856,8 +4857,18 @@ function msOpen(g, at) { // 고른 경기를 분석 보드에 첫 수부터 연�
   const G = MS.d, me = S.cfg.dbs.pl, op = G.names[G.op[g]], w = g < G.nw, c = new Chess(), l = []; for (let i = G.at[g]; G.mv[i] !== 65535; i++) { const u = msUci(G.mv[i]); try { l.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } }
   FREE = null; openFree(true, true); W.side = w ? 'w' : 'b'; W.title = `${w ? me : op} 대 ${w ? op : me}, ${[G.y[g] || '', ['1-0', '½-½', '0-1'][G.res[g]]].filter(Boolean).join(', ')}`; let n = W.root, cur = n; for (const x of l) { n = tryAdd(n, x); if (n.ply === at) cur = n; } freeMv(); FREE = W; DB.on = true; go(cur, { still: true }); renderBox(); paintList(); rpOpen();
 }
-// 선수 찾기: 영어 성이나 이름, 한글(초성도)로
-const msFind = q => { const t = q.trim().toLowerCase(), k = jamoAll(t); return !t ? MS.ix.p.filter(p => p[1]).sort((a, b) => b[6] - a[6]).slice(0, 8) : MS.ix.p.map(p => { const n = p[0].toLowerCase(), f = n.split(', '); return [n.startsWith(t) ? 0 : f[1]?.startsWith(t) || n.replace(', ', ' ').includes(t) || (f[1] + ' ' + f[0]).startsWith(t) ? 1 : p[1] && p[1].split(' ').concat(p[1]).some(x => jamoAll(x).startsWith(k) || cho(x).startsWith(t)) ? 0 : 9, p]; }).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || b[1][2] - a[1][2]).slice(0, 8).map(x => x[1]); };
+// 선수 찾기: 영어 성·이름, 한글 성·이름(초성도)으로. 성과 이름을 순서 상관없이, 따로 또는 같이 쳐도 된다
+// 한글 이름에 성만 있는 선수가 많아, 유명한 선수의 한글 이름을 여기에 더 적어 둔다
+const KGIV = { 'Carlsen, Magnus': '매그너스', 'Caruana, Fabiano': '파비아노', 'Ding, Liren': '리런', 'Nepomniachtchi, Ian': '이안', 'Karpov, Anatoly': '아나톨리', 'Kasparov, Garry': '가리 개리', 'Kramnik, Vladimir': '블라디미르', 'Anand, Viswanathan': '비스와나탄', 'Fischer, Bobby': '바비 로버트', 'Tal, Mikhail': '미하일', 'Capablanca, Jose Raul': '호세', 'Alekhine, Alexander': '알렉산더 알렉산드르', 'Botvinnik, Mikhail': '미하일', 'Spassky, Boris': '보리스', 'Petrosian, Tigran V': '티그란', 'Smyslov, Vasily': '바실리', 'Euwe, Max': '막스', 'Lasker, Emanuel': '에마누엘', 'Steinitz, Wilhelm': '빌헬름', 'Morphy, Paul': '폴', 'Korchnoi, Viktor': '빅토르', 'Short, Nigel': '나이젤', 'Firouzja, Alireza': '알리레자', 'Erigaisi, Arjun': '아르준', 'Abdusattorov, Nodirbek': '노디르베크', 'Giri, Anish': '아니시', 'Aronian, Levon': '레본', 'Mamedyarov, Shakhriyar': '샤흐리야르', 'Radjabov, Teimour': '테이무르', 'Grischuk, Alexander': '알렉산더', 'Karjakin, Sergey': '세르게이', 'Vachier-Lagrave, Maxime': '막심', 'Rapport, Richard': '리하르트 리처드', 'Duda, Jan-Krzysztof': '얀', 'Dubov, Daniil': '다닐', 'Svidler, Peter': '표트르 피터', 'Gelfand, Boris': '보리스', 'Topalov, Veselin': '베셀린', 'Ivanchuk, Vassily': '바실리', 'Leko, Peter': '페테르', 'Keymer, Vincent': '빈센트', 'Bronstein, David': '다비드', 'Keres, Paul': '파울', 'Reshevsky, Samuel': '새뮤얼', 'Najdorf, Miguel': '미겔', 'Larsen, Bent': '벤트', 'Kasimdzhanov, Rustam': '루스탐', 'Khalifman, Alexander': '알렉산더', 'Ponomariov, Ruslan': '루슬란', 'Dominguez Perez, Leinier': '레이니어', 'Niemann, Hans Moke': '한스' };
+const msToks = p => { const f = p[0].toLowerCase().split(', '); return { en: [f[0], f[1] || ''].filter(Boolean), ko: ((p[1] || '') + ' ' + (KGIV[p[0]] || '')).toLowerCase().split(/\s+/).filter(Boolean) }; };
+const msFind = q => {
+  const qs = q.trim().toLowerCase().split(/\s+/).filter(Boolean); if (!qs.length) return MS.ix.p.filter(p => p[1]).sort((a, b) => b[6] - a[6]).slice(0, 8);
+  const hit = p => { const { en, ko } = msToks(p); let rank = 1;
+    const ok = qs.every((t, i) => { const asc = /[a-z]/.test(t), kk = jamoAll(t), e = asc && en.some(x => x.startsWith(t)), km = !asc && ko.some(x => jamoAll(x).startsWith(kk) || cho(x).startsWith(t));
+      if (i === 0 && (asc ? en[0].startsWith(t) : ko[0] && (jamoAll(ko[0]).startsWith(kk) || cho(ko[0]).startsWith(t)))) rank = 0; return e || km; });
+    return ok ? rank : 9; };
+  return MS.ix.p.map(p => [hit(p), p]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || b[1][2] - a[1][2]).slice(0, 8).map(x => x[1]);
+};
 const jamoAll = t => [...t].map(jamo).join(''), cho = t => [...t].map(c => { const n = c.charCodeAt(0) - 0xac00; return n >= 0 && n < 11172 ? CHO[n / 588 | 0] : c; }).join('');
 const msList = () => { const l = msFind(MS.q); return l.map(p => `<button data-pl="${esc(p[0])}" title="${p[4]}~${p[5]}년${p[6] ? `, 최고 레이팅 ${p[6]}` : ''}"><b>${esc(p[0])}</b>${p[1] ? ` <span class="sub">${esc(p[1].split(' ')[0])}</span>` : ''}<span class="sub">${p[2].toLocaleString('ko-KR')}판</span></button>`).join('') || '<p class="small sub">찾는 선수가 없어요.</p>'; };
 function msGear() {
@@ -5338,6 +5349,7 @@ function renderHome() {
   <div class="cols">${rec.length ? `<div class="pan sec"><div class="ph"><h3>최근 경기</h3><button data-h="games">모두 보기</button></div><div>${rec.map(gameRow).join('')}</div></div>` : ''}
   ${chs.length ? `<div class="pan sec"><div class="ph"><h3>최근 익힌 챕터</h3><button data-h="study">모두 보기</button></div><div>${chs.map(x => `<button class="it" data-dr="${x.i},${x.j}"><b>${esc(x.c.name)}</b><span class="small sub">${esc(x.st)}, ${SIDE[x.c.side]}, ${x.n[0]}수 중 ${x.n[1]}수 익힘, ${ago(x.t || x.t2)}</span><span class="meter"><i style="width:${x.n[1] / x.n[0] * 100}%"></i></span></button>`).join('')}</div></div>` : ''}</div>`;
   H.insertAdjacentHTML('afterbegin', delBar());
+  H.insertAdjacentHTML('beforeend', '<p class="sub small" style="text-align:center;margin-top:6px">체화노트 · 만든이 Dangha0 · 2026</p>');
 }
 $('#v-home').onclick = e => {
   const d = e.target.closest('button')?.dataset; if (!d) return; const h = d.h;
