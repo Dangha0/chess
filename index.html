@@ -44,7 +44,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 #ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 #board{container-type:inline-size}.gl{position:absolute;top:3%;right:3%;width:4.6cqw;height:4.6cqw;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 3.3cqw/1 system-ui,sans-serif;box-shadow:0 1px 3px #0006;pointer-events:none;z-index:10}/* 수 기호 색: 리체스와 같은 값 */:root{--g1:light-dark(#629924,#629924);--g2:light-dark(#b27a00,#e69d00);--g3:light-dark(#168326,#21c43a);--g4:light-dark(#d62929,#df5353);--g5:light-dark(#ea43d7,#f075e1);--g6:light-dark(#167bb6,#53b2ea)}@supports not (color:light-dark(#fff,#000)){:root{--g1:#629924;--g2:#b27a00;--g3:#168326;--g4:#d62929;--g5:#ea43d7;--g6:#167bb6}}#moves .m.g1,#moves .g1 b,#alts .g1,.gs .g1{color:var(--g1)}.gl.g1{background:#22ac38}#moves .m.g2,#moves .g2 b,#alts .g2,.gs .g2{color:var(--g2)}.gl.g2{background:#e69f00}#moves .m.g3,#moves .g3 b,#alts .g3,.gs .g3{color:var(--g3)}.gl.g3{background:#168226}#moves .m.g4,#moves .g4 b,#alts .g4,.gs .g4{color:var(--g4)}.gl.g4{background:#df5353}#moves .m.g5,#moves .g5 b,#alts .g5,.gs .g5{color:var(--g5)}.gl.g5{background:#ea45d8}#moves .m.g6,#moves .g6 b,#alts .g6,.gs .g6{color:var(--g6)}.gl.g6{background:#56b4e9}
 #promo{position:absolute;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;gap:8px;z-index:20}#promo button{width:68px;height:68px;padding:4px;background:#fff}#promo svg{width:100%;height:100%}
-#navb{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);flex:none}#navb button{min-height:46px;border:0;background:none;padding:0;display:grid;place-items:center}#navb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#navb{display:flex;align-items:stretch;border-top:1px solid var(--line);flex:none}#navb :is(#engbtn,#dbbtn){flex:none;display:block;padding:0 13px;font-size:15px;border-right:1px solid var(--line);border-radius:0}#navb :is(#engbtn,#dbbtn):hover{background:var(--pan2)}#navb :is(#engbtn,#dbbtn)[aria-pressed=true]{color:var(--acc);background:var(--pan2);box-shadow:inset 0 3px var(--acc)}#navb button{flex:1 1 0;min-height:46px;border:0;background:none;padding:0;display:grid;place-items:center}#navb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;margin-top:8px;padding:6px 10px 6px 14px;background:var(--pan);border-radius:4px}#bar.good{background:#e3f1d3;background:light-dark(#e3f1d3,#2b3a1c)}#bar.no{background:#fbe0dc;background:light-dark(#fbe0dc,#452521)}#bar .row{flex:none;flex-wrap:nowrap}#msg{font-size:18px;font-weight:600;line-height:1.3}#msg .small{font-weight:500;margin-left:6px;white-space:nowrap}
 .key{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--acc);color:var(--on);font-size:13px;font-weight:700}
 #right{display:flex;flex-direction:column;min-height:0;padding:0;overflow:hidden}
@@ -78,6 +78,8 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 .ph{display:flex;align-items:center;gap:6px}.ph h3{font-size:15px;margin-right:auto}.ph button{min-height:30px;padding:0 10px;font-size:14px}
 @media(max-width:900px){#rest{grid-column:1/-1;order:4;margin-top:0}#v-work{gap:14px;grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(230px,280px);height:auto}#bwrap{width:100%}#left{grid-column:1/-1;order:3}#list{display:block}.box{max-height:300px!important}#right{max-height:calc(100vw - 180px)}}
 @media(max-width:640px){#v-work{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}#right{max-height:none}#mvhead{order:-1;padding:0 6px 0 0;gap:0}#mvhead button[aria-pressed]{border:0;border-radius:0;background:none;min-height:46px;padding:0 15px;font-size:15px;color:var(--sub)}#mvhead button[aria-pressed=true]{color:var(--acc);box-shadow:inset 0 -3px var(--acc)}#mvhead #allbtn{margin-left:auto;min-height:34px;padding:0 9px;font-size:14px}#moves{max-height:330px}#right[data-tab=eng]>:not(#mvhead,#eng),#right[data-tab=db]>:not(#mvhead,#db),#right[data-tab=moves]>:is(#eng,#db){display:none!important}#right[data-tab=db] #db{max-height:60vh;border:0}#right[data-tab=eng] #eng{border:0;background:none;padding:10px 14px 14px}#right[data-tab=eng] .ehd{margin-bottom:8px}#right[data-tab=eng] .eoff{display:inline-block;min-height:32px;padding:0 10px;font-size:13px}#right[data-tab=eng] .pv{height:auto;min-height:40px;line-height:1.7;padding:6px 0;font-size:16px;border-top:1px solid var(--line)}#right[data-tab=eng] .pv span{white-space:normal}#mid #navb{margin-top:6px;border:0;border-radius:6px;background:var(--pan)}#mid #navb button{min-height:48px}#mid #navb button:active{background:var(--pan2)}#mid #navb+#bar{margin-top:6px}#bar{padding-left:10px;gap:8px}#msg{font-size:16px}#bar button{padding:0 11px}}
+#rp{flex:none;padding:6px 12px 8px;border-bottom:1px solid var(--line);background:var(--pan2)}.rpg{position:relative;height:84px;margin:4px 0 6px;background:#8b8782;background:light-dark(#8b8782,#26241f);border-radius:3px;overflow:hidden;cursor:pointer}.rpg svg{position:absolute;inset:0;width:100%;height:100%}.rpg path{fill:#fff;fill:light-dark(#fff,#d6d3cf)}.rpg .mid{stroke:#8886;stroke-width:1;vector-effect:non-scaling-stroke}.rpg i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}.rpg i.g3{background:#168226}.rpg i.g2{background:#e69f00}.rpg i.g4{background:#df5353}.rpg u{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--acc)}.rpr{display:flex;align-items:center;gap:2px;min-height:28px;font-size:14px}.rpr>b{width:30px;flex:none}.rpa{margin-right:auto;white-space:nowrap}.rpr button{min-height:26px;padding:0 3px;min-width:31px;font-size:14px;font-weight:500;white-space:nowrap;border:0;background:none}.rpr button:hover:not(:disabled){background:var(--pan)}.rpr .g1 b,.rpt .g1{color:var(--g1)}.rpr .g3 b,.rpt .g3{color:var(--g3)}.rpr .g2 b,.rpt .g2{color:var(--g2)}.rpr .g4 b,.rpt .g4{color:var(--g4)}.rpr .g6 b,.rpt .g6{color:var(--g6)}.rpt{height:50px;line-height:25px;font-size:14px;margin-top:2px;overflow:hidden}.rpt p{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.rpt button{min-height:0;border:0;background:none;padding:0 2px;font-weight:400}.rpt button:first-child{font-weight:700}.rpt button:hover{color:var(--acc)}
+#right[data-tab=db] #rp,#right[data-tab=eng] #rp{display:none!important}
 </style>
 <main><style>
 #v-home{max-width:1180px;margin:0 auto;padding:20px 16px 56px;display:grid;gap:14px}#hero{padding:24px;display:grid;gap:12px}#hero h2{font-size:28px;font-weight:750}#hero .go{min-height:48px;padding:0 22px;font-size:17px}
@@ -103,7 +105,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 </style><section id="v-home" hidden></section><section id="v-rev" class="page" hidden></section><section id="v-games" class="page" hidden></section><section id="v-study" class="page" hidden></section><section id="v-work" hidden>
 <div id="left" class="pan"><div id="lhead"></div><div id="list"></div></div>
 <div id="mid"><div id="bwrap"><div id="board" aria-label="체스판"></div></div><div id="bar"></div></div>
-<div id="right" class="pan"><div id="note" hidden></div><div class="ph" id="mvhead"><h3 id="mvh">기보</h3><button id="tabm" hidden>기보</button><button id="engbtn" hidden>엔진</button><button id="dbbtn" hidden>DB</button><button id="allbtn" hidden>전체 라인</button></div><div id="eng" hidden></div><div id="moves"></div><div id="db" hidden></div><div id="alts" class="row" hidden></div><div id="navb"><button data-n="first" title="처음으로 (Home)" aria-label="처음으로"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7"/></svg></button><button data-n="prev" title="이전 수 (←)" aria-label="이전 수"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg></button><button data-n="next" title="다음 수 (→)" aria-label="다음 수"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button><button data-n="last" title="마지막으로 (End)" aria-label="마지막으로"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7"/></svg></button><button data-n="flip" title="판 뒤집기 (F)" aria-label="판 뒤집기"><svg viewBox="0 0 24 24"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg></button></div></div>
+<div id="right" class="pan"><div id="note" hidden></div><div class="ph" id="mvhead"><h3 id="mvh">기보</h3><button id="tabm" hidden>기보</button><button id="engbtn" hidden>엔진</button><button id="dbbtn" hidden>DB</button><button id="allbtn" hidden>전체 라인</button></div><div id="eng" hidden></div><div id="rp" hidden></div><div id="moves"></div><div id="db" hidden></div><div id="alts" class="row" hidden></div><div id="navb"><button data-n="first" title="처음으로 (Home)" aria-label="처음으로"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7"/></svg></button><button data-n="prev" title="이전 수 (←)" aria-label="이전 수"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg></button><button data-n="next" title="다음 수 (→)" aria-label="다음 수"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button><button data-n="last" title="마지막으로 (End)" aria-label="마지막으로"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7"/></svg></button><button data-n="flip" title="판 뒤집기 (F)" aria-label="판 뒤집기"><svg viewBox="0 0 24 24"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg></button></div></div>
 <div id="rest" class="pan" hidden></div>
 </section>
 <style>
@@ -152,7 +154,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <ul class="sub small" style="margin:0;padding-left:20px"><li>5번 동기화가 연결되어 있어야 합니다. 알림을 받을 기기마다 위 단추를 한 번씩 누르세요. 시간은 모든 기기가 같습니다.</li><li>깃허브가 붐비면 정한 시간보다 늦게 올 수 있어요.</li><li>PC는 크롬이 켜져 있을 때 뜹니다. 꺼져 있었다면 크롬을 켤 때 나와요.</li><li>아이폰과 아이패드는 홈 화면에 추가한 체화노트에서만 됩니다.</li></ul></div>
 <div class="stack"><h3>7. 백업</h3><p>기록을 파일 하나로 저장해 둡니다. 기록은 지금 쓰는 브라우저(또는 앱) 안에 있어서, 인터넷 사용 기록을 지우거나 앱을 삭제하면 함께 사라질 수 있어요. 가끔 백업해 두세요.</p>
 <p class="sub small">백업을 불러오면 이 기기의 기록이 백업 내용으로 바뀝니다. 5번 동기화를 켜 두었다면 바뀌지 않고 합쳐져요. 백업 파일에 토큰은 들어가지 않습니다.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 26일 17시 15분</span></p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 26일 18시 38분</span></p></div>
 <div class="stack"><h3>8. 내 연구를 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 </section></main>
@@ -4172,7 +4174,7 @@ function shapeSvg(x, soft, k) { // k: 엔진 화살표의 굵기와 진하기 [�
 const inkKey = () => W?.cur ? B.side && keyOf(fenOf(W.cur)) : '';
 // 방금 둔 수에 연구의 평가 기호(!, !!, ? 등)를 띄운다
 function paintGlyph() {
-  B.el.querySelector('.gl')?.remove(); const n = W?.cur, g = n?.role === 'game' ? '' : n?.mv?.g; if (!g || !n.m || B.ch.fen() !== n.fen) return;
+  B.el.querySelector('.gl')?.remove(); const n = W?.cur, g = n?.s ? gl(n) : ''; if (!g || !n.m || B.ch.fen() !== n.fen) return;
   B.el.querySelector(`[data-s=${n.m.to}]`).insertAdjacentHTML('beforeend', `<span class="gl ${gc(g)}">${g}</span>`);
 }
 // 연구 화살표는 문제를 푸는 중에도 보여 준다(설정에서 끌 수 있다). 저절로 지나가는 자리에서만 그리지 않는다(잠깐 떴다 사라지지 않게)
@@ -4305,10 +4307,10 @@ function nav(a) {
   else { const l = c.parent?.kids || []; if (l.length > 1) n = l[(l.indexOf(c) + (a === 'down' ? 1 : l.length - 1)) % l.length]; }
   if (n && n !== c) go(n, { user: true }); else if (a === 'next' && W.D?.resume) W.D.resume();
 }
-$('#navb').onclick = e => nav(e.target.closest('button')?.dataset.n);
+$('#navb').onclick = e => { const n = e.target.closest('[data-n]')?.dataset.n; if (n) nav(n); };
 // 휴대폰에서는 앞뒤로 넘기는 단추를 보드 바로 아래에 둔다(보드를 보면서 누르게)
 const PH = matchMedia('(max-width:640px)');
-{ const q = PH, put = () => q.matches ? $('#bwrap').after($('#navb')) : $('#right').append($('#navb')); q.addEventListener('change', () => { put(); if (W?.cur) { renderEng(); renderDb(); setTab(); } }); put(); }
+{ const q = PH, put = () => { if (q.matches) { $('#bwrap').after($('#navb')); $('#tabm').after($('#engbtn'), $('#dbbtn')); } else { $('#right').append($('#navb')); $('#navb').prepend($('#engbtn'), $('#dbbtn')); } }; /* 엔진과 DB 단추: PC에서는 리체스처럼 아래 넘기는 단추 옆, 휴대폰에서는 위의 탭 */ q.addEventListener('change', () => { put(); if (W?.cur) { renderEng(); renderDb(); setTab(); } }); put(); }
 addEventListener('keydown', e => {
   if (view !== 'work' || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || $('#dlg')) return;
   const a = { ArrowLeft: 'prev', ArrowRight: 'next', ArrowUp: 'up', ArrowDown: 'down', Home: 'first', End: 'last', }[e.key.startsWith('Arrow') && e.shiftKey ? { ArrowLeft: 'ArrowUp', ArrowRight: 'ArrowDown' }[e.key] : e.key];
@@ -4322,13 +4324,14 @@ const quiet = n => W.D && !W.D.done && n === W.D.q; // 답하기 전에는 상�
 // 기보에서 오른쪽 클릭: 그 수를 빨간색으로. 같은 자리의 같은 수면 어디서 보든 함께 칠해진다
 const markKey = n => (n.parent.k || (fenOf(n.parent), n.parent.k)) + '|' + n.s, autoRed = n => n.role === 'game' && (n.tag?.startsWith('실전') || n.tag === '여기서 벗어남' || n.tag === '여기서 다시 벗어남');
 const isRed = n => S.marks[markKey(n)] ?? autoRed(n), redCls = n => isRed(n) ? 'red' : '';
+const gl = n => (n.role === 'game' ? '' : n.mv?.g) || rpG(n); // 연구에 적어 둔 기호가 먼저, 없으면 경기 분석의 판정
 function paintLine(el) {
   const path = []; for (let n = W.cur; n.parent; n = n.parent) path.unshift(n); let n = W.cur; while ((n = nextOf(n))) path.push(n);
   let h = '', p0 = W.root.ply; if (path.length && p0 % 2) h += `<span class="ix">${(p0 >> 1) + 1}</span><span class="e">…</span>`;
   for (const x of path) {
     const p = x.ply - 1, more = x.parent.kids.length - 1, me = (p % 2 ? 'b' : 'w') === W.side, memo = !quiet(x) && x.mv?.notes.length && x.role !== 'game' || me && !!S.memos[memoKey(x)];
     if (!(p % 2)) h += `<span class="ix">${(p >> 1) + 1}</span>`;
-    h += `<button class="m ${me ? '' : 'opp'} ${redCls(x)} ${x.role === 'game' ? '' : x.role === 'try' ? 'try' : gc(x.mv?.g)}" data-id="${x.id}">${esc(x.s + (x.role === 'game' ? '' : x.mv?.g || ''))}${memo ? '<span class="dot" title="글이 있음"></span>' : ''}${more ? `<span class="br" title="이 자리의 다른 수 ${more}개">+${more}</span>` : ''}</button>`;
+    h += `<button class="m ${me ? '' : 'opp'} ${redCls(x)} ${gc(gl(x)) || (x.role === 'try' ? 'try' : '')}" data-id="${x.id}">${esc(x.s + gl(x))}${memo ? '<span class="dot" title="글이 있음"></span>' : ''}${more ? `<span class="br" title="이 자리의 다른 수 ${more}개">+${more}</span>` : ''}</button>`;
   }
   el.innerHTML = h || '<span class="int sub">첫 수부터 시작합니다.</span>';
 }
@@ -4375,7 +4378,7 @@ function renderNote() {
   const mine = g; g += rt; if (n?.s && turnOf(n) !== W.side) { fenOf(n); const a = played(W.side, n.parent.k), sum = a.reduce((t, v) => t + v[1], 0), good = answersAt(W.r, W.side, n.parent.k, S.cfg.strict).map(v => v.s); if (sum) g += `<p>이 자리(${((n.ply - 1) >> 1) + 1}수) ${sum}번 만남: ${a.slice(0, 4).map(([m, c]) => `<span class="${good.length ? (good.includes(m) ? 'ok' : 'bad') : ''}">${esc(m)}</span> ${c}번`).join(', ')}</p>`; }
   if (g) h += `<div class="real"><p class="nh">실전에서는</p>${g}</div>`;
   const showQ = askRev() && !(D.hold && !D.memo) && (D.done || asking || W.cur === D.lastMine), qbar = showQ ? `<div class="qrev"><span class="small sub">방금 푼 문제: ${esc(D.lastT)}</span>${questionIn(D.lastK) ? '<span class="small ok">복습에 있음</span>' : '<button data-qrev>복습에 넣기</button>'}</div>` : '';
-  $('#note').innerHTML = qbar + (h || `<p class="sub small">${busy ? '수를 맞히면 내 코멘트와 실전에서 둔 수가 나와요.' : '이 수에는 코멘트가 없어요.'}</p>`); $('#note').hidden = !!W.all || (!h && !qbar && (E.on || DB.on));
+  $('#note').innerHTML = qbar + (h || `<p class="sub small">${busy ? '수를 맞히면 내 코멘트와 실전에서 둔 수가 나와요.' : '이 수에는 코멘트가 없어요.'}</p>`); $('#note').hidden = !!W.all || (!h && !qbar && (E.on || DB.on || !!W.rp));
   // 코멘트가 있는 수에는 같은 글을 보드 위 말풍선으로도 띄운다
   bubble(W.all || !talk || !at ? '' : talk + (mine && n?.parent === W.q0 ? `<div class="real"><p class="nh">실전에서는</p>${mine}</div>` : ''), at, key); if (W.all) $('#alts').hidden = true;
 }
@@ -4383,7 +4386,7 @@ function renderNote() {
 function paintAll(el) {
   if (el._w === W && el._n === W.nodes.size) return; el._w = W; el._n = W.nodes.size;
   const no = (x, f) => { const p = x.ply - 1; return p % 2 ? (f ? `${(p >> 1) + 1}... ` : '') : `${(p >> 1) + 1}. `; };
-  const btn = (x, pre = '') => { const g = x.role === 'game' ? '' : x.mv?.g || ''; return `<button class="m ${redCls(x)} ${x.role === 'game' ? '' : x.role === 'try' ? 'try' : gc(g)}${x.mv?.no && x.role !== 'game' ? ' nope' : ''}" data-id="${x.id}">${pre ? `<span class="n">${pre}</span>` : ''}${esc(x.s)}${g ? `<b>${g}</b>` : ''}</button>`; };
+  const btn = (x, pre = '') => { const g = gl(x); return `<button class="m ${redCls(x)} ${gc(g) || (x.role === 'try' ? 'try' : '')}${x.mv?.no && x.role !== 'game' ? ' nope' : ''}" data-id="${x.id}">${pre ? `<span class="n">${pre}</span>` : ''}${esc(x.s)}${g ? `<b>${g}</b>` : ''}</button>`; };
   const words = x => { const tag = (x.tag || '').replace(/(, )?연구로 돌아옴$/, ''); /* 돌아온 표시는 기보와 코멘트 칸에서만 */ return (tag ? `<span class="c bad">${esc(tag)}</span>` : '') + (x.role === 'game' ? '' : (x.mv?.notes || []).map(t => `<span class="c">${esc(t.c)}</span>`).join('')) + (x.trans && !x.kids.length ? '<span class="c sub">앞에 나온 자리와 같음</span>' : ''); };
   const side = x => { // 곁가지: 갈라질 때까지 이어 쓰고, 갈라지면 갈래마다 한 줄씩
     let h = '', n = x, f = true;
@@ -4442,7 +4445,7 @@ B.el.addEventListener('pointerdown', e => { if (e.button === 0) shutBub(); }, tr
 addEventListener('keydown', e => { if (e.key === 'Escape') shutBub(); });
 addEventListener('resize', () => bub && placeBub());
 function paintMoves() {
-  const el = $('#moves'), on2 = !!W.all; if (on2) wholeStudy(); renderNote(); renderEng(); renderDb(); el.classList.toggle('all', on2); el.classList.toggle('fold', !!W.fold); if (on2) paintAll(el); else { el._w = null; paintLine(el); } el.querySelector('.m.on')?.classList.remove('on');
+  const el = $('#moves'), on2 = !!W.all; if (on2) wholeStudy(); renderNote(); renderEng(); renderDb(); renderRp(); el.classList.toggle('all', on2); el.classList.toggle('fold', !!W.fold); if (on2) paintAll(el); else { el._w = null; paintLine(el); } el.querySelector('.m.on')?.classList.remove('on');
   $('#mvh').textContent = on2 ? '전체 라인' : '기보'; $('#allbtn').textContent = W.back ? (W.back.fork ? '정하던 자리로' : busyBack() ? '문제로' : '돌아가기') : on2 ? '기보만' : '전체 라인'; $('#allbtn').hidden = !W.q0; setTab();
   const on = el.querySelector(`[data-id="${W.cur.id}"]`);
   if (on) { on.classList.add('on'); const a = on.getBoundingClientRect(), b = el.getBoundingClientRect(); if (a.top < b.top + 6 || a.bottom > b.bottom - 6) el.scrollTop += a.top - b.top - b.height / 2; } else el.scrollTop = 0;
@@ -4570,7 +4573,7 @@ function engGo(fen) {
 }
 function engLine(t) {
   if (t.startsWith('bestmove')) { E.busy = false; E.idle = true; if (E.want !== E.cur) { E.idle = false; engGo(E.want); } if (E.on) renderEng(); return; }
-  const m = /^info .*?\bdepth (\d+).*?\bmultipv (\d+) .*?\bscore (cp|mate) (-?\d+)(?! (?:upper|lower)bound).*? pv (.+)$/.exec(t); if (!m || E.want !== E.cur || +m[1] < E.keep) return;
+  const m = /^info .*?\bdepth (\d+).*?\bmultipv (\d+) .*?\bscore (cp|mate) (-?\d+)\b(?! (?:upper|lower)bound).*? pv (.+)$/.exec(t); if (!m || E.want !== E.cur || +m[1] < E.keep) return;
   if (E.cloud) { E.cloud = false; E.lines = []; } E.keep = 0; const sg = E.cur.split(' ')[1] === 'w' ? 1 : -1, x = engPv(E.cur, m[3], +m[4] * sg, m[5]); E.depth = +m[1]; E.lines[m[2] - 1] = x; engKeep(false);
   E.tm ||= setTimeout(() => { E.tm = 0; renderEng(); }, 120);
 }
@@ -4578,7 +4581,7 @@ const engKeep = cloud => { if (E.seen.size > 4000) E.seen.clear(); E.seen.set(E.
 function engPv(fen, type, v, pv) { // v: 백 기준
   const c = new Chess(fen), san = []; let uci = '';
   for (let u of pv.split(' ').slice(0, 12)) { const p = c.get(u.slice(0, 2)); if (p?.type === 'k') u = { e1h1: 'e1g1', e1a1: 'e1c1', e8h8: 'e8g8', e8a8: 'e8c8' }[u] || u; try { const x = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); uci ||= x.from + x.to; san.push(x.san); } catch { break; } }
-  return { sc: type === 'mate' ? (v < 0 ? '-' : '') + '#' + Math.abs(v) : (v > 0 ? '+' : v < 0 ? '-' : '') + (Math.abs(v) / 100).toFixed(1), v, san, uci };
+  return { sc: type === 'mate' ? (v < 0 ? '-' : '') + '#' + Math.abs(v) : (v >= 5 ? '+' : v <= -5 ? '-' : '') + (Math.abs(v) / 100).toFixed(1), v, san, uci };
 }
 // 리체스 클라우드: 이미 깊게 분석된 자리면 결과를 읽어 온다(읽기만). 많은 오프닝 자리가 깊이 30~60으로 들어 있다
 let clTm = 0, clOff = 0;
@@ -4602,7 +4605,7 @@ function engArrows() {
 let offTm = 0; function engOff() { clearTimeout(offTm); offTm = setTimeout(() => { if (!E.on) engKill(); }, 12e4); /* 끄고 2분이 지나면 메모리를 비운다 */ E.on = false; E.want = null; clearTimeout(clTm); if (E.busy) E.w?.postMessage('stop'); else { E.cur = null; E.lines = []; } }
 function toggleEng() { if (E.on) engOff(); else { E.on = true; E.err = ''; engLoad(); if (E.has === null) enHas().then(() => E.on && renderEng()); } paintMoves(); renderBox(); paintShapes(); }
 function renderEng() {
-  const X = $('#eng'), B1 = $('#engbtn'), can = canEng(); B1.hidden = !(can || E.on) || !W?.cur; B1.textContent = E.on ? '엔진 끄기' : '엔진'; X.hidden = !E.on; if (!E.on || !W?.cur) return;
+  const X = $('#eng'), B1 = $('#engbtn'), can = canEng(); B1.hidden = !(can || E.on) || !W?.cur; B1.textContent = '엔진'; B1.title = E.on ? '엔진 끄기' : '엔진 켜기'; X.hidden = !E.on; if (!E.on || !W?.cur) return;
   const fen = fenOf(W.cur), ply = W.cur.ply; if (E.err) { X.innerHTML = `<p class="bad small">${esc(E.err)}</p>`; return; }
   if (E.want !== fen || E.cur !== fen) engGo(fen); const over = new Chess(fen).isGameOver(), l = E.cur === fen ? E.lines.filter(Boolean) : [];
   const src = E.cloud && l.length ? '리체스 클라우드' : `Stockfish 19${E.kind ? ' ' + enName[E.kind] : ''}`, bt = E.dl ? `<span class="small">받는 중 ${E.dl.p}%</span>` : iso() && !phone() && E.has === false ? `<button data-get class="txt">강한 엔진 받기 (${enMB()}MB)</button>` : '';
@@ -4611,6 +4614,114 @@ function renderEng() {
 }
 $('#engbtn').onclick = () => { if (!PH.matches) return toggleEng(); if (E.on && ptab === 'eng') return setTab('moves'); ptab = 'eng'; E.on ? setTab() : toggleEng(); };
 $('#eng').onclick = e => { const d = e.target.closest('button')?.dataset; if (!d) return; if ('off' in d) return toggleEng(); if ('get' in d) return enGet(); if ('stop' in d) return E.w?.postMessage('stop'); if ('more' in d) { if (!E.w || E.busy) return; E.keep = E.cloud ? 10 : E.depth; /* 클라우드 결과는 어느 정도 깊어진 뒤에 바꾼다 */ engSearch(E.cur, true); return renderEng(); } let n = W.cur; for (const x of E.lines[d.l].san.slice(0, +d.j + 1)) n = tryAdd(n, x); go(n, { user: true }); };
+
+// ---------- 경기 분석 ----------
+// 한 판의 모든 자리를 차례로 계산해 형세 그래프, 정확도, 실수 표시를 만든다. 정확도와 실수 기준은 리체스가 공개한 식과 같다.
+// W.rp: { l: 마디들, ev: 자리마다의 결과(ev[0]은 시작 자리), run: 계산하는 중인지 }. 끝난 결과는 이 기기에만 저장해 다시 열면 바로 보인다
+let RP = null; const RG = { '!!': '탁월한 수', '!': '아주 좋은 수', '?!': '부정확한 수', '?': '실수', '??': '큰 실수' };
+const rpLine = () => { const l = []; for (let n = W.root; n; ) { l.push(n); n = W.kind === 'game' ? n.kids.find(k => k.s === W.g.m[l.length - 1]) : l.length <= W.cur.ply - W.root.ply ? upTo(W.cur)[l.length] : nextOf(n); } return l; };
+const rpKey = l => 'rp3|' + (keyOf(l[0].fen) === keyOf(START) ? '' : l[0].fen) + '|' + l.slice(1).map(n => n.s).join(' ');
+const rpGet = async k => { const db = await idb; return new Promise(ok => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); }); };
+const rpPut = async (k, v) => { if (demo) return; try { (await idb).transaction('kv', 'readwrite').objectStore('kv').put(v, k); } catch {} };
+const canRp = () => W && (W.kind === 'game' || W.kind === 'free') && !W.back && W.root.kids.length > 0 && (!W.rp || W.cur !== W.rp.l.at(-1) && upTo(W.cur).includes(W.rp.l.at(-1))); // 분석한 뒤에 수를 더 두었으면 다시
+const wpc = x => 50 + 50 * winp(x), mateIn = x => x.sc.includes('#') ? (x.v < 0 ? -1 : 1) : 0;
+// 한 수에 대한 판정: 두기 전과 둔 뒤의 승률 차이. 외통이 생기거나 사라지면 따로 본다
+function rpJudge(a, b, s, white) {
+  if (!a || !b || a.san[0] === s) return ''; const g = white ? 1 : -1, ma = mateIn(a) * g, mb = mateIn(b) * g, cap = x => Math.max(-1000, Math.min(1000, x.v * g));
+  if (ma && mb) return ma > 0 && mb < 0 ? '??' : ''; if (!ma && mb < 0) { const p = cap(a); return p < -999 ? '?!' : p < -700 ? '?' : '??'; } if (ma > 0 && !mb) { const p = cap(b); return p > 999 ? '?!' : p > 700 ? '?' : '??'; }
+  const d = (winp(a) - winp(b)) * g; return d >= .3 ? '??' : d >= .2 ? '?' : d >= .1 ? '?!' : '';
+}
+const mean = l => l.reduce((a, b) => a + b, 0) / (l.length || 1), sdev = l => { const m = mean(l); return Math.sqrt(mean(l.map(x => (x - m) ** 2))); };
+// 정확도: 수마다 잃은 승률로 점수를 매기고, 형세가 흔들리는 구간을 더 무겁게 본 평균과 조화 평균의 가운데
+function rpAcc(ev, white0) {
+  const w = ev.map(wpc), n = w.length - 1, k = Math.max(2, Math.min(8, Math.floor(n / 10))), win = []; if (n < 2) return [null, null];
+  for (let i = 0; i < Math.min(k, w.length) - 2; i++) win.push(w.slice(0, k)); for (let i = 0; i + k <= w.length; i++) win.push(w.slice(i, i + k));
+  const by = [[], []]; for (let i = 0; i < n; i++) { const wh = (i % 2 === 0) === white0, d = (w[i] - w[i + 1]) * (wh ? 1 : -1), a = d <= 0 ? 100 : Math.max(0, Math.min(100, 103.1668100711649 * Math.exp(-.04354415386753951 * d) - 3.166924740191411 + 1)); by[wh ? 0 : 1].push([a, Math.max(.5, Math.min(12, sdev(win[i] || win.at(-1))))]); }
+  return by.map(l => l.length ? (l.reduce((t, x) => t + x[0] * x[1], 0) / l.reduce((t, x) => t + x[1], 0) + l.length / l.reduce((t, x) => t + 1 / Math.max(1, x[0]), 0)) / 2 : null);
+}
+// 좋은 수. !!: 기물을 희생하는데도 최선(또는 거의 최선)인 수. !: 그 수만 형세를 지키고 다음으로 좋은 수는 크게 나빠지는 수. 뻔한 수(되잡기, 공짜로 잡기, 체크 피하기)는 뺀다
+const PV1 = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+function seeAt(c, sq) { // 둘 차례인 쪽이 이 칸을 잡아서 얻는 기물 값. 서로 되잡는 것까지 센다
+  const m = c.moves({ verbose: true }).filter(x => x.to === sq && x.captured).sort((a, b) => PV1[a.piece] - PV1[b.piece])[0]; if (!m) return 0;
+  c.move({ from: m.from, to: m.to, promotion: m.promotion }); const v = PV1[m.captured] - seeAt(c, sq); c.undo(); return Math.max(0, v);
+}
+function sacOf(n) { // 이 수로 내놓은 기물 값. 이 수로 잡은 만큼은 뺀다
+  if (n._sac !== undefined) return n._sac; fenOf(n); const c = new Chess(n.fen), sq = new Set(c.moves({ verbose: true }).filter(x => x.captured && PV1[x.captured] >= 3).map(x => x.to)), got = n.m.captured ? PV1[n.m.captured] : 0;
+  // 상대가 그 기물을 잡았을 때 다른 곳에서 바로 그만큼 되찾으면(맞바꾸기, 열린 공격) 희생이 아니다
+  const net = q => { if (seeAt(c, q) < 2) return 0; const m = c.moves({ verbose: true }).filter(x => x.to === q && x.captured).sort((a, b) => PV1[a.piece] - PV1[b.piece])[0]; c.move({ from: m.from, to: m.to, promotion: m.promotion }); const back = Math.max(0, ...[...new Set(c.moves({ verbose: true }).filter(x => x.captured).map(x => x.to))].map(t => seeAt(c, t))); c.undo(); return PV1[m.captured] - back; };
+  return n._sac = Math.max(0, ...[...sq].map(net)) - got;
+}
+function rpEasy(n) {
+  if (n._easy !== undefined) return n._easy; fenOf(n); const c = new Chess(fenOf(n.parent)), was = n.parent.m; if (n.s.endsWith('#') || c.isCheck() || c.moves().length < 2) return n._easy = true;
+  return n._easy = !!n.m.captured && (!!was?.captured && was.to === n.m.to || seeAt(c, n.m.to) > 0);
+}
+function rpGood(a, b, n) {
+  if (!a || !b || !a.b) return ''; const g = n.ply % 2 ? 1 : -1, best = a.san[0] === n.s, A = winp(a) * g, B = winp(b) * g, alt = winp(best ? a.b : a) * g; // alt: 이 수가 아니었다면
+  if ((best || A - B <= .04) && B >= -.1 && alt < .7 && sacOf(n) >= 2) return '!!';
+  return best && A - alt >= .3 && A - B < .15 && B >= -.2 && alt < .4 && !rpEasy(n) ? '!' : '';
+}
+function rpMark(R) { // 마디마다 기호를 다시 매긴다. 바뀌었으면 참
+  const j = new Map(); for (let i = 1; i < R.l.length; i++) { const g = rpJudge(R.ev[i - 1], R.ev[i], R.l[i].s, R.l[i].ply % 2 === 1) || rpGood(R.ev[i - 1], R.ev[i], R.l[i]); if (g) j.set(R.l[i].id, g); }
+  const o = R.j; R.j = j; return !o || o.size !== j.size || [...j].some(([k, v]) => o.get(k) !== v);
+}
+const rpG = n => W.rp?.j.get(n.id) || '';
+function rpShow(R) { const ch = rpMark(R); if (W?.rp !== R || view !== 'work') return; if (ch) { const el = $('#moves'), y = el.scrollTop; el._w = null; paintMoves(); if (R.run) el.scrollTop = y; paintGlyph(); } else renderRp(); }
+async function rpOpen() { // 전에 분석해 둔 경기면 바로 보여 준다
+  const w = W, l = rpLine(); if (l.length < 2) return; let v; try { v = await rpGet(rpKey(l)); } catch {} if (!v || W !== w || w.rp || v.ev.length !== l.length) return; w.rp = { l, ev: v.ev, ms: v.ms, k: v.k }; rpShow(w.rp); renderBox();
+}
+async function rpStart(mode, l = rpLine()) { // mode: 없으면 처음부터, 'go'는 멈춘 데서 이어서, 'deep'은 네 배 오래
+  const deep = mode === 'deep'; if (l.length < 2) return; for (const n of l) fenOf(n); const key = rpKey(l); if (!mode) { const w0 = W; let v; try { v = await rpGet(key); } catch {} if (W !== w0) return; if (v?.ev.length === l.length) { W.rp = { l, ev: v.ev, ms: v.ms, k: v.k }; rpShow(W.rp); return renderBox(); } }
+  rpStop(); if (E.on) toggleEng(); engKill(); // 보드 엔진과 함께 돌면 둘 다 느려진다
+  const R = { l, ev: mode && W.rp ? [...W.rp.ev] : [], run: true, at: 0, j: null }; const prev = W.rp; W.rp = RP = R; R.ms = Math.round(Math.max(400, Math.min(phone() ? 850 : 1250, 15e4 / l.length)) * (deep ? 4 : 1)); rpShow(R); renderBox();
+  let w = null, kind = iso() ? 'multi' : 'single'; const off = () => RP !== R || !R.run;
+  try {
+    if (kind === 'multi' && enWant() === 'full' && await enHas()) kind = 'full';
+    while (!w) try { w = await engMake(kind); } catch (e) { console.error(e); if (kind === 'single') throw e; kind = kind === 'full' ? 'multi' : 'single'; }
+    R.k = kind; R.w = w; for (const c of [kind === 'single' ? '' : `setoption name Threads value ${cores()}`, `setoption name Hash value ${phone() ? 32 : 128}`, 'setoption name MultiPV value 2', 'ucinewgame']) if (c) w.postMessage(c);
+    for (let i = 0; i < l.length && !off(); i++) { if (mode === 'go' && R.ev[i]) continue; R.at = i; rpShow(R); const x = await rpEval(w, l[i].fen, R); if (off()) break; if (x) R.ev[i] = x; }
+    if (!off()) { rpPut(key, { ev: R.ev, ms: R.ms, k: R.k }); R.done = true; }
+  } catch (e) { console.error(e); if (!off()) { W.rp === R && (W.rp = prev?.ev.length ? prev : null); toast('분석을 끝내지 못했어요. 다시 눌러 주세요.'); } }
+  w?.terminate(); R.w = null; R.run = false; if (RP === R) RP = null; if (W?.rp === R) { rpShow(R); renderBox(); } else if (R.done) toast('경기 분석이 끝났어요.'); if (!W?.rp && W?.cur) { $('#moves')._w = null; paintMoves(); renderBox(); }
+}
+function rpStop() { const R = RP; if (!R) return; R.run = false; RP = null; R.w?.postMessage('stop'); R.w?.terminate(); R.w = null; R.quit?.(); }
+function rpEval(w, fen, R) {
+  const c = new Chess(fen), sg = c.turn() === 'w' ? 1 : -1; if (c.isCheckmate()) return { sc: '#', v: -sg, san: [], uci: '', d: 0 }; if (c.isGameOver()) return { sc: '0.0', v: 0, san: [], uci: '', d: 0 };
+  return new Promise((ok, no) => {
+    let last = null, two = null; const t = setTimeout(() => no(Error('eval timeout')), R.ms + 30000), end = v => { clearTimeout(t); ok(v); }; R.quit = () => end(null); w.onerror = e => { e.preventDefault?.(); clearTimeout(t); no(Error(e.message || 'engine')); };
+    w.onmessage = e => { const s = String(e.data); if (s.startsWith('bestmove')) return last ? end({ ...engPv(fen, last[2], +last[3] * sg, last[4]), d: +last[1], b: two && { sc: two[2] === 'mate' ? '#' : '', v: +two[3] * sg } }) : no(Error('no eval')); const m = /^info .*?\bdepth (\d+).*?\bscore (cp|mate) (-?\d+)\b(?! (?:upper|lower)bound).*? pv (.+)$/.exec(s); if (m) / multipv 2 /.test(s) ? two = m : last = m; };
+    w.postMessage('position fen ' + fen); w.postMessage(`go movetime ${R.ms}`);
+  });
+}
+function renderRp() {
+  const X = $('#rp'), R = W?.rp; X.hidden = !R; if (!R) return; const N = R.l.length - 1, ev = R.ev, cur = R.l.indexOf(W.cur), y = x => 50 - 50 * winp(x), pts = ev.map((x, i) => x ? [i / N * 100, y(x)] : null).filter(Boolean), last = pts.at(-1);
+  const area = pts.length > 1 ? `<path d="M0 100L${pts.map(p => p.map(v => +v.toFixed(2)).join(' ')).join('L')}L${last[0].toFixed(2)} 100Z"/>` : '', white0 = R.l[0].ply % 2 === 0, full = ev.length === N + 1 && !ev.includes(undefined), acc = full ? rpAcc(ev, white0) : [null, null];
+  const dots = R.l.map((n, i) => { const g = i && R.j?.get(n.id); return g && g !== '?!' && g !== '!' ? `<i class="${gc(g)}" style="left:${i / N * 100}%;top:${y(ev[i])}%"></i>` : ''; }).join('');
+  const row = k => { const n = g => R.l.filter((x, i) => i && x.ply % 2 === (k ? 0 : 1) && R.j?.get(x.id) === g).length, me = W.kind === 'game' ? ((W.side === 'b') === !!k ? '나' : '상대') : k ? '흑' : '백'; return `<div class="rpr"><b>${me}</b><span class="rpa">${acc[k] === null ? '' : `정확도 <b>${Math.round(acc[k])}%</b>`}</span>${Object.keys(RG).map(g => { const c = n(g); return `<button data-rg="${g}" data-rk="${k}" class="${gc(g)}" title="${RG[g]} ${c}개. 누르면 다음 ${RG[g]}로" ${c ? '' : 'disabled'}><b>${g}</b> ${c}</button>`; }).join('')}</div>`; };
+  const order = W.kind === 'game' && W.side === 'b' ? [1, 0] : [0, 1], b = cur > 0 && ev[cur - 1], a = cur > 0 && ev[cur]; let t = '';
+  if (cur < 0) t = '<span class="sub">분석한 기보 밖의 수예요.</span>'; else if (!cur) t = `<span class="sub">${ev[0] ? '그래프를 누르면 그 수로 갑니다.' : ''}</span>`;
+  else if (a && b) { const g = R.j?.get(W.cur.id), only = g === '!' && b.b, p = W.cur.ply - 1, best = b.san[0] === W.cur.s; t = `<p><b>${esc(num(W.cur.s + (g || ''), p))}</b> ${g ? `<b class="${gc(g)}">${RG[g]}</b>` : best ? '<span class="ok">가장 좋은 수</span>' : ''} <span class="sub">${b.sc} → ${a.sc}</span></p>${g === '!!' ? '<p class="sub">기물을 내주고도 좋은 수예요.</p>' : only ? `<p class="sub">다른 수는 모두 나빠져요. 다음으로 좋은 수는 ${b.b.sc || (b.b.v >= 5 ? '+' : b.b.v <= -5 ? '-' : '') + (Math.abs(b.b.v) / 100).toFixed(1)}</p>` : best || !b.san.length ? '' : `<p class="rpb">${g && g[0] === '?' ? '더 좋은 수' : '추천'} ${b.san.slice(0, 8).map((x, j) => { const q = p + j; return `<button data-j="${j}">${q % 2 ? j ? '' : `${(q >> 1) + 1}...` : `${(q >> 1) + 1}.`}${esc(x)}</button>`; }).join(' ')}</p>`}`; }
+  X.innerHTML = `<div class="ehd"><p class="small sub">${R.run ? `분석 중 ${R.at}/${N}` : `경기 분석${full ? `, 깊이 ${ev.map(x => x.d).filter(Boolean).sort((a, b) => a - b)[ev.length >> 1] || 0}` : ' (멈춤)'}`}</p>${R.run ? '<button data-rstop class="txt">멈추기</button>' : `<button data-deep class="txt" title="네 배 오래 계산합니다">${full ? '더 깊게' : '이어서'}</button><button data-rx class="txt">닫기</button>`}</div>
+    <div class="rpg" role="img" aria-label="형세 그래프. 위로 갈수록 백이 유리"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${area}<path class="mid" d="M0 50H100"/></svg>${dots}${cur >= 0 ? `<u style="left:${cur / N * 100}%"></u>` : ''}</div>${order.map(row).join('')}<div class="rpt">${t}</div>`;
+}
+$('#rp').onclick = e => {
+  const R = W?.rp, d = e.target.closest('button')?.dataset; if (!R) return;
+  if (!d) { const G = e.target.closest('.rpg'); if (!G) return; const r = G.getBoundingClientRect(); return go(R.l[Math.max(0, Math.min(R.l.length - 1, Math.round((e.clientX - r.left) / r.width * (R.l.length - 1))))], { user: true }); }
+  if ('rstop' in d) { rpStop(); rpShow(R); return renderBox(); } if ('deep' in d) return rpStart(R.ev.length === R.l.length && !R.ev.includes(undefined) ? 'deep' : 'go', R.l);
+  if ('rx' in d) { W.rp = null; $('#moves')._w = null; paintMoves(); paintGlyph(); return renderBox(); }
+  if (d.rg) { const l = R.l.filter((n, i) => i && n.ply % 2 === (+d.rk ? 0 : 1) && R.j.get(n.id) === d.rg), i = R.l.indexOf(W.cur); return go(l.find(n => R.l.indexOf(n) > i) || l[0], { user: true }); }
+  if (d.j !== undefined) { const i = R.l.indexOf(W.cur); let n = W.cur.parent; for (const x of R.ev[i - 1].san.slice(0, +d.j + 1)) n = tryAdd(n, x); go(n, { user: true }); }
+};
+// 기보 붙여넣기: 다른 곳에서 복사한 PGN이나 FEN을 분석 보드에 연다. 레파토리와 경기 기록에는 들어가지 않는다
+function pgnBox() {
+  document.body.insertAdjacentHTML('beforeend', '<div id="dlg"><form class="pan stack"><label for="pgt">분석할 기보</label><textarea id="pgt" rows="7" placeholder="PGN 또는 FEN을 붙여넣으세요" spellcheck="false"></textarea><p class="small sub">분석 보드에만 열리고, 레파토리와 경기 기록에는 들어가지 않아요.</p><p id="pge" class="small bad" role="alert"></p><div class="row"><button class="go">열기</button><button type="button" data-x>취소</button></div></form></div>');
+  const X = $('#dlg'), T = $('#pgt'); T.focus(); X.onclick = e => { if (e.target === X || 'x' in e.target.dataset) X.remove(); }; X.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') X.remove(); };
+  X.firstChild.onsubmit = e => {
+    e.preventDefault(); const t = T.value.trim(); if (!t) return; let start = START, sans = [], h = {};
+    try { if (/^([1-8pnbrqk]+\/){7}[1-8pnbrqk]+ [wb]/i.test(t)) { const f = t.split(/\s+/); start = new Chess([f[0], f[1], f[2] || '-', f[3] || '-', f[4] || '0', f[5] || '1'].join(' ')).fen(); } else { const c = new Chess(); c.loadPgn(t.replace(/\r/g, '').split(/\n(?=\[Event )/)[0]); h = c.getHeaders?.() || c.header(); sans = c.history(); if (h.FEN) start = new Chess(h.FEN).fen(); if (!sans.length && !h.FEN) throw 0; } } catch { $('#pge').textContent = '읽을 수 없는 기보예요. PGN 전체를 복사했는지 확인해 주세요.'; return; }
+    X.remove(); FREE = null; openFree(true, true); const w = W; w.nodes.clear(); w.root = w.q0 = w.cur = newRoot(start); FREE = w; const nmz = v => v && v !== '?' ? v : ''; if (nmz(h.White) && nmz(h.Black)) w.title = `${h.White} 대 ${h.Black}`; w.side = who() && String(h.Black).toLowerCase() === who() || !sans.length && start.split(' ')[1] === 'b' ? 'b' : 'w';
+    let n = w.root; for (const x of sans) n = tryAdd(n, x); freeMv(); w.root.last = w.root.kids[0]; go(w.root, { still: true }); renderBox(); paintList(); rpOpen();
+  };
+}
 
 // ---------- 리체스 오프닝 탐색기 ----------
 // 항목과 기본값은 리체스 분석판의 탐색기 설정과 같다
@@ -4634,7 +4745,7 @@ async function dbLoad(url) {
   if (DB.url === url) { DB.data = d; DB.err = err; renderDb(); }
 }
 function renderDb() {
-  const X = $('#db'), B2 = $('#dbbtn'); B2.hidden = !(canEng() || DB.on) || !W?.cur; B2.textContent = DB.on && !PH.matches ? 'DB 끄기' : 'DB'; X.hidden = !DB.on; if (!DB.on || !W?.cur) return;
+  const X = $('#db'), B2 = $('#dbbtn'); B2.hidden = !(canEng() || DB.on) || !W?.cur; B2.textContent = 'DB'; B2.title = DB.on ? 'DB 끄기' : 'DB 켜기'; X.hidden = !DB.on; if (!DB.on || !W?.cur) return;
   if (!['masters', 'lichess'].includes(S.cfg.dbs.db)) S.cfg.dbs.db = 'lichess'; // 없앤 선수 DB를 쓰던 설정
   const c = S.cfg.dbs, fen = fenOf(W.cur), url = dbUrl(fen), ply = W.cur.ply;
   if (DB.url !== url) { DB.url = url; DB.err = ''; DB.data = DB.seen.get(url) || null; clearTimeout(DB.tm); if (!DB.data) DB.tm = setTimeout(() => dbLoad(url), 250); }
@@ -4664,7 +4775,7 @@ let ptab = 'moves';
 function setTab(t) {
   if (t) ptab = t; if (ptab === 'eng' && !E.on || ptab === 'db' && !DB.on) ptab = 'moves'; $('#right').dataset.tab = PH.matches ? ptab : ''; const ph = PH.matches, no = !W?.cur;
   $('#mvh').hidden = ph && !no; const M = $('#tabm'); M.hidden = !ph || no; M.textContent = W?.all ? '전체 라인' : '기보';
-  for (const [b, k] of [[M, 'moves'], [$('#engbtn'), 'eng'], [$('#dbbtn'), 'db']]) ph ? b.setAttribute('aria-pressed', ptab === k) : b.removeAttribute('aria-pressed');
+  for (const [b, k, on] of [[M, 'moves', false], [$('#engbtn'), 'eng', E.on], [$('#dbbtn'), 'db', DB.on]]) b.setAttribute('aria-pressed', ph ? ptab === k : on);
   if (!ph) return; const v = E.on && E.cur === (W?.cur && fenOf(W.cur)) && E.lines[0]; $('#engbtn').textContent = '엔진' + (v ? ' ' + v.sc : ''); $('#dbbtn').textContent = 'DB'; $('#allbtn').hidden = !W?.q0 || ptab !== 'moves';
 }
 $('#tabm').onclick = () => setTab('moves');
@@ -4742,7 +4853,7 @@ function openGame(g) {
   for (const x of [...W.nodes.values()]) if (x.back) expand(x, rep, g.c); // 경기 수를 먼저 놓아 본줄이 되게 한 뒤 연구를 잇는다
   if (a.t === 'done') { let x = W.root; for (let i = 0; i < a.ply; i++) x = x.kids[0]; at = x; }
   if (a.t !== 'none') { W.q0 = a.t === 'opp' ? at.parent : at; expand(W.q0, rep, g.c); }
-  W.res = a; W.cur = at; go(at); renderBox(); paintList();
+  W.res = a; W.cur = at; go(at); renderBox(); paintList(); rpOpen();
 }
 function viewAll() {
   ++runId; if (W.D && !W.D.done && W.kind === 'card' && !W.graded) gradeCard(false);
@@ -4872,12 +4983,12 @@ function renderBox() {
   if (!W || pristine()) {
     if (!S.studies.length) { t = '계정을 연결하면 시작할 수 있어요'; act = b('setup', '내 계정 연결', 'go'); }
     else if (RV) { const n = revReady().length; t = RV.games ? '오늘 경기를 모두 풀었어요' : '오늘 복습을 마쳤어요'; act = b('revend', RV.games ? '경기 탭으로' : '복습 탭으로', n ? '' : 'go') + (n ? b('revall', `${n}개 복습에 넣기`, 'go') : ''); }
-    else if (picks().length) { const n = revReady().length; t = '담은 것을 모두 풀었어요'; act = b('again', '처음부터 다시', n ? '' : 'go') + (n ? b('revall', `${n}개 복습에 넣기`, 'go') : ''); } else t = '말을 움직여 자유롭게 분석해 보세요'; if (W) act += toolBtn;
-  } else if (W.kind === 'free') { const u = listNow().some(x => !(x in doneNow())); t = '분석 보드'; act = (W.root.kids.length ? b('fnew', '새로 시작') : '') + toolBtn + (u ? b('fout', '연습으로', 'go') : ''); }
+    else if (picks().length) { const n = revReady().length; t = '담은 것을 모두 풀었어요'; act = b('again', '처음부터 다시', n ? '' : 'go') + (n ? b('revall', `${n}개 복습에 넣기`, 'go') : ''); } else t = '말을 움직여 자유롭게 분석해 보세요'; if (W && S.studies.length && !RV) act += b('fpgn', '기보 붙여넣기') + toolBtn;
+  } else if (W.kind === 'free') { const u = listNow().some(x => !(x in doneNow())); t = esc(W.title || '분석 보드'); act = (W.root.kids.length || W.root.fen !== START ? b('fnew', '새로 시작') : '') + toolBtn + (canRp() ? b('rp', '경기 분석') : '') + (u ? b('fout', '연습으로', 'go') : ''); }
   else if (W.back?.fork) { t = `${esc(W.title || '')}. 보고 나서 돌아가 정하세요`; act = (W.url ? link(W.url, '리체스') : '') + b('all', '정하던 자리로', 'go'); }
   else if (W.back) { const q = busyBack(); t = q ? '문제를 잠시 멈췄어요' : `연구의 같은 자리예요: ${esc(W.title || '')}`; act = b('all', q ? '문제로 돌아가기' : '돌아가기', 'go'); }
   else if (!D) {
-    if (W.kind === 'game') { const a = W.res, no = (a.ply >> 1) + 1; t = { mine: `${no}수 <span class="bad">${esc(a.played)}</span>에서 내가 벗어났어요`, opp: `${no}수 ${esc(a.played)}, 연구에 없는 상대 수예요`, done: '레파토리 끝까지 지켰어요', none: '레파토리에 없는 오프닝이에요' }[a.t]; if (a.t === 'mine' && !a.ignored) act = b('fromgame', '연습', inP ? '' : 'go'); if (a.t === 'opp' && !E.on && !DB.on) act += b('eng', '엔진과 DB', inP ? '' : 'go'); if (inP) act += b('next', '다음', 'go'); }
+    if (W.kind === 'game') { const a = W.res, no = (a.ply >> 1) + 1; t = { mine: `${no}수 <span class="bad">${esc(a.played)}</span>에서 내가 벗어났어요`, opp: `${no}수 ${esc(a.played)}, 연구에 없는 상대 수예요`, done: '레파토리 끝까지 지켰어요', none: '레파토리에 없는 오프닝이에요' }[a.t]; if (a.t === 'mine' && !a.ignored) act = b('fromgame', '연습', inP ? '' : 'go'); if (a.t === 'opp' && !E.on && !DB.on) act += b('eng', '엔진과 DB', inP ? '' : 'go'); if (canRp()) act = b('rp', '경기 분석') + act; if (inP) act += b('next', '다음', 'go'); }
     else { t = c ? `레파토리 <span class="ok">${esc(nm(answersAt(rep, W.side, c.k, S.cfg.strict)[0]))}</span>, 실전 <span class="bad">${esc(W.o.played)}</span>` : esc(W.title); act = b('drill', '연습', 'go'); }
   } else if (D.done) { t = D.flaw ? '끝까지 풀었어요' : '모두 맞혔어요'; cls = 'good'; act = b('drill', '다시') + (canRev(curU()) ? b('torev', '전체 복습에 넣기') : '') + (inP || more || W.moved ? b('next', '다음', 'go') : ''); }
   else {
@@ -4952,7 +5063,7 @@ $('#bar').addEventListener('click', e => {
   else if (a === 'back') { D.away = false; go(D.q); renderBox(); }
   else if (a === 'drill') W.kind === 'card' ? openCard(cards.find(c => c.id === W.c.id) || W.c, 'drill', W.o) : openChapter(W.si, W.ci, 'drill', W.ks);
   else if (a === 'fromgame') { const c = cards.find(x => x.id === W.res.id); openCard(c, 'drill', c.occ.find(x => x.g.u === W.g.u)); }
-  else if (a === 'skip') { D.skip = true; D.resume?.(); } else if (a === 'fnew') { const sd = W.side; FREE = null; openFree(false, true); if (sd !== W.side) nav('flip'); renderBox(); paintList(); } else if (a === 'fout') { W = null; refresh(); } else if (a === 'qrev') questionToRev(); else if (a === 'torev') toRev([curU()]); else if (a === 'revall') toRev(revReady()); else if (a === 'revend') endRV(); else if (a === 'again') { S.pd = {}; save('pd'); openPick(picks()[0]); } else if (a === 'next') advance();
+  else if (a === 'rp') { rpStart(); if (PH.matches) setTab('moves'); } else if (a === 'fpgn') pgnBox(); else if (a === 'skip') { D.skip = true; D.resume?.(); } else if (a === 'fnew') { const sd = W.side; FREE = null; openFree(false, true); if (sd !== W.side) nav('flip'); renderBox(); paintList(); } else if (a === 'fout') { W = null; refresh(); } else if (a === 'qrev') questionToRev(); else if (a === 'torev') toRev([curU()]); else if (a === 'revall') toRev(revReady()); else if (a === 'revend') endRV(); else if (a === 'again') { S.pd = {}; save('pd'); openPick(picks()[0]); } else if (a === 'next') advance();
 });
 const endRV = () => { const v = RV?.games ? 'games' : 'rev'; RV = null; ++runId; W = null; show(v); };
 function advance() {
@@ -5336,11 +5447,16 @@ addEventListener('popstate', e => {
   unnote(); scrollTo(0, y); setTimeout(() => scrollTo(0, y)); if (fb && !(view === 'work' && W === fw)) fb(); // 뒤로 가기로 돌아와도 고르던 창으로
 });
 try { history.scrollRestoration = 'manual'; } catch {}
+// 정하기 창에서 보러 온 연구를 둔 채 다른 탭으로 가면, 그 보드는 접고 보기 전의 보드로 되돌린다
+function fkLeave() {
+  let b = null; while (W?.back?.fork) { b = W.back; W = b.W; } if (!b) return; fkBack = null; if (!W) return ++runId;
+  runId = b.id; const D = W.D; if (D?.q) { D.lock = false; D.away = false; go(D.q, { still: true }); } else if (W.cur) go(D && !D.done && D.lastMine || W.cur, { still: true }); if (W.cur) renderBox();
+}
 function show(v) {
   if (pickTm && v !== 'setup') { clearTimeout(pickTm); pickTm = 0; W = null; renderShare(); save('studies'); } note(); // 고르던 연구를 바로 반영(계산은 아래에서)
-  view = v; if (v !== 'work') lim = 60; for (const k of ['home', 'work', 'rev', 'games', 'study', 'setup']) $('#v-' + k).hidden = k !== v;
+  if (v !== 'work') fkLeave(); view = v; if (v !== 'work') lim = 60; for (const k of ['home', 'work', 'rev', 'games', 'study', 'setup']) $('#v-' + k).hidden = k !== v;
   $$('header [data-v]').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  if (v !== 'work') { scrollTo(0, 0); if (E.on || DB.on) { toolsOff(); if (W?.cur && !W.skip) { renderEng(); renderDb(); renderBox(); } } } if (v === 'setup') renderSetup(); else { if (idle()) recalc(); refresh(); }
+  if (v !== 'work') { scrollTo(0, 0); if (E.on || DB.on) { toolsOff(); if (W?.cur && !W.skip) { renderEng(); renderDb(); renderBox(); paintShapes(); /* 엔진 화살표도 지운다 */ } } } if (v === 'setup') renderSetup(); else { if (idle()) recalc(); refresh(); }
 }
 $$('header [data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
 function renderIgnored() { const ig = Object.entries(S.ignored); $('#igbox').innerHTML = ig.length ? `<h3>연습에서 제외한 수</h3>${ig.map(([k, m]) => `<div class="row"><span>${esc(moveText(String(m).split(' ')))}</span><button class="txt" data-un="${esc(k)}">되돌리기</button></div>`).join('')}` : ''; $('#igbox').hidden = !ig.length; }
