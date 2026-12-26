@@ -94,7 +94,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 #bar.memo #msg{flex:none}#bar #memo{flex:1 1 120px;min-width:0;width:auto;min-height:40px;font-size:16px;background:var(--pan)}@media(max-width:640px){#bar.memo{flex-wrap:wrap}#bar.memo #memo{order:3;flex-basis:100%}#bar.memo .row{margin-left:auto}}
 #bub .mymemo{padding-right:0;min-width:150px}#bub .mymemo .nh{margin-right:60px}.mymemo{position:relative;border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:4px}.mymemo:last-child{border:0}.mymemo button{position:absolute;right:0;top:0;min-height:26px;padding:0}
 .stl{color:var(--memo)}.stl b{font-weight:650}.fkb{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fkb>div:first-child{flex:1 1 300px}.fkt{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:center}.fkt .mini{width:190px}.fkn{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}.fkn button{flex:none}#moves .m.nope{opacity:.5}@media(max-width:640px){.fkt{grid-template-columns:140px minmax(0,1fr)}.fkt .mini{width:140px}}#dlg.pickd form{width:min(640px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;gap:10px}.qs{overflow-y:auto;min-height:80px;flex:1 1 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.qs label{display:flex;gap:10px;align-items:baseline;padding:9px 4px;border-top:1px solid var(--line);font-weight:400;cursor:pointer}.qs label:first-child{border-top:0}.qs input{width:18px;height:18px;min-height:0;flex:none;align-self:center}.qs .no{color:var(--sub);font-size:14px;min-width:22px}.qs .qt{flex:1;min-width:0}.qs label>.small{flex:none}
-.qs b{white-space:nowrap}#moves{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}button,#board{touch-action:manipulation}#board{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}@media(max-width:640px){#toast{width:max-content;max-width:calc(100vw - 32px)}#bar:not(.memo){flex-wrap:wrap}#bar:not(.memo) #msg{flex:1 1 150px}#bar:not(.memo) .row{margin-left:auto}}
+.qs b{white-space:nowrap}#moves{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}button,#board{touch-action:manipulation}#board{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}@media(max-width:640px){#toast{width:max-content;max-width:calc(100vw - 32px)}#bar:not(.memo){flex-wrap:wrap}#bar:not(.memo) #msg{flex:1 1 150px}#bar:not(.memo) .row{margin-left:auto;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end}}
 #upd{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;white-space:nowrap;padding:10px 12px 10px 18px;border-radius:8px;background:var(--pan);border:1px solid var(--line);box-shadow:0 4px 18px #0004;font-weight:600}#upd[hidden]{display:none}#install{padding:10px 16px;background:#fff3cf;background:light-dark(#fff3cf,#4a3d14);font-size:15px;line-height:1.5}body{padding-bottom:env(safe-area-inset-bottom)}header{padding-top:calc(8px + env(safe-area-inset-top));padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}#toast{bottom:calc(22px + env(safe-area-inset-bottom))}
 @media(max-width:640px){header{gap:2px 8px;padding-bottom:0}header h1{order:1}#sync{order:2;min-width:0;flex:1;justify-content:flex-end;gap:8px}#syncmsg{font-size:12px;line-height:1.3;text-align:right;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#syncbtn{flex:none;min-height:34px;padding:0 10px;font-size:14px}header nav{order:3;width:100%;justify-content:space-between}header nav button{padding:0 9px}}
 .qrev{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}.qrev button{min-height:30px;padding:0 10px;font-size:14px}
@@ -155,7 +155,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <ul class="sub small" style="margin:0;padding-left:20px"><li>5번 동기화가 연결되어 있어야 합니다. 알림을 받을 기기마다 위 단추를 한 번씩 누르세요. 시간은 모든 기기가 같습니다.</li><li>깃허브가 붐비면 정한 시간보다 늦게 올 수 있어요.</li><li>PC는 크롬이 켜져 있을 때 뜹니다. 꺼져 있었다면 크롬을 켤 때 나와요.</li><li>아이폰과 아이패드는 홈 화면에 추가한 체화노트에서만 됩니다.</li></ul></div>
 <div class="stack"><h3>7. 백업</h3><p>기록을 파일 하나로 저장해 둡니다. 기록은 지금 쓰는 브라우저(또는 앱) 안에 있어서, 인터넷 사용 기록을 지우거나 앱을 삭제하면 함께 사라질 수 있어요. 가끔 백업해 두세요.</p>
 <p class="sub small">백업을 불러오면 이 기기의 기록이 백업 내용으로 바뀝니다. 5번 동기화를 켜 두었다면 바뀌지 않고 합쳐져요. 백업 파일에 토큰은 들어가지 않습니다.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 26일 20시 34분</span></p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 26일 20시 53분</span></p></div>
 <div class="stack"><h3>8. 내 연구를 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 </section></main>
@@ -4741,6 +4741,7 @@ function pgnBox() {
 // 항목과 기본값은 리체스 분석판의 탐색기 설정과 같다
 const DB = { on: false, gear: false, url: '', data: null, err: '', tm: 0, seen: new Map() };
 const SPEEDS = [['ultraBullet', '울트라불릿'], ['bullet', '불릿'], ['blitz', '블리츠'], ['rapid', '래피드'], ['classical', '클래시컬'], ['correspondence', '통신전']], RATES = [400, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500];
+const whenK = () => S.cfg.dbs.db === 'masters' && S.cfg.dbs.pl ? 'pl' : S.cfg.dbs.db; // 고른 선수의 기간은 마스터스 전체의 기간과 따로 둔다
 function dbUrl(fen) {
   const c = S.cfg.dbs, q = new URLSearchParams({ fen, moves: 12 }), a = c.since[c.db], b = c.until[c.db];
   if (c.db === 'masters') q.set('topGames', 15);
@@ -4815,9 +4816,9 @@ async function msLoad() { // 고른 선수의 경기를 준비한다
 const msUci = m => { const q = i => 'abcdefgh'[i & 7] + ((i >> 3) + 1); return q(m & 63) + q(m >> 6 & 63) + ['', 'q', 'r', 'b', 'n'][m >> 12]; };
 // 지금 자리의 통계. 리체스 DB가 돌려주는 것과 같은 모양으로 만들어 같은 표에 그린다
 function msQuery(fen) {
-  const G = MS.d, c = S.cfg.dbs, [ha, hb] = msHash(fen), sd = c.ps || '', y0 = +(c.since.masters || 0), y1 = +(c.until.masters || 9999), M = new Map(), hit = [], T = [0, 0, 0], ch = new Chess(fen);
+  const G = MS.d, c = S.cfg.dbs, [ha, hb] = msHash(fen), sd = c.ps || '', y0 = +(c.since.pl || 0), y1 = +(c.until.pl || 9999), M = new Map(), hit = [], T = [0, 0, 0], ch = new Chess(fen);
   for (let g = sd === 'b' ? G.nw : 0, e = sd === 'w' ? G.nw : G.n; g < e; g++) {
-    if (G.y[g] ? G.y[g] < y0 || G.y[g] > y1 : c.since.masters || c.until.masters) continue;
+    if (G.y[g] ? G.y[g] < y0 || G.y[g] > y1 : c.since.pl || c.until.pl) continue;
     for (let i = G.at[g], z = G.at[g + 1]; i < z; i++) if (G.A[i] === ha && G.B[i] === hb) { const m = G.mv[i], w = G.res[g]; T[w]++; hit.push([g, i - G.at[g]]); if (m !== 65535) { let r = M.get(m); if (!r) M.set(m, r = [0, 0, 0]); r[w]++; } break; }
   }
   const moves = []; for (const [m, r] of [...M].sort((a, b) => b[1][0] + b[1][1] + b[1][2] - a[1][0] - a[1][1] - a[1][2]).slice(0, 14)) { const u = msUci(m); try { const x = ch.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); ch.undo(); moves.push({ uci: u, san: x.san, white: r[0], draws: r[1], black: r[2] }); } catch {} }
@@ -4873,11 +4874,11 @@ function renderDb() {
   const nf = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : n.toLocaleString('ko-KR');
   const bar = (w, d, b) => { const t = w + d + b || 1; return `<div class="wdl" title="백 ${Math.round(w / t * 100)}%, 무 ${Math.round(d / t * 100)}%, 흑 ${Math.round(b / t * 100)}%">${[w, d, b].map(v => { const p = v / t * 100; return `<i style="width:${p}%">${p >= 14 ? Math.round(p) + '%' : ''}</i>`; }).join('')}</div>`; };
   let h = `<div class="dbh"><button data-db="masters" aria-pressed="${c.db === 'masters'}">마스터스</button><button data-db="lichess" aria-pressed="${c.db === 'lichess'}">리체스</button><button data-gear aria-pressed="${DB.gear}">설정</button></div>`;
-  if (pl && !DB.gear) h += `<div class="plh"><b title="${esc(pl)}">${esc(pl)}</b>${[['', '모두'], ['w', '백'], ['b', '흑']].map(([k, t]) => `<button data-ps="${k}" aria-pressed="${(c.ps || '') === k}" title="${k ? `이 선수가 ${t}인 경기만` : '백과 흑 모두'}">${t}</button>`).join('')}<button data-plx title="모든 마스터 보기" aria-label="모든 마스터 보기">×</button></div>`;
+  if (pl && !DB.gear) h += `<div class="plh"><b title="${esc(pl)}">${esc(pl)}</b>${[['', '모두'], ['w', '백'], ['b', '흑']].map(([k, t]) => `<button data-ps="${k}" aria-pressed="${(c.ps || '') === k}" title="${k ? `이 선수가 ${t}인 경기만` : '백과 흑 모두'}">${t}</button>`).join('')}<button data-plx title="모든 마스터 보기" aria-label="모든 마스터 보기">×</button></div>${c.since.pl || c.until.pl ? `<p class="small sub dbm">${esc([c.since.pl && c.since.pl + '년부터', c.until.pl && c.until.pl + '년까지'].filter(Boolean).join(' '))}만 보는 중 <button class="txt small" data-pwx>전체 기간</button></p>` : ''}`;
   if (DB.gear) {
     const y = c.db === 'masters', chip = (k, v, t, on) => `<button data-${k}="${v}" aria-pressed="${on}">${t}</button>`;
     h += `<div class="stack gear">${y ? msGear() : `<div><p class="nh">시간제한</p><div class="chips">${SPEEDS.map(([k, t]) => chip('sp', k, t, c.speeds.includes(k))).join('')}</div></div><div><p class="nh">평균 레이팅</p><div class="chips">${RATES.map(n => chip('rt', n, n, c.ratings.includes(n))).join('')}</div></div>`}
-    <div class="two"><label class="small">부터<input type="${y ? 'number' : 'month'}" data-when="since" min="${y ? 1952 : '1952-01'}" value="${esc((c.since[c.db] || '').slice(0, y ? 4 : 7))}"></label><label class="small">까지<input type="${y ? 'number' : 'month'}" data-when="until" min="${y ? 1952 : '1952-01'}" value="${esc((c.until[c.db] || '').slice(0, y ? 4 : 7))}"></label></div></div>`;
+    <div class="two"><label class="small">부터<input type="${y ? 'number' : 'month'}" data-when="since" min="${pl ? 1800 : y ? 1952 : '1952-01'}" value="${esc((c.since[whenK()] || '').slice(0, y ? 4 : 7))}"></label><label class="small">까지<input type="${y ? 'number' : 'month'}" data-when="until" min="${pl ? 1800 : y ? 1952 : '1952-01'}" value="${esc((c.until[whenK()] || '').slice(0, y ? 4 : 7))}"></label></div></div>`;
   } else if (DB.err) h += DB.err === 'none' ? '<p class="small dbm">이 기기에는 선수별 기보가 없어요. <button class="txt" data-setup>설정에서 넣기</button> <button class="txt" data-plx>모든 마스터 보기</button></p>' : DB.err === 'token' ? '<p class="small dbm">이 DB는 리체스 토큰이 있어야 열려요. <button class="txt" data-setup>설정에서 토큰 넣기</button></p>' : `<p class="small bad dbm">${esc(DB.err)}</p>`;
   else if (!DB.data) h += '<p class="small sub dbm">불러오는 중</p>';
   else {
@@ -4909,7 +4910,7 @@ $('#dbbtn').onclick = () => { if (!PH.matches) return toggleDb(); if (DB.on && p
 $('#db').onclick = e => {
   const b = e.target.closest('button'), d = b?.dataset || {}, c = S.cfg.dbs, flip = (l, v) => l.includes(v) ? (l.length > 1 ? l.filter(x => x !== v) : l) : [...l, v];
   if (d.mg !== undefined) return msOpen(+d.mg, +d.mi); if ('pm' in d) { MS.more = (MS.more || 12) + 50; const t = $('#db').scrollTop; renderDb(); $('#db').scrollTop = t; return; }
-  if (d.pl) { c.pl = d.pl; c.ps = ''; MS.q = ''; MS.err = ''; DB.gear = false; } else if ('plx' in d) { delete c.pl; MS.err = ''; } else if (d.ps !== undefined) c.ps = d.ps;
+  if ('pwx' in d) { delete c.since.pl; delete c.until.pl; } else if (d.pl) { c.pl = d.pl; c.ps = ''; delete c.since.pl; delete c.until.pl; MS.q = ''; MS.err = ''; DB.gear = false; } else if ('plx' in d) { delete c.pl; MS.err = ''; } else if (d.ps !== undefined) c.ps = d.ps;
   else if (d.db) c.db = d.db; else if ('gear' in d) DB.gear = !DB.gear; else if ('setup' in d) return show('setup');
   else if (d.sp) c.speeds = SPEEDS.map(x => x[0]).filter(x => flip(c.speeds, d.sp).includes(x)); else if (d.rt) c.ratings = RATES.filter(x => flip(c.ratings, +d.rt).includes(x));
   else { const m = e.target.closest('tr')?.dataset.s; if (!m) return; return go(tryAdd(W.cur, m), { user: true }); }
@@ -4917,7 +4918,7 @@ $('#db').onclick = e => {
 };
 $('#db').addEventListener('input', e => { if (e.target.id === 'plq') { MS.q = e.target.value; $('#pll').innerHTML = msList(); } });
 $('#db').addEventListener('keydown', e => { if (e.target.id !== 'plq') return; e.stopPropagation(); if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('#pll button')?.click(); } });
-$('#db').onchange = e => { const k = e.target.dataset.when, c = S.cfg.dbs; if (!k) return; const v = e.target.value; if (v && !/^\d{4}(-\d{2})?$/.test(v)) return; c[k][c.db] = v; save('cfg'); renderDb(); };
+$('#db').onchange = e => { const k = e.target.dataset.when, c = S.cfg.dbs; if (!k) return; const v = e.target.value; if (v && !/^\d{4}(-\d{2})?$/.test(v)) return; c[k][whenK()] = v; save('cfg'); renderDb(); };
 
 // ---------- 열기 ----------
 function open(kind, o) { fkBack = null; note(); ++runId; bub = null; placeBub(); clearPre(); if (kind !== 'game') toolsOff(); if (dirty) recalc(); $('#okmark')?.remove(); W = { kind, nodes: new Map(), flip: false, D: null, ...o }; W.dirtyTree = true; }
