@@ -66,7 +66,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:55;background:#333;background:light-dark(#333,#efefef);color:#fff;color:light-dark(#fff,#222);padding:9px 16px;border-radius:6px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px)}#toast .txt{color:#8cc4ff;color:light-dark(#8cc4ff,#1b6fc2);min-height:28px;flex:none}
 #moves.all.fold .vs,#moves.all.fold .int:not(:has(.cm)){display:none}
 .gl1{display:grid;grid-template-columns:38px minmax(0,1fr) auto auto auto;gap:9px;align-items:center;padding:4px 12px;font-size:13px;line-height:1.35;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}.gl1:hover{background:var(--pan2)}.nmz{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.rt{color:var(--sub)}.rs{padding:1px 5px;border-radius:3px;background:#8a8783;color:#fff}.rs.w{background:#fff;color:#333;outline:1px solid var(--line)}.rs.b{background:#33302c;color:#fff}#db .nh{font-size:13px;font-weight:600;color:var(--sub)}
-#eng{flex:none;padding:7px 12px 8px;border-bottom:1px solid var(--line);background:var(--pan2)}.pv{display:grid;grid-template-columns:52px minmax(0,1fr);height:27px;line-height:27px;font-size:15px}.pv.sub{display:block}.pv b{font-weight:700}.pv span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pv button{min-height:0;border:0;background:none;padding:0 2px;font-weight:400}.pv button:hover{color:var(--acc)}
+#eng{flex:none;padding:7px 12px 8px;border-bottom:1px solid var(--line);background:var(--pan2)}.pv{display:grid;grid-template-columns:52px minmax(0,1fr);height:27px;line-height:27px;font-size:15px}.pv.sub{display:block}.eoff{display:none}.pv b{font-weight:700}.pv span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.pv button{min-height:0;border:0;background:none;padding:0 2px;font-weight:400}.pv button:hover{color:var(--acc)}
 #mvhead{padding:6px 8px 6px 14px;min-height:44px;border-bottom:1px solid var(--line)}
 #moves.all{grid-template-columns:42px 1fr 1fr;padding:0;font-size:16px;line-height:1.45}#moves.all .ix{background:var(--pan2);border-right:1px solid var(--line);align-self:stretch;padding:6px 0;font-size:14px}#moves.all .e{padding:6px 10px}
 #moves.all>.m{padding:6px 10px;border-radius:0;gap:0}#moves.all .m b{margin-left:1px}#moves.all .mid{color:#9a5a00;color:light-dark(#9a5a00,#e0a040)}
@@ -77,7 +77,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 
 .ph{display:flex;align-items:center;gap:6px}.ph h3{font-size:15px;margin-right:auto}.ph button{min-height:30px;padding:0 10px;font-size:14px}
 @media(max-width:900px){#rest{grid-column:1/-1;order:4;margin-top:0}#v-work{gap:14px;grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(230px,280px);height:auto}#bwrap{width:100%}#left{grid-column:1/-1;order:3}#list{display:block}.box{max-height:300px!important}#right{max-height:calc(100vw - 180px)}}
-@media(max-width:640px){#v-work{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}#right{max-height:420px}#bar{padding-left:10px;gap:8px}#msg{font-size:16px}#bar button{padding:0 11px}}
+@media(max-width:640px){#v-work{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}#right{max-height:none}#mvhead{order:-1;padding:0 6px 0 0;gap:0}#mvhead button[aria-pressed]{border:0;border-radius:0;background:none;min-height:46px;padding:0 15px;font-size:15px;color:var(--sub)}#mvhead button[aria-pressed=true]{color:var(--acc);box-shadow:inset 0 -3px var(--acc)}#mvhead #allbtn{margin-left:auto;min-height:34px;padding:0 9px;font-size:14px}#moves{max-height:330px}#right[data-tab=eng]>:not(#mvhead,#eng),#right[data-tab=db]>:not(#mvhead,#db),#right[data-tab=moves]>:is(#eng,#db){display:none!important}#right[data-tab=db] #db{max-height:60vh;border:0}#right[data-tab=eng] #eng{border:0;background:none;padding:10px 14px 14px}#right[data-tab=eng] #eng>p:first-child{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#right[data-tab=eng] .eoff{display:inline-block;min-height:32px;padding:0 10px;font-size:13px}#right[data-tab=eng] .pv{height:auto;min-height:40px;line-height:1.7;padding:6px 0;font-size:16px;border-top:1px solid var(--line)}#right[data-tab=eng] .pv span{white-space:normal}#mid #navb{margin-top:6px;border:0;border-radius:6px;background:var(--pan)}#mid #navb button{min-height:48px}#mid #navb button:active{background:var(--pan2)}#mid #navb+#bar{margin-top:6px}#bar{padding-left:10px;gap:8px}#msg{font-size:16px}#bar button{padding:0 11px}}
 </style>
 <main><style>
 #v-home{max-width:1180px;margin:0 auto;padding:20px 16px 56px;display:grid;gap:14px}#hero{padding:24px;display:grid;gap:12px}#hero h2{font-size:28px;font-weight:750}#hero .go{min-height:48px;padding:0 22px;font-size:17px}
@@ -103,7 +103,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 </style><section id="v-home" hidden></section><section id="v-rev" class="page" hidden></section><section id="v-games" class="page" hidden></section><section id="v-study" class="page" hidden></section><section id="v-work" hidden>
 <div id="left" class="pan"><div id="lhead"></div><div id="list"></div></div>
 <div id="mid"><div id="bwrap"><div id="board" aria-label="체스판"></div></div><div id="bar"></div></div>
-<div id="right" class="pan"><div id="note" hidden></div><div class="ph" id="mvhead"><h3 id="mvh">기보</h3><button id="engbtn" hidden>엔진</button><button id="dbbtn" hidden>DB</button><button id="allbtn" hidden>전체 라인</button></div><div id="eng" hidden></div><div id="moves"></div><div id="db" hidden></div><div id="alts" class="row" hidden></div><div id="navb"><button data-n="first" title="처음으로 (Home)" aria-label="처음으로"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7"/></svg></button><button data-n="prev" title="이전 수 (←)" aria-label="이전 수"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg></button><button data-n="next" title="다음 수 (→)" aria-label="다음 수"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button><button data-n="last" title="마지막으로 (End)" aria-label="마지막으로"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7"/></svg></button><button data-n="flip" title="판 뒤집기 (F)" aria-label="판 뒤집기"><svg viewBox="0 0 24 24"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg></button></div></div>
+<div id="right" class="pan"><div id="note" hidden></div><div class="ph" id="mvhead"><h3 id="mvh">기보</h3><button id="tabm" hidden>기보</button><button id="engbtn" hidden>엔진</button><button id="dbbtn" hidden>DB</button><button id="allbtn" hidden>전체 라인</button></div><div id="eng" hidden></div><div id="moves"></div><div id="db" hidden></div><div id="alts" class="row" hidden></div><div id="navb"><button data-n="first" title="처음으로 (Home)" aria-label="처음으로"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7"/></svg></button><button data-n="prev" title="이전 수 (←)" aria-label="이전 수"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg></button><button data-n="next" title="다음 수 (→)" aria-label="다음 수"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button><button data-n="last" title="마지막으로 (End)" aria-label="마지막으로"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7"/></svg></button><button data-n="flip" title="판 뒤집기 (F)" aria-label="판 뒤집기"><svg viewBox="0 0 24 24"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg></button></div></div>
 <div id="rest" class="pan" hidden></div>
 </section>
 <style>
@@ -119,12 +119,13 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <div><label for="months">경기를 가져올 기간</label><select id="months"><option value="1">이번 달</option><option value="3">최근 3개월</option><option value="6">최근 6개월</option><option value="12">최근 12개월</option></select></div></div>
 <p class="sub small">연구와 비교할 경기 종류</p>
 <div class="row" id="tcs"><label><input type="checkbox" value="rapid">래피드</label><label><input type="checkbox" value="blitz">블리츠</label><label><input type="checkbox" value="bullet">불릿</label><label><input type="checkbox" value="daily">데일리</label></div></div>
-<div class="stack"><h3>2. 리체스 연구</h3>
+<div class="stack"><h3>2. 내 연구</h3>
 <p>리체스에 만들어 둔 내 연구를 레파토리로 씁니다. <b>읽기만 하기 때문에 리체스의 연구는 바뀌지 않아요.</b></p>
 <details id="tkhow" open><summary>연결하는 방법</summary><ol style="margin:0;padding-left:22px" class="stack"><li><a href="https://lichess.org/account/oauth/token/create?scopes[]=study:read&amp;description=%EC%B2%B4%ED%99%94%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener">리체스 토큰 만들기</a>를 엽니다. 로그인하라고 나오면 내 리체스 계정으로 로그인하세요.</li><li>필요한 권한(연구 읽기)은 이미 골라져 있어요. 다른 것은 켜지 말고 맨 아래의 만들기 버튼을 누릅니다.</li><li>lip_ 로 시작하는 글자가 나오면 복사합니다. 한 번만 보여 주니 바로 복사하세요.</li><li>아래 칸에 붙여 넣고 <b>내 연구 모두 가져오기</b>를 누릅니다.</li></ol></details>
 <p class="sub small">토큰은 비밀번호 대신 쓰는 열쇠예요. 이 열쇠로는 비공개와 일부 공개 연구까지 읽을 수 있으니 다른 사람에게 알려 주지 마세요. 이 기기에만 저장되고 리체스로만 보냅니다. 오프닝 DB를 볼 때도 씁니다.</p>
 <div><label for="token">리체스 토큰</label><input id="token" type="password" autocomplete="off"></div>
 <div class="row"><button id="allstudy" class="go">내 연구 모두 가져오기</button></div>
+<details><summary>슥슥이닷컴 연구 가져오기</summary><ol style="margin:0;padding-left:22px" class="stack"><li><a href="https://ssgssg2.com/research" target="_blank" rel="noopener">슥슥이닷컴</a>에서 가져올 연구를 엽니다.</li><li>연구 제목 옆의 공유 단추를 누르고 <b>연구 전체를 파일로 저장</b>을 고릅니다. 형식을 물으면 <b>PGN</b>을 고르세요.</li><li>아래 단추를 눌러 그 파일을 고릅니다.</li></ol><div class="row" style="margin-top:8px"><button id="pickssg">저장한 파일 고르기</button></div><p class="sub small">슥슥이닷컴에서 연구를 고쳤다면 파일을 같은 이름으로 다시 저장해 넣으세요. 이 연구는 저절로 새로 받지 않고, 기기마다 따로 넣어야 합니다.</p></details>
 <details><summary>연구 주소나 PGN 파일로 하나씩 추가</summary><div class="stack"><p class="sub small">공개 연구는 토큰 없이 주소만 넣어도 됩니다. 리체스를 쓰지 않는다면 다른 곳에서 만든 PGN 파일을 넣으세요.</p><div><label for="studyurl">연구 주소 (여러 개면 한 줄에 하나씩)</label><textarea id="studyurl" placeholder="https://lichess.org/study/abcd1234" spellcheck="false"></textarea></div>
 <div class="row"><button id="addstudy">연구 추가</button><button id="pickpgn">PGN 파일로 추가</button><input type="file" id="pgnfile" accept=".pgn,.txt" multiple hidden></div></div></details>
 <p id="studymsg" role="status"></p><div id="studies" class="stack"></div></div>
@@ -143,10 +144,16 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <ul class="sub small" style="margin:0;padding-left:20px"><li><b>올라가는 것:</b> 연습 목록과 거기 담은 경기, 복습 일정, 틀린 횟수, 메모, 체화노트에서 고친 내용, 연구 주소</li><li><b>올라가지 않는 것:</b> 연구 내용, 토큰</li><li>토큰은 약 1년 뒤에 끝나요. 그때 새로 만들어 넣으면 기록은 그대로 이어집니다.</li><li>아이폰과 아이패드는 홈 화면에 추가한 체화노트에서 연결하세요. 사파리로 연 화면과는 기록이 따로 저장됩니다.</li></ul>
 <div><label for="ghtoken">깃허브 토큰</label><input id="ghtoken" type="password" autocomplete="off"></div>
 <div class="row"><button id="ghgo" class="go">연결하고 맞추기</button><button id="ghoff" hidden>동기화 끄기</button></div><p id="ghmsg" role="status"></p></div>
-<div class="stack"><h3>6. 백업</h3><p>기록을 파일 하나로 저장해 둡니다. 기록은 지금 쓰는 브라우저(또는 앱) 안에 있어서, 인터넷 사용 기록을 지우거나 앱을 삭제하면 함께 사라질 수 있어요. 가끔 백업해 두세요.</p>
+<div class="stack"><h3>6. 복습 알림 <span class="sub small">(선택)</span></h3>
+<p>복습할 것이 있는 날, 정한 시간에 휴대폰과 PC로 알려 줍니다. 복습할 것이 없는 날은 울리지 않아요.</p>
+<div><label for="alhour">알림 시간</label><select id="alhour"></select></div>
+<div class="row"><button id="algo" class="go">이 기기에서 알림 받기</button><button id="aloff" hidden>이 기기 알림 끄기</button></div><p id="almsg" role="status"></p>
+<details id="alhow" open hidden><summary>처음 한 번만 할 일</summary><ol style="margin:0;padding-left:22px" class="stack"><li><a id="alfile" target="_blank" rel="noopener">깃허브에 알림 파일 만들기</a>를 엽니다. 내용은 이미 채워져 있어요. 고치지 말고 <b>Commit changes</b>를 두 번 누릅니다. 한 기기에서만 하면 됩니다.</li><li><a id="alrun" target="_blank" rel="noopener">알림 시험하기</a>를 열고 <b>Run workflow</b>를 두 번 누릅니다. 1~2분 안에 알림이 오면 끝이에요.</li></ol></details>
+<ul class="sub small" style="margin:0;padding-left:20px"><li>5번 동기화가 연결되어 있어야 합니다. 알림을 받을 기기마다 위 단추를 한 번씩 누르세요. 시간은 모든 기기가 같습니다.</li><li>깃허브가 붐비면 정한 시간보다 늦게 올 수 있어요.</li><li>PC는 크롬이 켜져 있을 때 뜹니다. 꺼져 있었다면 크롬을 켤 때 나와요.</li><li>아이폰과 아이패드는 홈 화면에 추가한 체화노트에서만 됩니다.</li></ul></div>
+<div class="stack"><h3>7. 백업</h3><p>기록을 파일 하나로 저장해 둡니다. 기록은 지금 쓰는 브라우저(또는 앱) 안에 있어서, 인터넷 사용 기록을 지우거나 앱을 삭제하면 함께 사라질 수 있어요. 가끔 백업해 두세요.</p>
 <p class="sub small">백업을 불러오면 이 기기의 기록이 백업 내용으로 바뀝니다. 5번 동기화를 켜 두었다면 바뀌지 않고 합쳐져요. 백업 파일에 토큰은 들어가지 않습니다.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 25일 12시 58분</span></p></div>
-<div class="stack"><h3>7. 내 연구를 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 26일 13시 07분</span></p></div>
+<div class="stack"><h3>8. 내 연구를 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 </section></main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="p-wk" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.000000, 5.000000)" stroke="#000000" stroke-width="1.5">
@@ -251,6 +258,40 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
         <path d="M10,0 C8.15833333,0 6.66666667,1.50129032 6.66666667,3.35483871 C6.66666667,4.10129032 6.90833333,4.78903226 7.31666667,5.35096774 C5.69166667,6.29032258 4.58333333,8.04322581 4.58333333,10.0645161 C4.58333333,11.7670968 5.36666667,13.2851613 6.59166667,14.2832258 C4.09166667,15.1722581 0.416666667,18.9380645 0.416666667,25.5806452 L19.5833333,25.5806452 C19.5833333,18.9380645 15.9083333,15.1722581 13.4083333,14.2832258 C14.6333333,13.2851613 15.4166667,11.7670968 15.4166667,10.0645161 C15.4166667,8.04322581 14.3083333,6.29032258 12.6833333,5.35096774 C13.0916667,4.78903226 13.3333333,4.10129032 13.3333333,3.35483871 C13.3333333,1.50129032 11.8416667,0 10,0 Z" />
     </g>
 </defs></svg>
+<script type="text/plain" id="almjs">// 체화노트 복습 알림: 정한 시간이 지났고 복습할 것이 있으면, 알림을 켠 기기들에 하루 한 번 보낸다. 체화노트가 만든 파일
+import crypto from 'node:crypto';
+const API = process.env.GITHUB_API_URL || 'https://api.github.com', REPO = process.env.GITHUB_REPOSITORY, TEST = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
+const api = (path, opt = {}) => fetch(`${API}/repos/${REPO}/${path}`, { ...opt, headers: { Authorization: 'Bearer ' + process.env.TOKEN, Accept: 'application/vnd.github.object+json', ...opt.headers } });
+const read = async name => {
+  const q = await api('contents/' + name); if (q.status === 404) return null; if (!q.ok) throw new Error(name + ' ' + q.status); const f = await q.json();
+  const text = f.content ? Buffer.from(f.content, 'base64').toString() : await (await api('git/blobs/' + f.sha, { headers: { Accept: 'application/vnd.github.raw+json' } })).text(); return { sha: f.sha, d: JSON.parse(text) };
+};
+const b = x => Buffer.from(x).toString('base64url'), ub = x => Buffer.from(x, 'base64url'), mac = (k, d) => crypto.createHmac('sha256', k).update(d).digest();
+export function seal(sub, text) { // 웹 푸시 표준(RFC 8291)대로 그 기기만 열 수 있게 잠근다
+  const to = ub(sub.keys.p256dh), auth = ub(sub.keys.auth), salt = crypto.randomBytes(16), e = crypto.createECDH('prime256v1'), from = e.generateKeys(), one = Buffer.from([1]);
+  const ikm = mac(mac(auth, e.computeSecret(to)), Buffer.concat([Buffer.from('WebPush: info\0'), to, from, one])), prk = mac(salt, ikm);
+  const key = mac(prk, Buffer.concat([Buffer.from('Content-Encoding: aes128gcm\0'), one])).subarray(0, 16), iv = mac(prk, Buffer.concat([Buffer.from('Content-Encoding: nonce\0'), one])).subarray(0, 12);
+  const c = crypto.createCipheriv('aes-128-gcm', key, iv), body = Buffer.concat([c.update(Buffer.concat([Buffer.from(text), Buffer.from([2])])), c.final(), c.getAuthTag()]), size = Buffer.alloc(4); size.writeUInt32BE(4096);
+  return Buffer.concat([salt, size, Buffer.from([from.length]), from, body]);
+}
+async function send(A, sub, text) {
+  const head = b(JSON.stringify({ typ: 'JWT', alg: 'ES256' })) + '.' + b(JSON.stringify({ aud: new URL(sub.endpoint).origin, exp: Math.floor(Date.now() / 1000) + 43200, sub: A.url }));
+  const sig = crypto.sign('sha256', Buffer.from(head), { key: crypto.createPrivateKey({ key: A.key, format: 'jwk' }), dsaEncoding: 'ieee-p1363' });
+  return (await fetch(sub.endpoint, { method: 'POST', headers: { Authorization: `vapid t=${head}.${b(sig)}, k=${A.pub}`, 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '43200', Urgency: 'high' }, body: seal(sub, text) })).status;
+}
+async function main() {
+  const A = (await read('alarm.json'))?.d, R = (await read('record.json'))?.d?.d; if (!A || !Object.keys(A.subs).length) return console.log('알림을 켠 기기가 없습니다');
+  const at = (process.env.NOW ? +process.env.NOW : Date.now()) + 6e5, p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: A.tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(at).map(x => [x.type, x.value])), day = `${p.year}-${p.month}-${p.day}`;
+  const L = await read('alarm-last.json'); if (!TEST && (+p.hour < A.hour || L?.d.day === day)) return console.log('아직 보낼 때가 아니거나 오늘은 이미 보냈습니다');
+  const ok = u => { if (!u.startsWith('ch:')) return !!R.g?.[u]; const id = /lichess\.org\/study\/(\w{8})/.exec(u)?.[1]; return !id || id in (R.st || {}); };
+  const n = Object.values(R?.rev || {}).filter(v => v.st < 5 && v.due && v.due <= at && ok(v.u)).length; if (!TEST && !n) return console.log('오늘 복습할 것이 없습니다');
+  const text = JSON.stringify(TEST ? { title: '체화노트', body: `알림이 연결됐어요. 지금 복습할 것은 ${n}개예요.` } : { title: '체화노트', body: `오늘 복습할 것이 ${n}개 있어요.` });
+  let good = 0; for (const s of Object.values(A.subs)) { let c; try { c = await send(A, s.sub, text); } catch (e) { c = e.message; } if (c >= 200 && c < 300) good++; console.log(s.name, c); }
+  if (!good) throw new Error('알림을 보내지 못했습니다. 체화노트 설정에서 알림을 껐다가 다시 켜 주세요.');
+  if (!TEST) { const w = await api('contents/alarm-last.json', { method: 'PUT', body: JSON.stringify({ message: '복습 알림 보냄', content: Buffer.from(JSON.stringify({ day })).toString('base64'), ...(L && { sha: L.sha }) }) }); if (!w.ok) throw new Error('보낸 날짜를 적지 못했습니다 ' + w.status); }
+}
+if (REPO) await main();
+</script>
 <script type="text/plain" id="sfjs">/*!
  * Stockfish.js 19 (c) 2026, Chess.com, LLC
  * https://github.com/nmrugg/stockfish.js
@@ -3803,12 +3844,15 @@ function analyze(g, rep, strict, reach, start = 0) {
   return book ? { t: 'done', ply: book, outs } : { t: 'none', outs };
 }
 
+// 초반만 겹친 경기는 그 오프닝으로 보지 않는다. 상대가 3수까지 연구를 따라오지 않았거나, 내가 첫 수부터 다른 오프닝을 둔 경기.
+// 내가 2~3수에 외운 수를 틀린 것은 연습할 거리라서 그대로 이탈로 남긴다
+const FOLLOW = 3, tooEarly = a => a.t === 'opp' ? a.ply < FOLLOW * 2 : a.t === 'mine' && a.ply < 2;
 const DAY = 864e5, STEPS = [0, 1, 3, 7, 16, 35, 90];
 function buildCards(games, rep, cfg, train, ignored) {
   const cards = new Map(), reach = {}, res = new Map();
   for (const g of games) {
     if (!cfg.tc.includes(g.tc)) continue;
-    const a = analyze(g, rep, cfg.strict, reach); res.set(g.u, a);
+    let a = analyze(g, rep, cfg.strict, reach); while (tooEarly(a) && a.next) a = a.next; if (tooEarly(a)) a = { t: 'none', outs: [] }; res.set(g.u, a);
     if (a.t !== 'mine') continue;
     if (ignored[a.id + '|' + a.played]) { a.ignored = true; continue; }
     let c = cards.get(a.id); if (!c) cards.set(a.id, c = { id: a.id, side: g.c, k: g.k[a.ply], occ: [] });
@@ -4205,6 +4249,9 @@ function nav(a) {
   if (n && n !== c) go(n, { user: true }); else if (a === 'next' && W.D?.resume) W.D.resume();
 }
 $('#navb').onclick = e => nav(e.target.closest('button')?.dataset.n);
+// 휴대폰에서는 앞뒤로 넘기는 단추를 보드 바로 아래에 둔다(보드를 보면서 누르게)
+const PH = matchMedia('(max-width:640px)');
+{ const q = PH, put = () => q.matches ? $('#bwrap').after($('#navb')) : $('#right').append($('#navb')); q.addEventListener('change', () => { put(); if (W?.cur) { renderEng(); renderDb(); setTab(); } }); put(); }
 addEventListener('keydown', e => {
   if (view !== 'work' || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || $('#dlg')) return;
   const a = { ArrowLeft: 'prev', ArrowRight: 'next', ArrowUp: 'up', ArrowDown: 'down', Home: 'first', End: 'last', }[e.key.startsWith('Arrow') && e.shiftKey ? { ArrowLeft: 'ArrowUp', ArrowRight: 'ArrowDown' }[e.key] : e.key];
@@ -4337,7 +4384,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') shutBub(); });
 addEventListener('resize', () => bub && placeBub());
 function paintMoves() {
   const el = $('#moves'), on2 = !!W.all; if (on2) wholeStudy(); renderNote(); renderEng(); renderDb(); el.classList.toggle('all', on2); el.classList.toggle('fold', !!W.fold); if (on2) paintAll(el); else { el._w = null; paintLine(el); } el.querySelector('.m.on')?.classList.remove('on');
-  $('#mvh').textContent = on2 ? '전체 라인' : '기보'; $('#allbtn').textContent = W.back ? (busyBack() ? '문제로' : '돌아가기') : on2 ? '기보만' : '전체 라인'; $('#allbtn').hidden = !W.q0;
+  $('#mvh').textContent = on2 ? '전체 라인' : '기보'; $('#allbtn').textContent = W.back ? (busyBack() ? '문제로' : '돌아가기') : on2 ? '기보만' : '전체 라인'; $('#allbtn').hidden = !W.q0; setTab();
   const on = el.querySelector(`[data-id="${W.cur.id}"]`);
   if (on) { on.classList.add('on'); const a = on.getBoundingClientRect(), b = el.getBoundingClientRect(); if (a.top < b.top + 6 || a.bottom > b.bottom - 6) el.scrollTop += a.top - b.top - b.height / 2; } else el.scrollTop = 0;
 }
@@ -4445,11 +4492,11 @@ function renderEng() {
   const X = $('#eng'), B1 = $('#engbtn'), can = canEng(); B1.hidden = !(can || E.on) || !W?.cur; B1.textContent = E.on ? '엔진 끄기' : '엔진'; X.hidden = !E.on; if (!E.on || !W?.cur) return;
   const fen = fenOf(W.cur), ply = W.cur.ply; if (E.err) { X.innerHTML = `<p class="bad small">${esc(E.err)}</p>`; return; }
   if (E.want !== fen || E.cur !== fen) engGo(fen); const over = new Chess(fen).isGameOver(), l = E.cur === fen ? E.lines.filter(Boolean) : [];
-  X.innerHTML = `<p class="small sub">Stockfish${l.length ? `, 깊이 ${E.depth}` : ''}</p>` + (over ? '<p class="small">경기가 끝난 자리예요.</p>' : [0, 1, 2].map(i => l[i] ? `<div class="pv"><b class="${l[i].v < 0 ? 'neg' : ''}">${l[i].sc}</b><span>${l[i].san.map((x, j) => { const p = ply + j; return `<button data-l="${i}" data-j="${j}">${p % 2 ? (j ? '' : `${(p >> 1) + 1}...`) : `${(p >> 1) + 1}.`}${esc(x)}</button>`; }).join(' ')}</span></div>` : `<div class="pv sub">${i || l.length ? '' : '계산하는 중'}</div>`).join(''));
-  const b = engArrows().map(x => x.uci + x.k.map(v => v.toFixed(1))).join(); if (b !== E.best) { E.best = b; paintShapes(); }
+  X.innerHTML = `<p class="small sub">Stockfish${l.length ? `, 깊이 ${E.depth}` : ''}<button data-off class="eoff">엔진 끄기</button></p>` + (over ? '<p class="small">경기가 끝난 자리예요.</p>' : [0, 1, 2].map(i => l[i] ? `<div class="pv"><b class="${l[i].v < 0 ? 'neg' : ''}">${l[i].sc}</b><span>${l[i].san.map((x, j) => { const p = ply + j; return `<button data-l="${i}" data-j="${j}">${p % 2 ? (j ? '' : `${(p >> 1) + 1}...`) : `${(p >> 1) + 1}.`}${esc(x)}</button>`; }).join(' ')}</span></div>` : `<div class="pv sub">${i || l.length ? '' : '계산하는 중'}</div>`).join(''));
+  if (PH.matches) setTab(); const b = engArrows().map(x => x.uci + x.k.map(v => v.toFixed(1))).join(); if (b !== E.best) { E.best = b; paintShapes(); }
 }
-$('#engbtn').onclick = toggleEng;
-$('#eng').onclick = e => { const d = e.target.closest('button')?.dataset; if (!d) return; let n = W.cur; for (const x of E.lines[d.l].san.slice(0, +d.j + 1)) n = tryAdd(n, x); go(n, { user: true }); };
+$('#engbtn').onclick = () => { if (!PH.matches) return toggleEng(); if (E.on && ptab === 'eng') return setTab('moves'); ptab = 'eng'; E.on ? setTab() : toggleEng(); };
+$('#eng').onclick = e => { const d = e.target.closest('button')?.dataset; if (!d) return; if ('off' in d) return toggleEng(); let n = W.cur; for (const x of E.lines[d.l].san.slice(0, +d.j + 1)) n = tryAdd(n, x); go(n, { user: true }); };
 
 // ---------- 리체스 오프닝 탐색기 ----------
 // 항목과 기본값은 리체스 분석판의 탐색기 설정과 같다
@@ -4473,7 +4520,7 @@ async function dbLoad(url) {
   if (DB.url === url) { DB.data = d; DB.err = err; renderDb(); }
 }
 function renderDb() {
-  const X = $('#db'), B2 = $('#dbbtn'); B2.hidden = !(canEng() || DB.on) || !W?.cur; B2.textContent = DB.on ? 'DB 끄기' : 'DB'; X.hidden = !DB.on; if (!DB.on || !W?.cur) return;
+  const X = $('#db'), B2 = $('#dbbtn'); B2.hidden = !(canEng() || DB.on) || !W?.cur; B2.textContent = DB.on && !PH.matches ? 'DB 끄기' : 'DB'; X.hidden = !DB.on; if (!DB.on || !W?.cur) return;
   if (!['masters', 'lichess'].includes(S.cfg.dbs.db)) S.cfg.dbs.db = 'lichess'; // 없앤 선수 DB를 쓰던 설정
   const c = S.cfg.dbs, fen = fenOf(W.cur), url = dbUrl(fen), ply = W.cur.ply;
   if (DB.url !== url) { DB.url = url; DB.err = ''; DB.data = DB.seen.get(url) || null; clearTimeout(DB.tm); if (!DB.data) DB.tm = setTimeout(() => dbLoad(url), 250); }
@@ -4498,10 +4545,19 @@ function gameTbl(d) {
     return `<a class="gl1" href="${u || '#'}" target="_blank" rel="noopener"><span class="rt">${esc(g.white.rating)}<br>${esc(g.black.rating)}</span><span class="nmz">${esc(g.white.name)}<br>${esc(g.black.name)}</span><span>${esc(san)}</span><span class="rs ${g.winner === 'white' ? 'w' : g.winner === 'black' ? 'b' : ''}">${g.winner === 'white' ? '1-0' : g.winner === 'black' ? '0-1' : '½-½'}</span><span class="sub">${esc(g.month || g.year || '')}</span></a>`; };
   const sec = (t, l) => l?.length ? `<p class="nh dbm">${t}</p>${l.map(one).join('')}` : ''; return sec(S.cfg.dbs.db === 'masters' ? '대표 경기' : '레이팅 높은 경기', d.topGames) + sec('최근 경기', d.recentGames);
 }
+// 휴대폰에서는 기보, 엔진, DB를 한 번에 하나만 보여 준다. 엔진은 기보를 보는 동안에도 켜져 있고, 엔진 칸에서 끈다
+let ptab = 'moves';
+function setTab(t) {
+  if (t) ptab = t; if (ptab === 'eng' && !E.on || ptab === 'db' && !DB.on) ptab = 'moves'; $('#right').dataset.tab = PH.matches ? ptab : ''; const ph = PH.matches, no = !W?.cur;
+  $('#mvh').hidden = ph && !no; const M = $('#tabm'); M.hidden = !ph || no; M.textContent = W?.all ? '전체 라인' : '기보';
+  for (const [b, k] of [[M, 'moves'], [$('#engbtn'), 'eng'], [$('#dbbtn'), 'db']]) ph ? b.setAttribute('aria-pressed', ptab === k) : b.removeAttribute('aria-pressed');
+  if (!ph) return; const v = E.on && E.cur === (W?.cur && fenOf(W.cur)) && E.lines[0]; $('#engbtn').textContent = '엔진' + (v ? ' ' + v.sc : ''); $('#dbbtn').textContent = 'DB'; $('#allbtn').hidden = !W?.q0 || ptab !== 'moves';
+}
+$('#tabm').onclick = () => setTab('moves');
 function toggleDb() { DB.on = !DB.on; paintMoves(); renderBox(); }
 function toolsOff() { engOff(); DB.on = false; }
-function toolsOn() { DB.on = true; E.on ? paintMoves() : toggleEng(); renderBox(); }
-$('#dbbtn').onclick = toggleDb;
+function toolsOn() { DB.on = true; ptab = 'eng'; E.on ? paintMoves() : toggleEng(); renderBox(); }
+$('#dbbtn').onclick = () => { if (!PH.matches) return toggleDb(); if (DB.on && ptab === 'db') return setTab('moves'); ptab = 'db'; DB.on ? setTab() : toggleDb(); };
 $('#db').onclick = e => {
   const b = e.target.closest('button'), d = b?.dataset || {}, c = S.cfg.dbs, flip = (l, v) => l.includes(v) ? (l.length > 1 ? l.filter(x => x !== v) : l) : [...l, v];
   if (d.db) c.db = d.db; else if ('gear' in d) DB.gear = !DB.gear; else if ('setup' in d) return show('setup');
@@ -4802,9 +4858,15 @@ const OPEN = Object.entries({ italian: '이탈리안', 'giuoco piano': '지우�
 const ko = t => { const l = t.toLowerCase(); return t + OPEN.filter(([e]) => l.includes(e)).map(([, k]) => ' ' + k).join(''); };
 // ECO 코드: B01처럼 하나, B9처럼 앞부분, B90-B99처럼 범위
 const ecoHit = (w, ec) => { if (!ec) return false; const c = w.toUpperCase(), m = /^([A-E]\d\d)~?([A-E]\d\d)$/.exec(c); return m ? ec >= m[1] && ec <= m[2] : /^[A-E]\d{1,2}$/.test(c) && ec.startsWith(c); };
-function hitGame(g, ts) { const l = ts.filter(t => !ecoHit(t.w, g.ec)); return !l.length || found(l, ko(g.o + ' ' + g.op)) || titlesOf(g).some(t => found(l, ko(t))); }
+// 0: 안 맞음, 1: 맞음, 2: 제목이 맞는 챕터에서 내가 벗어난 경기(연구 탭의 '실전에서 N번 벗어남'과 같은 경기들)
+function hitGame(g, ts) {
+  const l = ts.filter(t => !ecoHit(t.w, g.ec)); if (!l.length) return 1; const a = res.get(g.u), all = titlesOf(g), hit = all.filter(t => found(l, ko(t)));
+  if (hit.length && a.t === 'mine') return a.ignored ? 1 : 2; if (found(l, ko(g.o + ' ' + g.op))) return 1;
+  // 벗어나지 않은 경기: 챕터 제목으로 찾을 때는 그 연구의 챕터 대부분이 지나는 앞부분까지만 간 경기를 뺀다
+  return hit.some(t => { const st = labels.get(t)[0]; if (found(l, ko(st))) return true; const n = all.filter(x => labels.get(x)[0] === st).length; return n <= 2 || n * 2 <= stCount.get(st); }) ? 1 : 0;
+}
 // 경기가 지나간 연구 챕터의 제목
-let posBook = null, posRep = null;
+let posBook = null, myBook = null, posRep = null; const stCount = new Map();
 // 화면에 적을 이름: '연구 이름, 챕터 이름'. 갈라지기 전이라 여러 챕터가 맞으면 두 개까지 적고 나머지는 수로 적는다
 const labels = new Map();
 function studyLine(g) {
@@ -4814,8 +4876,9 @@ function studyLine(g) {
   return `<p class="small stl">내 연구: ${out.join(' / ')}${l.length > 2 ? ` <span class="sub">외 ${l.length - 2}개 챕터</span>` : ''}</p>`;
 }
 function titlesOf(g) {
-  if (posRep !== rep) { posRep = rep; posBook = new Map(); for (const st of S.studies) for (const c of st.chapters) { const t = `${st.name} ${c.name}`; labels.set(t, [st.name, c.name]); for (const e of c.edges) { const k = c.side + e.t, l = posBook.get(k); l ? l.add(t) : posBook.set(k, new Set([t])); } } }
-  for (let i = res.get(g.u)?.ply ?? g.k.length - 1; i > 0; i--) { const l = posBook.get(g.c + g.k[i]); if (l) return [...l]; } return [];
+  if (posRep !== rep) { posRep = rep; posBook = new Map(); myBook = new Map(); labels.clear(); stCount.clear(); for (const st of S.studies) for (const c of st.chapters) { const t = `${st.name} ${c.name}`; if (!labels.has(t)) stCount.set(st.name, (stCount.get(st.name) || 0) + 1); labels.set(t, [st.name, c.name]); for (const e of c.edges) { if (e.m === c.side) { const q = c.side + e.k, o = myBook.get(q); o ? o.add(t) : myBook.set(q, new Set([t])); } const k = c.side + e.t, l = posBook.get(k); l ? l.add(t) : posBook.set(k, new Set([t])); } } }
+  const a = res.get(g.u); if (a?.t === 'none') return []; if (a?.t === 'mine') { const l = myBook.get(a.id); if (l) return [...l]; }
+  for (let i = a?.ply ?? g.k.length - 1; i > 0; i--) { const l = posBook.get(g.c + g.k[i]); if (l) return [...l]; } return [];
 }
 let gf = 'all', gs = 'all', go2 = 'new', gq = '', lim = 60;
 const GT = { all: '모든 경기', mine: '내가 벗어남', opp: '상대가 먼저 벗어남', done: '끝까지 지킴', none: '레파토리에 없음' };
@@ -4918,8 +4981,8 @@ const cardOf = g => { const a = res.get(g.u); return a.t !== 'mine' || a.ignored
 const inTab = (g, k) => k === 'all' || k === 'back' && wentBack(res.get(g.u)) || (k === 'key' ? !!cardOf(g)?.key : k === 'many' ? (cardOf(g)?.occ.length || 0) > 1 : res.get(g.u).t === k);
 const TABS = { all: '모든 경기', mine: '내가 벗어남', back: '벗어났다 돌아옴', key: '핵심 수(!)', many: '많이 틀린 수', opp: '상대가 먼저 벗어남', done: '끝까지 지킴', none: '레파토리에 없음' };
 function gameList() {
-  const ts = terms(gq.replace(/([a-e]\d\d)\s*[-~]\s*([a-e]\d\d)/gi, '$1$2')), l = myGames().filter(g => res.has(g.u) && inTab(g, gf) && (gs === 'all' || g.c === gs) && hitGame(g, ts));
-  if (go2 === 'new') return l.sort((a, b) => b.e - a.e);
+  const ts = terms(gq.replace(/([a-e]\d\d)\s*[-~]\s*([a-e]\d\d)/gi, '$1$2')), hit = new Map(), l = myGames().filter(g => res.has(g.u) && inTab(g, gf) && (gs === 'all' || g.c === gs) && (hit.set(g.u, hitGame(g, ts)), hit.get(g.u)));
+  if (go2 === 'new') return l.sort((a, b) => hit.get(b.u) - hit.get(a.u) || b.e - a.e); // 제목으로 찾으면 그 챕터에서 벗어난 경기부터
   const n = new Map(myCards.map(c => [c.id, c.occ.length])), k = g => { const a = res.get(g.u); return a.t === 'mine' && !a.ignored ? n.get(a.id) || 0 : 0; };
   return l.sort((a, b) => k(b) - k(a) || (res.get(a.u).id || '').localeCompare(res.get(b.u).id || '') || b.e - a.e);
 }
@@ -4938,12 +5001,10 @@ const gameRows = l => l.slice(0, lim).map(g => {
 const sel = (id, label, v, o) => `<select id="${id}" aria-label="${label}">${o.map(([k, t]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
 const bulkBtn = l => { const n = bulk(l).length; return n ? `<button class="go" data-all title="이미 담은 것과 같은 자리, 복습에 있는 자리는 빼고 담아요">오늘 경기 ${n}판 담기</button>` : `<button disabled>${todays(l).length ? '오늘 경기 모두 담음' : '담을 오늘 경기 없음'}</button>`; };
 // 오늘(내 컴퓨터 날짜) 둔 경기 가운데 내가 벗어난 것. 같은 자리에서 틀린 경기는 하나로
-const todayGames = () => { const t = midnight(Date.now()), seen = new Set(); return myGames().filter(g => g.e * 1000 >= t && res.has(g.u)).sort((a, b) => b.e - a.e).filter(g => { const c = cardOf(g); return c && !seen.has(c.id) && seen.add(c.id); }).map(g => g.u); };
 function renderGames() {
   const all = myGames().filter(g => res.has(g.u)), n = { all: all.length }, opp = new Map(); for (const g of all) { const x = res.get(g.u); for (const k in TABS) if (k !== 'all' && inTab(g, k)) n[k] = (n[k] || 0) + 1; if (x.t === 'opp') { const k = g.c + g.k[x.ply + 1], o = opp.get(k) || { g, x, n: 0 }; o.n++; opp.set(k, o); } }
   const often = [...opp.values()].filter(o => o.n > 1).sort((a, b) => b.n - a.n).slice(0, 8), l = gameList(), ig = Object.entries(S.ignored);
-  const td = todayGames().length;
-  $('#v-games').innerHTML = `<div class="ph"><h2 style="margin-right:auto">경기</h2>${td ? `<button class="go" data-today>오늘 경기 연습 ${td}</button>` : '<button disabled>오늘 벗어난 경기 없음</button>'}</div><div class="chips">${Object.entries(TABS).map(([k, t]) => `<button data-c="${k}" aria-pressed="${gf === k}">${t} ${n[k] || 0}</button>`).join('')}</div>
+  $('#v-games').innerHTML = `<div class="ph"><h2>경기</h2></div><div class="chips">${Object.entries(TABS).map(([k, t]) => `<button data-c="${k}" aria-pressed="${gf === k}">${t} ${n[k] || 0}</button>`).join('')}</div>
   <div class="tools"><input id="gq" type="search" placeholder="상대, 오프닝, 연구 제목, ECO 찾기" aria-label="상대, 오프닝, 연구 제목, ECO 찾기" value="${esc(gq)}">${sel('gs', '진영', gs, [['all', '백과 흑'], ['w', '백만'], ['b', '흑만']])}${sel('go2', '정렬', go2, [['new', '최근 순'], ['many', '자주 틀린 순']])}<span id="gall">${bulkBtn(l)}</span></div>
   ${gf === 'opp' && often.length ? `<div class="pan sec"><h3>연구에 추가할 만한 상대 수</h3>${often.map(o => `<div class="row"><b>${o.n}번</b><span>${esc(moveText(o.g.m.slice(0, o.x.ply + 1)))}</span><button class="txt" data-en="${esc(o.g.u)}">엔진과 DB</button></div>`).join('')}</div>` : ''}
   <div class="pan rows" id="grows">${gameRows(l)}</div><div id="gmore">${l.length > lim ? '<button data-more>더 보기</button>' : ''}</div>
@@ -4951,7 +5012,6 @@ function renderGames() {
 }
 $('#v-games').onclick = e => {
   const d = e.target.closest('button')?.dataset; if (!d) return;
-  if ('today' in d) { const l = todayGames(); return l.length ? startRev(l, true) : keep(renderGames); }
   if (d.c) { gf = d.c; go2 = gf === 'many' ? 'many' : 'new'; lim = 60; } else if ('more' in d) lim += 60; else if (d.pk) setPick(d.pk.split('\n'), !d.on); else if ('all' in d) { const l = bulk(gameList()), skip = todays(gameList()).length - l.length; setPick(l, true); toast(`오늘 경기 ${l.length}판을 연습 목록에 담았어요.${skip ? ` 겹치는 ${skip}판은 뺐어요.` : ''}`, () => { setPick(l, false); if (view === 'games') keep(renderGames); }); }
   else if (d.ig) { const c = cards.find(x => x.id === d.ig); for (const o of c.occ) S.ignored[c.id + '|' + o.played] = o.g.m.slice(0, o.ply + 1).join(' '); save('ignored'); if (W?.c?.id === c.id) W = null; recalc(); }
   else if (d.un) { delete S.ignored[d.un]; save('ignored'); recalc(); } else return act(d);
@@ -5190,7 +5250,7 @@ const b64 = t => { const a = new TextEncoder().encode(t); let s = ''; for (let i
 async function ghReady() {
   const u = await gh('/user'); if (!u.ok) throw new Oops('깃허브 계정을 확인하지 못했어요. 토큰을 다시 확인해 주세요.'); const { login } = await u.json(), q = await gh(`/repos/${login}/${REPO}`);
   if (q.status === 404) throw new Oops(`${REPO} 저장소를 찾지 못했어요. 이름이 맞는지, 토큰을 만들 때 이 저장소를 골랐는지 확인해 주세요.`); if (!q.ok) throw new Oops('저장소를 열 수 없어요. 토큰 권한을 확인해 주세요.');
-  if ((await q.json()).private !== true) throw new Oops(`${REPO} 저장소가 공개로 되어 있어 기록을 올리지 않았어요. 깃허브에서 비공개(Private)로 바꿔 주세요.`);
+  const repo = await q.json(); CL.br = repo.default_branch; if (repo.private !== true) throw new Oops(`${REPO} 저장소가 공개로 되어 있어 기록을 올리지 않았어요. 깃허브에서 비공개(Private)로 바꿔 주세요.`);
   if (CL.m.login !== login) { CL.m.login = login; CL.m.base = CL.m.push = null; } CL.ok = true;
 }
 async function cloudLoad() { // 다른 탭이 그사이 맞췄거나 기록이 어긋났을 수 있으면 기준을 버리고 모두 남기는 쪽으로 합친다
@@ -5228,13 +5288,71 @@ async function cloud(manual) {
     if (!(e instanceof Oops)) console.error(e); const t = e instanceof Oops ? e.message : '동기화 중 문제가 생겼어요. 이 기기의 기록은 그대로예요.'; if (!e.net) CL.ok = false; cmsg(t, !e.net); if (!e.net && !manual) msg('동기화 멈춤: 설정을 확인해 주세요.'); if (e.net && navigator.onLine) cloudSoon(6e4);
   } finally { CL.busy = false; if (CL.again) { CL.again = false; cloudSoon(1500); } }
 }
-$('#ghgo').onclick = async () => { const tk = $('#ghtoken').value.trim(); if (demo) return; if (!tk) { $('#ghtoken').focus(); return cmsg('먼저 깃허브 토큰을 만들어 위 칸에 붙여 넣어 주세요.', true); } if (tk !== S.cfg.gh) CL.ok = false; S.cfg.gh = tk; $('#ghgo').disabled = true; await save('cfg'); await cloud(true); $('#ghgo').disabled = false; };
-$('#ghoff').onclick = async () => { S.cfg.gh = ''; CL.ok = false; CL.m = null; clearTimeout(CL.timer); $('#ghtoken').value = ''; await save('cfg'); await idbPut({ ghm: undefined, ghr: undefined }); cmsg('동기화를 껐어요. 이 기기의 기록은 그대로예요.'); };
+$('#ghgo').onclick = async () => { const tk = $('#ghtoken').value.trim(); if (demo) return; if (!tk) { $('#ghtoken').focus(); return cmsg('먼저 깃허브 토큰을 만들어 위 칸에 붙여 넣어 주세요.', true); } if (tk !== S.cfg.gh) CL.ok = false; S.cfg.gh = tk; $('#ghgo').disabled = true; await save('cfg'); await cloud(true); $('#ghgo').disabled = false; renderAlarm(); };
+// ---------- 복습 알림: 비공개 저장소의 GitHub Actions가 한 시간마다 확인해 웹 푸시로 보낸다 ----------
+const AL = 'chehwa-alarm', YML = `name: 체화노트 복습 알림
+on:
+  schedule:
+    - cron: '52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  alarm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TOKEN: \${{ github.token }}
+    steps:
+      - run: |
+          curl -sfL -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github.raw+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/alarm.mjs" -o alarm.mjs
+          node alarm.mjs
+`;
+const amsg = (t, bad) => { $('#almsg').textContent = t; $('#almsg').className = bad ? 'bad' : ''; }, alOn = v => { try { if (v === undefined) return localStorage.getItem(AL) || ''; v ? localStorage.setItem(AL, v) : localStorage.removeItem(AL); } catch {} return ''; };
+const alCan = () => /^http/.test(location.protocol) && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const hourName = h => `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}시`;
+async function ghEdit(name, make, why) { // 다른 기기나 알림이 먼저 저장했으면 다시 읽고 고친다
+  const url = `/repos/${CL.m.login}/${REPO}/contents/${name}`;
+  for (let t = 0; t < 5; t++) {
+    const q = await gh(url); if (!q.ok && q.status !== 404) throw new Oops('깃허브에서 읽지 못했어요. 토큰 권한을 확인해 주세요.'); const f = q.ok ? await q.json() : null, old = f ? new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g, '')), c => c.charCodeAt(0))) : null, now = await make(old); if (now === old) return;
+    const p = await gh(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: why, content: b64(now), ...(f && { sha: f.sha }) }) }); if (p.ok) return; if (p.status !== 409 && p.status !== 422) throw new Oops('깃허브에 저장하지 못했어요. 토큰 권한을 확인해 주세요.'); await wait(400 + Math.random() * 600);
+  } throw new Oops('다른 기기가 저장 중이에요. 잠시 뒤 다시 해 주세요.');
+}
+const alReady = async () => { if (!CL.m) await cloudLoad(); if (!CL.ok) await ghReady(); };
+const devName = () => /iPhone/.test(navigator.userAgent) ? '아이폰' : /iPad/.test(navigator.userAgent) ? '아이패드' : /Android/.test(navigator.userAgent) ? '안드로이드' : /Windows/.test(navigator.userAgent) ? '윈도우 PC' : '컴퓨터';
+async function alSave(hour) { // 이 기기를 알림 받을 곳으로 적는다. hour가 없으면 시간은 그대로
+  await alReady(); const reg = await navigator.serviceWorker.ready; let A;
+  await ghEdit('alarm.json', async old => {
+    A = old ? JSON.parse(old) : null; if (!A) { const k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']), { kty, crv, x, y, d } = await crypto.subtle.exportKey('jwk', k.privateKey), raw = new Uint8Array(await crypto.subtle.exportKey('raw', k.publicKey)); A = { v: 1, hour: 20, tz: '', url: '', pub: btoa(String.fromCharCode(...raw)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), key: { kty, crv, x, y, d }, subs: {} }; }
+    let sub = await reg.pushManager.getSubscription(); const mine = sub?.options?.applicationServerKey && btoa(String.fromCharCode(...new Uint8Array(sub.options.applicationServerKey))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    if (sub && mine && mine !== A.pub) { await sub.unsubscribe(); sub = null; } sub ||= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: A.pub });
+    if (hour !== undefined) { A.hour = hour; A.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } A.url = location.origin + location.pathname; A.subs[CL.m.dev] = { name: devName(), sub: sub.toJSON() }; return JSON.stringify(A);
+  }, '체화노트 알림 설정'); alOn(String(A.hour)); return A;
+}
+async function alStop() { // 이 기기만 끈다
+  alOn(null); const reg = await navigator.serviceWorker.getRegistration(); await (await reg?.pushManager?.getSubscription())?.unsubscribe();
+  await alReady(); await ghEdit('alarm.json', old => { if (!old) return old; const A = JSON.parse(old); delete A.subs[CL.m.dev]; return JSON.stringify(A); }, '체화노트 알림 끔');
+}
+function renderAlarm() {
+  const on = alOn(), can = alCan(); $('#alhour').innerHTML = [...Array(24).keys()].map(h => `<option value="${h}">${hourName(h)}</option>`).join(''); $('#alhour').value = on || '20'; $('#aloff').hidden = !on; $('#algo').textContent = on ? '이 시간으로 바꾸기' : '이 기기에서 알림 받기'; $('#algo').disabled = !can || !S.cfg.gh;
+  const lg = CL.m?.login, base = `https://github.com/${lg}/${REPO}`; $('#alhow').hidden = !on || !lg; if (lg) { $('#alfile').href = `${base}/new/${CL.br || 'main'}?filename=.github/workflows/alarm.yml&value=${encodeURIComponent(YML)}`; $('#alrun').href = `${base}/actions/workflows/alarm.yml`; }
+  amsg(!can ? '아이폰은 홈 화면에 추가한 체화노트에서, PC는 크롬으로 연 체화노트에서 켤 수 있어요.' : !S.cfg.gh ? '먼저 5번 동기화를 연결해 주세요.' : on ? `이 기기는 ${hourName(+on)}에 알림을 받아요.` : '');
+}
+$('#algo').onclick = async () => {
+  if (demo) return; const go = $('#algo'); go.disabled = true;
+  try {
+    const ok = await Notification.requestPermission(); if (ok !== 'granted') throw new Oops('알림이 막혀 있어요. 휴대폰이나 크롬의 알림 설정에서 체화노트를 허용한 뒤 다시 눌러 주세요.');
+    amsg('연결하는 중'); const reg = await navigator.serviceWorker.getRegistration(); if (!/addEventListener\('push'/.test(await (await fetch('sw.js?' + Date.now(), { cache: 'no-store' })).text())) throw new Oops('알림을 받는 파일이 아직 없어요. chess 저장소에 sw.js도 올린 뒤 몇 분 지나 다시 눌러 주세요.'); await reg?.update();
+    await alReady(); await ghEdit('alarm.mjs', () => $('#almjs').textContent.trim() + '\n', '체화노트 알림 프로그램'); await alSave(+$('#alhour').value); renderAlarm();
+  } catch (e) { if (!(e instanceof Oops)) console.error(e); go.disabled = false; amsg(e instanceof Oops ? e.message : '이 기기에서 알림을 켜지 못했어요. 잠시 뒤 다시 해 주세요.', true); }
+};
+$('#aloff').onclick = async () => { try { await alStop(); renderAlarm(); amsg('이 기기의 알림을 껐어요.'); } catch (e) { renderAlarm(); amsg(e instanceof Oops ? e.message : '알림을 끄지 못했어요.', true); } };
+$('#ghoff').onclick = async () => { if (alOn()) await alStop().catch(() => {}); S.cfg.gh = ''; CL.ok = false; CL.m = null; clearTimeout(CL.timer); $('#ghtoken').value = ''; await save('cfg'); await idbPut({ ghm: undefined, ghr: undefined }); cmsg('동기화를 껐어요. 이 기기의 기록은 그대로예요.'); renderAlarm(); };
 addEventListener('online', () => cloud());
 document.addEventListener('visibilitychange', () => { if (document.hidden ? CL.timer : Date.now() - CL.at > 1e4) cloud(); });
 setInterval(() => { if (!document.hidden) cloud(); }, 2 * 6e4);
 // ---------- 설정 ----------
-function renderSetup() { renderShare(); $('#user').value = S.cfg.user; $('#months').value = S.cfg.months; $('#strict').checked = S.cfg.strict; $('#arrows').checked = S.cfg.arrows; setTheme(); $('#depth').value = S.cfg.depth; renderIgnored(); $('#token').value = S.cfg.token; $('#ghtoken').value = S.cfg.gh; $('#ghoff').hidden = !S.cfg.gh; $('#ghhow').open = !S.cfg.gh; $('#tkhow').open = !S.cfg.token; $$('#tcs input').forEach(i => i.checked = S.cfg.tc.includes(i.value)); renderStudies(); }
+function renderSetup() { renderShare(); renderAlarm(); $('#user').value = S.cfg.user; $('#months').value = S.cfg.months; $('#strict').checked = S.cfg.strict; $('#arrows').checked = S.cfg.arrows; setTheme(); $('#depth').value = S.cfg.depth; renderIgnored(); $('#token').value = S.cfg.token; $('#ghtoken').value = S.cfg.gh; $('#ghoff').hidden = !S.cfg.gh; $('#ghhow').open = !S.cfg.gh; $('#tkhow').open = !S.cfg.token; $$('#tcs input').forEach(i => i.checked = S.cfg.tc.includes(i.value)); renderStudies(); }
 function renderStudies() {
   if (S.studies.length !== $$('#sharebox [data-sh]').length) renderShare();
   const open = new Set($$('#studies details[open]').map(d => d.dataset.i));
@@ -5271,7 +5389,7 @@ $('#allstudy').onclick = async () => {
   } catch (e) { smsg(e instanceof Oops ? e.message : '연구를 읽는 중 문제가 생겼어요. 다시 해 주세요.'); }
   finally { btn.disabled = false; if (n) { await studyChanged(); if (S.cfg.user) sync(); } }
 };
-$('#pickpgn').onclick = () => $('#pgnfile').click();
+$('#pickssg').onclick = $('#pickpgn').onclick = () => $('#pgnfile').click();
 $('#pgnfile').onchange = async e => {
   let n = 0; for (const f of e.target.files) { const id = 'pgn:' + f.name, old = S.studies.find(s => s.id === id), chapters = await compile(await f.text(), old); if (!chapters.some(c => c.edges.length)) continue; const s = { id, name: chapters[0].study || f.name, chapters, at: Date.now() }, i = S.studies.findIndex(x => x.id === id); i < 0 ? S.studies.push(s) : S.studies[i] = s; n++; }
   e.target.value = ''; smsg(n ? `PGN 파일 ${n}개를 추가했어요. 챕터별 백/흑이 맞는지 확인해 주세요.` : '파일에서 수순을 찾지 못했어요.'); if (n) { await studyChanged(); if (S.cfg.user) sync(); }
@@ -5297,7 +5415,18 @@ async function saveFile(text, name, type) {
 }
 $('#export').onclick = async () => { const o = { app: 'ital-note', ...S, cfg: { ...S.cfg, token: '', gh: '' } }; if (await saveFile(JSON.stringify(o), '체화노트-백업.json', 'application/json')) $('#bakmsg').textContent = '백업 파일을 저장했어요. 토큰은 넣지 않았습니다.'; };
 $('#import').onclick = () => $('#importfile').click();
-$('#importfile').onchange = async e => { try { const o = JSON.parse(await e.target.files[0].text()); if (o.app !== 'ital-note' || !Array.isArray(o.studies)) throw 0; const f = fresh(); for (const k in f) if (o[k] !== undefined && shape(o[k]) === shape(f[k])) f[k] = o[k]; f.cfg = { ...fresh().cfg, ...o.cfg, token: S.cfg.token, gh: S.cfg.gh }; S = f; RV = null; if (S.cfg.gh) { await cloudLoad(); CL.m.base = CL.m.push = null; CL.m.pend = []; await idbPut({ ghm: CL.m, ghr: CL.m.r }); } await save(); recalc(true); W = null; renderSetup(); $('#bakmsg').textContent = '백업을 불러왔어요.'; } catch { $('#bakmsg').textContent = '체화노트 백업 파일이 아니에요.'; } e.target.value = ''; };
+$('#importfile').onchange = async e => {
+  let lock = false; const X = $('#bakmsg'); X.textContent = '불러오는 중';
+  try {
+    const o = JSON.parse(await e.target.files[0].text()); if (o.app !== 'ital-note' || !Array.isArray(o.studies)) throw 0;
+    const f = fresh(); for (const k in f) if (o[k] !== undefined && shape(o[k]) === shape(f[k])) f[k] = o[k]; f.cfg = { ...fresh().cfg, ...o.cfg, token: S.cfg.token, gh: S.cfg.gh };
+    // 동기화가 도는 중이면 끝나기를 기다리고, 불러오는 동안에는 새로 시작하지 못하게 한다. 기준을 먼저 버려야 백업에 없는 기록을 '지운 것'으로 잘못 알지 않는다
+    while (CL.busy || busy) { X.textContent = '진행 중인 일을 마치는 중'; await wait(150); } CL.busy = lock = true;
+    if (S.cfg.gh) { await cloudLoad(); CL.m.base = CL.m.push = null; CL.m.pend = []; CL.m.r = newId(); f.cfg.gh = S.cfg.gh; await idbPut({ ghm: CL.m, ghr: CL.m.r }); }
+    S = f; RV = null; await save(); recalc(true); W = null; renderSetup(); X.textContent = '백업을 불러왔어요.';
+  } catch { X.textContent = '체화노트 백업 파일이 아니에요.'; } finally { if (lock) { CL.busy = CL.again = false; if (S.cfg.gh) cloudSoon(1500); } }
+  e.target.value = '';
+};
 
 // ---------- 예시 ----------
 // ---------- 공유용 파일: 고른 연구가 들어 있는 체화노트 ----------
@@ -5353,10 +5482,11 @@ setInterval(() => { if (!document.hidden) sync(); }, 5 * 6e4);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - S.at > 2e4) sync(); });
 (async () => { try { await load(); navigator.storage?.persist?.().catch(() => {}); } catch { msg('이 브라우저에서는 기록을 저장할 수 없어요. 시크릿 창이라면 일반 창에서 열어 주세요.'); } recalc(true); { const ks = new Set(S.picks.filter(u => u in S.pd && S.rev[revKey(u)]).map(revKey)); if (ks.size) dropPicks(ks); } // 이미 복습에 있는 푼 것
   if (giftNew() && !S.studies.length) await takeGift(); // 처음 여는 사람은 바로 쓸 수 있게
-  setTheme(); show('home'); if (S.cfg.user) sync(); if (S.cfg.gh) cloud(); })();
+  setTheme(); show('home'); if (S.cfg.user) sync(); if (S.cfg.gh) cloud(); if (location.hash === '#rev') { history.replaceState(history.state, '', location.pathname); show('rev'); }
+  if (alOn() && alCan() && S.cfg.gh && Notification.permission === 'granted') alSave().catch(() => {}); })(); // 기기의 알림 주소는 바뀔 수 있어 열 때마다 맞춘다
 // 웹 주소로 열었을 때만: 인터넷 없이도 열리게 저장해 두고, 아이폰 사파리에서는 먼저 홈 화면에 추가하도록 안내한다(홈 화면 앱은 기록을 따로 저장한다)
 if (/^http/.test(location.protocol)) {
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'rev') show('rev'); }); }
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1, app = navigator.standalone || matchMedia('(display-mode:standalone)').matches;
   if (ios && !app) $('#install').hidden = false;
   // 새 버전: 뒤에서 받아 둔 화면이 지금 화면과 다르면 알리고, 누르면 바로 바꾼다
