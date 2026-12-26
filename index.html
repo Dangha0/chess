@@ -98,7 +98,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 .inrev{margin-left:6px;color:var(--red);font-size:15px;font-weight:700;white-space:nowrap}
 .ck{display:flex;gap:8px;align-items:baseline;font-weight:400}.ck input{width:auto;min-height:0;flex:none}.shl{display:grid;gap:6px;max-height:320px;overflow-y:auto}
 .rmx{border:0;background:none;color:var(--sub);font-size:24px;line-height:1;width:40px;padding:0}.rmx:hover{color:var(--red)}
-.steps{display:inline-flex;flex-wrap:wrap;gap:4px;margin-right:4px}.steps span{font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--sub)}.steps .ok{color:var(--ok);border-color:var(--ok)}.steps .now{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+.nxt{margin:18px 0 8px;font-size:18px}.rows+h3{margin-top:18px}.steps{display:inline-flex;flex-wrap:wrap;gap:4px;margin-right:4px}.steps span{font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--sub)}.steps .ok{color:var(--ok);border-color:var(--ok)}.steps .now{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
 #slist{display:contents}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools input{flex:1 1 200px;width:auto}.tools select{width:auto}@media(max-width:640px){.rw{grid-template-columns:92px minmax(0,1fr);gap:12px}.rw .act{grid-column:1/-1}.rw.g{grid-template-columns:minmax(0,1fr)}}
 </style><section id="v-home" hidden></section><section id="v-rev" class="page" hidden></section><section id="v-games" class="page" hidden></section><section id="v-study" class="page" hidden></section><section id="v-work" hidden>
 <div id="left" class="pan"><div id="lhead"></div><div id="list"></div></div>
@@ -152,7 +152,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <ul class="sub small" style="margin:0;padding-left:20px"><li>5번 동기화가 연결되어 있어야 합니다. 알림을 받을 기기마다 위 단추를 한 번씩 누르세요. 시간은 모든 기기가 같습니다.</li><li>깃허브가 붐비면 정한 시간보다 늦게 올 수 있어요.</li><li>PC는 크롬이 켜져 있을 때 뜹니다. 꺼져 있었다면 크롬을 켤 때 나와요.</li><li>아이폰과 아이패드는 홈 화면에 추가한 체화노트에서만 됩니다.</li></ul></div>
 <div class="stack"><h3>7. 백업</h3><p>기록을 파일 하나로 저장해 둡니다. 기록은 지금 쓰는 브라우저(또는 앱) 안에 있어서, 인터넷 사용 기록을 지우거나 앱을 삭제하면 함께 사라질 수 있어요. 가끔 백업해 두세요.</p>
 <p class="sub small">백업을 불러오면 이 기기의 기록이 백업 내용으로 바뀝니다. 5번 동기화를 켜 두었다면 바뀌지 않고 합쳐져요. 백업 파일에 토큰은 들어가지 않습니다.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 26일 14시 50분</span></p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 26일 15시 11분</span></p></div>
 <div class="stack"><h3>8. 내 연구를 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 </section></main>
@@ -5051,12 +5051,15 @@ function revRow(v) {
   else { const g = S.games[v.u], x = res.get(v.u), b = new Chess(); for (const m of g.m.slice(0, x.ply)) b.move(m); const f = b.fen(), mv = b.move(x.played); board = mini(f, g.c, mv); title = `${(x.ply >> 1) + 1}수, 실전에서 <span class="bad">${esc(x.played)}</span>`; sub = `${esc(g.o)} 상대, ${SIDE[g.c]}, ${day(g.e)}${g.op ? ', ' + esc(g.op) : ''}${other(g)}`; line = studyLine(g); }
   return `<div class="rw">${board}<div><p class="big">${title}</p>${line}<p class="small sub">${sub}</p><p>${steps(v)}${v.st < GAPS.length ? `<span class="small ${dayGap(v.due) < 0 ? 'bad' : 'sub'}">${whenDay(v.due)}${dayGap(v.due) < 0 ? '' : ' 복습'}</span><span class="small sub">, ` : '<span class="small sub">'}${addDay(v)}</span>${v.again ? ' <span class="small bad">실전에서 또 틀림</span>' : ''}</p></div><div class="row act">${v.st < GAPS.length ? `<button class="${v.due <= Date.now() ? 'go' : ''}" data-one="${esc(v.k)}">${v.due <= Date.now() ? '복습' : '다시 풀기'}</button>` : `<button data-re="${esc(v.k)}">1일부터 다시</button>`}${h ? `<button data-pq="${esc(v.u)}">문제 고르기</button>` : ''}<button class="rmx" data-rm="${esc(v.k)}" aria-label="복습에서 빼기" title="복습에서 빼기">×</button></div></div>`;
 }
+// 간격(1일, 3일, 7일…)마다 나누어 보여 준다. 그 안에서는 최근에 추가한 것부터
+const steps1 = (l, f) => GAPS.map((g, i) => [g, l.filter(v => v.st === i)]).filter(x => x[1].length).map(x => f(...x)).join('');
 function renderRev() {
   const gone = Object.values(S.rev).filter(v => !v.u.startsWith('ch:') && !S.games[v.u]).length, all = revAll(), now = all.filter(v => v.st < GAPS.length && v.due <= Date.now()), later = all.filter(v => v.st < GAPS.length && v.due > Date.now()), end = all.filter(v => v.st >= GAPS.length);
   $('#v-rev').innerHTML = `<div class="ph"><h2 style="margin-right:auto">${now.length ? `오늘 복습할 것 ${now.length}개` : '오늘 복습은 없어요'}</h2>${all.length ? '<button data-empty>모두 비우기</button>' : ''}${now.length ? '<button class="go" data-start style="min-height:44px;font-size:16px">복습 시작</button>' : ''}</div>
   <p class="sub">연습 탭에서 <b>복습에 넣기</b>를 누른 경기와 챕터가 1일, 3일, 7일, 21일, 60일 간격으로 다시 나옵니다. 복습하다 틀리거나 실전에서 또 틀리면 1일부터 다시 시작해요.</p>
-  ${now.length ? `<div class="pan rows">${now.map(revRow).join('')}</div>` : ''}
-  ${later.length ? `<div class="pan sec"><h3>다음에 복습할 것 ${later.length}개</h3><div class="rows" style="padding:0">${later.map(revRow).join('')}</div></div>` : ''}
+  ${now.length ? `<div class="pan sec">${steps1(now, (g, l) => `<h3>${g}일 간격 <span class="sub small">${l.length}개</span></h3><div class="rows" style="padding:0">${l.map(revRow).join('')}</div>`)}</div>` : ''}
+  ${now.length && later.length ? '<h3 class="nxt">다음에 복습할 것</h3>' : ''}
+  ${steps1(later, (g, l) => `<div class="pan sec"><h3>${g}일 간격 <span class="sub small">${l.length}개</span></h3><div class="rows" style="padding:0">${l.map(revRow).join('')}</div></div>`)}
   ${gone ? `<div class="pan stack"><p>복습 ${gone}개는 다른 아이디로 둔 경기라 아직 불러오지 못했어요.</p><p class="sub">설정에 그 아이디를 한 번 넣고 경기를 가져오면 돌아옵니다. 그다음부터는 아이디를 바꿔도 계속 보여요.</p><div class="row"><button data-to="setup">설정으로</button></div></div>` : ''}
   ${all.length || gone ? '' : '<div class="pan stack"><p>아직 복습할 것이 없어요. 연습 탭에서 경기나 챕터를 끝까지 푼 뒤 <b>복습에 넣기</b>를 누르면 내일부터 나옵니다.</p><div class="row"><button data-to="work">연습 탭으로</button></div></div>'}
   ${end.length ? `<details class="pan"><summary>60일 복습까지 끝낸 것 ${end.length}개</summary><div class="rows" style="padding:0">${end.map(revRow).join('')}</div></details>` : ''}`;
