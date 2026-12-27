@@ -57,7 +57,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 #alts{padding:8px 12px;border-top:1px solid var(--line);gap:6px;flex:none}#alts button{min-height:30px;padding:0 9px;font-size:14px}
 .memo{white-space:pre-line}
 #db{flex:0 1 auto;min-height:min(170px,44%);max-height:44%;overflow-y:auto;border-top:1px solid var(--line);font-size:15px}.dbh{display:flex;position:sticky;top:0;background:var(--pan2);z-index:1}.dbh button{flex:1 1 auto;padding:0 6px;white-space:nowrap;min-height:34px;border:0;border-radius:0;background:none;font-weight:500;font-size:14px}.dbh button[aria-pressed=true]{color:var(--acc);box-shadow:inset 0 -2px var(--acc)}
-.dbm{padding:6px 12px}#opn{flex:1 1 0;min-width:0;margin:0;font-size:13.5px;line-height:1.3;color:var(--sub);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}@media(max-width:640px){#mvhead{flex-wrap:wrap}#mvhead #opn{order:9;flex:1 0 100%;padding:7px 14px;border-top:1px solid var(--line)}}@container mv (max-width:380px){#mvhead #mvh:has(+#opn:not([hidden])){display:none}}@media(min-width:641px){#right{container:mv/inline-size}}#db table{width:100%;border-collapse:collapse}#db td{padding:4px 6px;white-space:nowrap}#db td:first-child{padding-left:12px;width:58px}#db td:nth-child(2){width:46px;text-align:right}#db td:nth-child(3){width:58px;text-align:right;font-size:13px}#db td:last-child{padding-right:12px}#db tr[data-s]{cursor:pointer}#db tr[data-s]:hover{background:var(--pan2)}#db td button{min-height:0;border:0;background:none;padding:0;font-weight:500}.sum{border-top:1px solid var(--line)}
+.dbm{padding:6px 12px}#mvhead #opn{flex:1 1 0;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;text-align:left;font-weight:400;font-size:13.5px;line-height:1.3;color:var(--sub)}#opn span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}#opn.open span{display:block}@media(max-width:640px){#mvhead{flex-wrap:wrap}#mvhead #opn{order:9;flex:1 0 100%;padding:7px 14px;border-top:1px solid var(--line)}}#mvhead #mvh:has(+#opn:not([hidden])){display:none}#db table{width:100%;border-collapse:collapse}#db td{padding:4px 6px;white-space:nowrap}#db td:first-child{padding-left:12px;width:58px}#db td:nth-child(2){width:46px;text-align:right}#db td:nth-child(3){width:58px;text-align:right;font-size:13px}#db td:last-child{padding-right:12px}#db tr[data-s]{cursor:pointer}#db tr[data-s]:hover{background:var(--pan2)}#db td button{min-height:0;border:0;background:none;padding:0;font-weight:500}.sum{border-top:1px solid var(--line)}
 .wdl{display:flex;height:19px;border-radius:3px;overflow:hidden;font-size:12px;line-height:19px;text-align:center;border:1px solid var(--line);box-sizing:content-box}.wdl i{font-style:normal;overflow:hidden}.wdl i:nth-child(1){background:#fff;color:#333}.wdl i:nth-child(2){background:#8a8783;color:#fff}.wdl i:nth-child(3){background:#33302c;color:#fff}.gear{padding:10px 12px}.gear .nh{font-size:14px;font-weight:600;margin-bottom:4px}.gear .chips button{min-height:30px}
 #bub{position:absolute;z-index:12;width:max-content;max-width:min(340px,72%);display:flex;padding:9px 4px 9px 13px;border-radius:10px;background:#fff;background:#fff;background:light-dark(#fff,#33302c);color:var(--ink);box-shadow:0 3px 14px #0007;font-size:15px;line-height:1.5}
 #bub .bt{overflow-y:auto;flex:1;padding-right:4px}#bub .bx{order:2;align-self:flex-start;min-height:28px;width:30px;padding:0;margin:-3px 0 0 2px;border:0;background:none;font-size:20px;line-height:1;color:var(--sub);flex:none}#bub .memo{margin:0 0 4px}#bub .off{margin:0;font-weight:600}#bub .off+.small{margin:0}#bub .nh{font-size:13px;font-weight:700;color:var(--acc)}#bub .real{border-top:1px solid var(--line);margin-top:6px;padding-top:5px;font-size:14px}
@@ -107,7 +107,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 </style><section id="v-home" hidden></section><section id="v-rev" class="page" hidden></section><section id="v-games" class="page" hidden></section><section id="v-study" class="page" hidden></section><section id="v-work" hidden>
 <div id="left" class="pan"><div id="lhead"></div><div id="list"></div></div>
 <div id="mid"><div id="bwrap"><div id="board" aria-label="체스판"></div></div><div id="bar"></div></div>
-<div id="right" class="pan"><div id="note" hidden></div><div class="ph" id="mvhead"><h3 id="mvh">기보</h3><p id="opn" hidden></p><button id="tabm" hidden>기보</button><button id="engbtn" hidden>엔진</button><button id="dbbtn" hidden>DB</button><button id="allbtn" hidden>전체 라인</button></div><div id="eng" hidden></div><div id="rp" hidden></div><div id="moves"></div><div id="why" hidden></div><div id="db" hidden></div><div id="alts" class="row" hidden></div><div id="navb"><button data-n="first" title="처음으로 (Home)" aria-label="처음으로"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7"/></svg></button><button data-n="prev" title="이전 수 (←)" aria-label="이전 수"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg></button><button data-n="next" title="다음 수 (→)" aria-label="다음 수"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button><button data-n="last" title="마지막으로 (End)" aria-label="마지막으로"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7"/></svg></button><button data-n="flip" title="판 뒤집기 (F)" aria-label="판 뒤집기"><svg viewBox="0 0 24 24"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg></button></div></div>
+<div id="right" class="pan"><div id="note" hidden></div><div class="ph" id="mvhead"><h3 id="mvh">기보</h3><button id="opn" aria-expanded="false" hidden><span></span></button><button id="tabm" hidden>기보</button><button id="engbtn" hidden>엔진</button><button id="dbbtn" hidden>DB</button><button id="allbtn" hidden>전체 라인</button></div><div id="eng" hidden></div><div id="rp" hidden></div><div id="moves"></div><div id="why" hidden></div><div id="db" hidden></div><div id="alts" class="row" hidden></div><div id="navb"><button data-n="first" title="처음으로 (Home)" aria-label="처음으로"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7"/></svg></button><button data-n="prev" title="이전 수 (←)" aria-label="이전 수"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg></button><button data-n="next" title="다음 수 (→)" aria-label="다음 수"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button><button data-n="last" title="마지막으로 (End)" aria-label="마지막으로"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7"/></svg></button><button data-n="flip" title="판 뒤집기 (F)" aria-label="판 뒤집기"><svg viewBox="0 0 24 24"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg></button></div></div>
 <div id="rest" class="pan" hidden></div>
 </section>
 <style>
@@ -158,7 +158,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <ul class="sub small" style="margin:0;padding-left:20px"><li>5번 동기화가 연결되어 있어야 합니다. 알림을 받을 기기마다 위 단추를 한 번씩 누르세요. 시간은 모든 기기가 같습니다.</li><li>깃허브가 붐비면 정한 시간보다 늦게 올 수 있어요.</li><li>PC는 크롬이 켜져 있을 때 뜹니다. 꺼져 있었다면 크롬을 켤 때 나와요.</li><li>아이폰과 아이패드는 홈 화면에 추가한 체화노트에서만 됩니다.</li></ul></div>
 <div class="stack"><h3>7. 백업</h3><p>기록을 파일 하나로 저장해 둡니다. 기록은 지금 쓰는 브라우저(또는 앱) 안에 있어서, 인터넷 사용 기록을 지우거나 앱을 삭제하면 함께 사라질 수 있어요. 가끔 백업해 두세요.</p>
 <p class="sub small">백업을 불러오면 이 기기의 기록이 백업 내용으로 바뀝니다. 5번 동기화를 켜 두었다면 바뀌지 않고 합쳐져요. 백업 파일에 토큰은 들어가지 않습니다.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 27일 09시 25분</span></p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 27일 09시 47분</span></p></div>
 <div class="stack"><h3>8. 내 연구를 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 <p class="sub small" style="text-align:center;padding-top:18px">체화노트 · 만든이 <b>Dangha0</b> · 2026 · 무단 복제 금지</p></section></main>
@@ -4196,7 +4196,10 @@ function paintShapes() {
   paintGlyph(); B.el.querySelector('#ink')?.remove(); if (!W?.cur) return;
   const n = W.cur, D = W.D, pass = D && !D.done && !D.hold && !W.back && (D.intro || D.hop), study = pass || !S.cfg.arrows && quiet(n) || n.role === 'game' ? [] : (n.parent ? n.mv?.sh : W.sh) || [], mine = myInk(pass), all = [...study.filter(x => !mine.some(y => y.slice(1) === x.slice(1))), ...mine];
   const eng = E.on && E.cur === fenOf(n) ? engArrows().reverse() : [];
-  if (why && !why.err) return void (why.lines && B.el.insertAdjacentHTML('beforeend', `<svg id="ink" viewBox="0 0 8 8" aria-hidden="true">${why.lines.map((x, i) => shapeSvg('R' + x.uci.slice(0, 4), false, i ? [.7, .45] : [1.1, .9])).reverse().join('')}</svg>`)); // 설명을 보는 동안에는 상대 수만
+  if (whyOn()) { // 설명을 보는 동안에는 상대 수와 지금 그은 화살표만
+    const ink = why.ink || []; if (!why.lines && !ink.length && !pen) return;
+    return void B.el.insertAdjacentHTML('beforeend', `<svg id="ink" viewBox="0 0 8 8" aria-hidden="true">${(why.lines || []).map((x, i) => shapeSvg('R' + x.uci.slice(0, 4), false, i ? [.7, .45] : [1.1, .9])).reverse().join('')}${ink.map(x => shapeSvg(x)).join('')}${pen?.to ? shapeSvg(pen.c + pen.from + (pen.to === pen.from ? '' : pen.to), true) : ''}</svg>`);
+  }
   if (!all.length && !pen && !eng.length) return;
   const now = pen?.to && pen.to !== pen.from ? pen.from + pen.to : '', over = new Set([...all.map(x => x.slice(1)), now]); // 같은 칸을 잇는 화살표는 하나만: 내가 그은 것 > 연구 > 엔진
   B.el.insertAdjacentHTML('beforeend', `<svg id="ink" viewBox="0 0 8 8" aria-hidden="true">${eng.filter(x => !over.has(x.uci.slice(0, 4))).map(x => shapeSvg('P' + x.uci, false, x.k)).join('')}${all.filter(x => x.slice(1) !== now).map(x => shapeSvg(x)).join('')}${pen?.to ? shapeSvg(pen.c + pen.from + (pen.to === pen.from ? '' : pen.to), true) : ''}</svg>`);
@@ -4211,6 +4214,7 @@ B.el.addEventListener('pointerdown', e => {
 B.el.addEventListener('pointermove', e => { if (!pen) return; const q = sqAt(e) || null; if (q !== pen.to) { pen.to = q; paintShapes(); } });
 B.el.addEventListener('pointerup', e => {
   if (!pen || e.button !== 2) return; const p = pen; pen = null;
+  if (whyOn()) { if (p.to) { const k = p.from + (p.to === p.from ? '' : p.to), l = why.ink || [], old = l.find(x => x.slice(1) === k); why.ink = l.filter(x => x !== old); if (old !== p.c + k) why.ink.push(p.c + k); } return paintShapes(); }
   if (p.to) { const k = inkKey(), key = p.from + (p.to === p.from ? '' : p.to), l = myInk(), q = inkQ(), old = l.find(x => x.slice(1) === key), rest = l.filter(x => x !== old); if (old !== p.c + key) rest.push(p.c + key); if (inkKeeps(q)) { drawn.delete(k); setInk(q, rest); paintMoves(); } else rest.length ? drawn.set(k, rest) : drawn.delete(k); }
   paintShapes();
 });
@@ -4702,7 +4706,9 @@ function askBox() {
   };
 }
 $('#why').onclick = e => { if (e.target.closest('[data-ask]')) return askBox(); if (e.target.closest('[data-whyx]')) whyOff(); };
-B.el.addEventListener('pointerdown', e => { if (why) { e.preventDefault(); e.stopImmediatePropagation(); whyOff(); } }, true); // 판을 누르면 원래 자리로
+// 설명은 닫기를 누를 때까지 떠 있는다. 판을 눌러도 닫히지 않고, 오른쪽 클릭 화살표는 이 설명에만 잠깐 그려진다(저장하지 않음)
+const whyOn = () => !!why && !why.err;
+B.el.addEventListener('pointerdown', e => { if (!whyOn() || e.button === 2) return; e.preventDefault(); e.stopImmediatePropagation(); if (why.ink?.length) { why.ink = []; paintShapes(); } }, true);
 // 기보는 칸이 나뉜 표라서, 버튼을 표에 끼우지 않고 지금 수 칸의 오른쪽 끝에 얹는다. 전체 라인에서는 글줄이 밀리므로 넣지 않는다
 function putWhy(el, on) {
   el.querySelectorAll('.wq').forEach(b => b.remove()); if (!on || W.all || !canWhy(W.cur)) return;
@@ -5009,7 +5015,10 @@ const opsLoad = () => opsP ||= (async () => {
   OPS = new Map(l.map((t, i) => [v.getInt32(i * 8, true) + ',' + v.getInt32(i * 8 + 4, true), t])); paintOp();
 })().catch(e => console.error(e));
 function openName(n) { if (!OPS) return void opsLoad(); for (; n; n = n.parent) { n.op ??= OPS.get(msHash(fenOf(n)).join()) || ''; if (n.op) return n.op; } return ''; }
-function paintOp() { const X = $('#opn'), t = W?.cur && openName(W.cur) || ''; X.hidden = !t; X.textContent = t; }
+function paintOp() { const X = $('#opn'), t = W?.cur && openName(W.cur) || ''; X.hidden = !t; if (X.firstChild.textContent !== t) { X.firstChild.textContent = t; opOpen(false); } }
+// 두 줄을 넘는 이름은 누르면 펼쳐진다. 이름이 바뀌면 다시 접는다
+function opOpen(on) { $('#opn').classList.toggle('open', on); $('#opn').setAttribute('aria-expanded', on); }
+$('#opn').onclick = () => { const x = $('#opn').firstChild, on = $('#opn').classList.contains('open'); if (on || x.scrollHeight > x.clientHeight + 2) opOpen(!on); };
 function renderDb() {
   const X = $('#db'), B2 = $('#dbbtn'); B2.hidden = !(canEng() || DB.on) || !W?.cur; B2.textContent = 'DB'; B2.title = DB.on ? 'DB 끄기' : 'DB 켜기'; X.hidden = !DB.on; if (!DB.on || !W?.cur) return;
   if (!['masters', 'lichess'].includes(S.cfg.dbs.db)) S.cfg.dbs.db = 'lichess'; // 없앤 선수 DB를 쓰던 설정
