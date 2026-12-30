@@ -108,7 +108,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <div class="tkw"><button id="tkmore" class="txt" hidden>이전 글 보기</button><ol id="tkl"></ol><p id="tks" class="sub" role="status" hidden></p></div>
 <div id="tkb"><button id="tknew" class="go" hidden>새 글 보기</button><p id="tke" class="small bad" role="alert" hidden></p>
 <form id="tkjoin" hidden><label for="tkn">닉네임을 정하면 글을 쓸 수 있어요</label><div class="row"><input id="tkn" maxlength="12" placeholder="12자까지" autocomplete="off"><button class="go">시작하기</button></div><p class="small sub">쓴 글과 닉네임은 누구나 볼 수 있고 구글 서버에 저장됩니다. 전화번호 같은 개인정보는 쓰지 마세요.</p></form>
-<form id="tksend" hidden><div id="tkat" hidden></div><div class="tki"><button type="button" id="tkpin" hidden>자리 붙이기</button><textarea id="tkt" rows="1" maxlength="300" aria-label="보낼 글" placeholder="글 쓰기"></textarea><button id="tkgo" class="go">보내기</button></div></form></div></section><section id="v-work" hidden>
+<form id="tksend" hidden><div id="tked" class="row" hidden><span class="small"><b>글을 수정하고 있어요</b></span><button type="button" class="txt small">취소</button></div><div id="tkat" hidden></div><div class="tki"><button type="button" id="tkpin" hidden>자리 붙이기</button><textarea id="tkt" rows="1" maxlength="300" aria-label="보낼 글" placeholder="글 쓰기"></textarea><button id="tkgo" class="go">보내기</button></div></form></div></section><section id="v-work" hidden>
 <div id="left" class="pan"><div id="lhead"></div><div id="list"></div></div>
 <div id="mid"><div id="bwrap"><div id="board" aria-label="체스판"></div></div><div id="bar"></div></div>
 <div id="right" class="pan"><div id="note" hidden></div><div class="ph" id="mvhead"><h3 id="mvh">기보</h3><button id="opn" aria-expanded="false" hidden><span></span></button><button id="tabm" hidden>기보</button><button id="engbtn" hidden>엔진</button><button id="dbbtn" hidden>DB</button><button id="allbtn" hidden>전체 라인</button></div><div id="eng" hidden></div><div id="rp" hidden></div><div id="moves"></div><div id="why" hidden></div><div id="db" hidden></div><div id="alts" class="row" hidden></div><div id="navb"><button data-n="first" title="처음으로 (Home)" aria-label="처음으로"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7"/></svg></button><button data-n="prev" title="이전 수 (←)" aria-label="이전 수"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg></button><button data-n="next" title="다음 수 (→)" aria-label="다음 수"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button><button data-n="last" title="마지막으로 (End)" aria-label="마지막으로"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7"/></svg></button><button data-n="flip" title="판 뒤집기 (F)" aria-label="판 뒤집기"><svg viewBox="0 0 24 24"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg></button></div></div>
@@ -116,8 +116,8 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 </section>
 <style>
 #v-chat{max-width:760px;padding-bottom:0;gap:10px;min-height:calc(100dvh - 62px);grid-template-rows:auto 1fr auto}.tkt{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.tkt h2{margin-right:auto}#tkinfo{display:contents}#tkinfo summary{padding-top:4px}#tkinfo[open] #tkset{flex:1 0 100%}#tkset input{flex:1 1 140px;width:auto}
-.tkw{align-self:end}#tkl{list-style:none;margin:0;padding:0}#tkl li{padding:8px 0}#tkl .tkd{text-align:center;font-size:13px;padding:14px 0 6px}.tkh{display:flex;align-items:baseline;gap:7px;font-size:13px}.tkh b{font-size:15px}.tkh b.me{color:var(--acc)}.tkm{margin-left:auto;border:0;background:none;min-height:28px;min-width:40px;padding:0;color:var(--sub);font-size:18px;line-height:1}.tkx{font-size:16px;white-space:pre-wrap}.tkr{margin-top:2px}.tkr .txt{min-height:36px}.tkr .bad{color:var(--red)}
-.tkp{display:grid;gap:2px;width:200px;margin-top:6px;padding:0;border:0;background:none;text-align:left;font-weight:400}.tkp .mini{margin:0}button.tkp:hover .mini{outline:3px solid var(--acc)}#tkat{display:flex;align-items:flex-end;gap:10px;margin-bottom:8px}#tkat .tkp{width:120px;margin:0}#tkmore{display:block;margin:0 auto}#tks{text-align:center;padding:18px 0}
+.tkw{align-self:end}#tkl{list-style:none;margin:0;padding:0}#tkl li{padding:8px 0}#tkl .tkd{text-align:center;font-size:13px;padding:14px 0 6px}.tkh{display:flex;align-items:baseline;gap:7px;font-size:13px}.tkh b{font-size:15px}.tkh b.me{color:var(--acc)}.tkm{margin-left:auto;border:0;background:none;min-height:28px;min-width:40px;padding:0;color:var(--sub);font-size:18px;line-height:1}.tkx{font-size:16px;white-space:pre-wrap}#tkl li{position:relative}.tkr{position:absolute;right:44px;top:4px;z-index:4;display:grid;min-width:150px;padding:5px;background:var(--pan);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 24px #0006}.tkr.upw{top:auto;bottom:calc(100% - 38px)}.tkr button{border:0;background:none;text-align:left;font-weight:450;min-height:38px;padding:0 12px;white-space:nowrap}.tkr button:hover{background:var(--pan2)}.tkr .bad{color:var(--red)}
+.tkp{display:grid;gap:2px;width:200px;margin-top:6px;padding:0;border:0;background:none;text-align:left;font-weight:400}.tkp .mini{margin:0}button.tkp:hover .mini{outline:3px solid var(--acc)}#tkat{display:flex;align-items:flex-end;gap:10px;margin-bottom:8px}#tkat .tkp{width:120px;margin:0}#tked{justify-content:space-between}#tked button{min-height:32px}#tkmore{display:block;margin:0 auto}#tks{text-align:center;padding:18px 0}
 #tkb{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(12px + env(safe-area-inset-bottom))}#tkjoin{display:grid;gap:6px}#tkjoin input{flex:1 1 160px;width:auto}.tki{display:flex;align-items:flex-end;gap:8px}.tki button{flex:none;min-height:42px}#tkt{flex:1;width:auto;min-height:42px;max-height:140px;resize:none;font-size:16px;background:var(--pan)}#tknew{position:absolute;left:50%;transform:translateX(-50%);top:-50px;border-radius:20px}#tke{margin-bottom:6px}body:has(#v-chat:not([hidden])){padding-bottom:0}body:has(#v-chat:not([hidden])) #toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 @media(max-width:640px){#v-chat{min-height:calc(100dvh - 100px);padding:12px 12px 0}.tki button{padding:0 10px;font-size:14px}}@media(max-width:400px){header nav button{padding:0 6px}}
 #v-setup{max-width:760px;margin:0 auto;padding:20px 16px 60px}#v-setup>div{padding:22px 0;border-bottom:1px solid var(--line)}
@@ -169,7 +169,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <ul class="sub small" style="margin:0;padding-left:20px"><li>5번 동기화가 연결되어 있어야 합니다. 알림을 받을 기기마다 위 단추를 한 번씩 누르세요. 시간은 모든 기기가 같습니다.</li><li>깃허브가 붐비면 정한 시간보다 늦게 올 수 있어요.</li><li>PC는 크롬이 켜져 있을 때 뜹니다. 꺼져 있었다면 크롬을 켤 때 나와요.</li><li>아이폰과 아이패드는 홈 화면에 추가한 체화노트에서만 됩니다.</li></ul></div>
 <div class="stack"><h3>7. 백업</h3><p>기록을 파일 하나로 저장해 둡니다. 기록은 지금 쓰는 브라우저(또는 앱) 안에 있어서, 인터넷 사용 기록을 지우거나 앱을 삭제하면 함께 사라질 수 있어요. 가끔 백업해 두세요.</p>
 <p class="sub small">백업을 불러오면 이 기기의 기록이 백업 내용으로 바뀝니다. 5번 동기화를 켜 두었다면 바뀌지 않고 합쳐져요. 백업 파일에 토큰은 들어가지 않습니다.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 30일 18시 28분</span></p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 30일 18시 52분</span></p></div>
 <div class="stack"><h3>8. 내 연구를 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 <p class="sub small" style="text-align:center;padding-top:18px">체화노트 · 만든이 <b>Dangha0</b> · 2026 · 무단 복제 금지</p></section></main>
@@ -6281,8 +6281,8 @@ function tkPos(p) { // 붙은 자리가 진짜 체스 자리인지 확인하고,
 }
 function tkBoard(p) { const q = tkPos(p); if (!q) return ''; const n = q.l.length, i = Math.max(0, n - 4) & ~1; return `${mini(q.fen, q.side, q.last, 'last')}<span class="small">${n ? esc((i ? '… ' : '') + moveText(q.l.slice(i), i)) : q.fen.split(' ')[1] === 'w' ? '백 차례' : '흑 차례'}</span>`; }
 function tkRow(id, x) {
-  const had = TK.html.get(id); if (had && TK.sel !== id) return had; const mine = x.u === TK.me.uid, adm = tkAdm(), hid = x.r >= TKHIDE, b = (a, t, c = '') => `<button class="txt ${c}" data-tk="${a}">${TK.sure === a ? '한 번 더 누르면 ' + t : t}</button>`;
-  const h = `<li data-id="${esc(id)}"><div class="tkh"><b class="${mine ? 'me' : ''}">${esc(x.n.slice(0, 12))}</b><span class="sub">${TK.adm.has(x.u) ? '만든이' : '#' + tkTag(x.u)}</span><span class="sub">${tkHm(x.t)}</span>${adm && x.r > 0 ? `<span class="bad">신고 ${x.r}번</span>` : ''}<button class="tkm" data-tk="sel" aria-label="이 글 메뉴" aria-expanded="${TK.sel === id}">⋯</button></div>${hid && !adm ? '<p class="sub">신고가 쌓여 가려진 글이에요.</p>' : `<p class="tkx">${esc(x.x.slice(0, 300))}</p>${x.p ? (t => t && `<button class="tkp" data-tk="go" aria-label="붙은 자리를 보드에서 열기">${t}</button>`)(tkBoard(x.p)) : ''}`}${TK.sel === id ? `<div class="row tkr">${mine || adm ? b('del', '지우기', 'bad') : ''}${mine ? '' : b('rep', '신고하기') + b('mute', '이 사람 글 안 보기')}${adm && !mine ? (TK.bans[x.u] !== undefined ? b('unban', '차단 풀기') : b('ban', '차단하기', 'bad')) : ''}${adm && hid ? b('unhide', '가리기 풀기') : ''}</div>` : ''}</li>`;
+  const had = TK.html.get(id); if (had && TK.sel !== id) return had; const mine = x.u === TK.me.uid, adm = tkAdm(), hid = x.r >= TKHIDE, b = (a, t, c = '') => `<button class="${c}" data-tk="${a}">${TK.sure === a ? '한 번 더 누르면 ' + t : t}</button>`;
+  const h = `<li data-id="${esc(id)}"><div class="tkh"><b class="${mine ? 'me' : ''}">${esc(x.n.slice(0, 12))}</b><span class="sub">${TK.adm.has(x.u) ? '만든이' : '#' + tkTag(x.u)}</span><span class="sub">${tkHm(x.t)}${x.e ? ' (수정됨)' : ''}</span>${adm && x.r > 0 ? `<span class="bad">신고 ${x.r}번</span>` : ''}<button class="tkm" data-tk="sel" aria-label="이 글 메뉴" aria-expanded="${TK.sel === id}">⋯</button></div>${hid && !adm ? '<p class="sub">신고가 쌓여 가려진 글이에요.</p>' : `<p class="tkx">${esc(x.x.slice(0, 300))}</p>${x.p ? (t => t && `<button class="tkp" data-tk="go" aria-label="붙은 자리를 보드에서 열기">${t}</button>`)(tkBoard(x.p)) : ''}`}${TK.sel === id ? `<div class="tkr">${mine ? b('edit', '수정') : ''}${mine || adm ? b('del', '삭제', 'bad') : ''}${mine ? '' : b('rep', '신고하기') + b('mute', '이 사람 글 안 보기')}${adm && !mine ? (TK.bans[x.u] !== undefined ? b('unban', '차단 풀기') : b('ban', '차단하기', 'bad')) : ''}${adm && hid ? b('unhide', '가리기 풀기') : ''}</div>` : ''}</li>`;
   TK.sel === id ? TK.html.delete(id) : TK.html.set(id, h); return h;
 }
 const tkEnd = () => scrollTo(0, document.documentElement.scrollHeight), tkLow = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 90;
@@ -6290,6 +6290,7 @@ function tkDraw(down) {
   if (!TK.me) return; const low = down || tkLow(), L = $('#tkl'), l = [...TK.m].filter(([, x]) => !TK.me.mute[x.u]).sort((a, b) => a[1].t - b[1].t); let day = '', n0 = L.dataset.t || 0, h = '';
   for (const [id, x] of l) { const d = tkDay(x.t); if (d !== day) h += `<li class="tkd sub">${day = d}</li>`; h += tkRow(id, x); }
   L.innerHTML = h; const t = l.at(-1)?.[1].t || 0; L.dataset.t = t; $('#tkmore').hidden = !TK.more; $('#tks').textContent = TK.say || (l.length ? '' : '아직 글이 없어요. 첫 글을 남겨 보세요.'); $('#tks').hidden = !$('#tks').textContent;
+  { const M = L.querySelector('.tkr'); if (M && M.getBoundingClientRect().bottom > $('#tkb').getBoundingClientRect().top) M.classList.add('upw'); } // 아래가 모자라면 위로 편다
   if (low) { tkEnd(); $('#tknew').hidden = true; } else if (t > n0) $('#tknew').hidden = false; // 위쪽을 읽는 중이면 끌어내리지 않는다
 }
 function tkInfo() {
@@ -6299,17 +6300,26 @@ function tkInfo() {
 function tkForm() { const on = !!TK.me.nick && !!TK.me.uid; $('#tkjoin').hidden = on; $('#tksend').hidden = !on; $('#tkinfo').hidden = !on; if (on) { tkInfo(); tkPin(); } }
 // 연습 탭의 보드에 마지막으로 떠 있던 자리를 붙인다
 function tkNow() { const n = W?.nodes && !W.skip && W.cur; if (!n || !n.parent && (n.fen || START) === START) return null; const m = (W.root.fen || START) === START ? sansTo(n).join(' ') : ''; return { f: fenOf(n), ...(m && m.length <= 1200 ? { m } : {}), s: (W.side === 'b') !== !!W.flip ? 'b' : 'w' }; }
-function tkPin() { let now = null; try { now = tkNow(); } catch {} $('#tkpin').hidden = !now || !!TK.at; $('#tkat').hidden = !TK.at; $('#tkat').innerHTML = TK.at ? `<div class="tkp">${tkBoard(TK.at)}</div><button class="txt" id="tkoff">떼기</button>` : ''; }
+function tkPin() { let now = null; try { now = tkNow(); } catch {} $('#tkpin').hidden = !now || !!TK.at || !!TK.ed; $('#tkat').hidden = !TK.at || !!TK.ed; $('#tkat').innerHTML = TK.at ? `<div class="tkp">${tkBoard(TK.at)}</div><button class="txt" id="tkoff">떼기</button>` : ''; }
 const tkNick = v => { v = v.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, '').replace(/\s+/g, ' ').trim(); if (!v) throw new Oops('닉네임을 적어 주세요.'); if (v.length > 12) throw new Oops('닉네임은 12자까지예요.'); if (!tkAdm() && /만든이|운영자|관리자|dangha/i.test(v)) throw new Oops('쓸 수 없는 닉네임이에요.'); return v; };
 const tkErr = t => { $('#tke').textContent = t; $('#tke').hidden = !t; };
 $('#tkjoin').onsubmit = async e => {
   e.preventDefault(); const B1 = $('#tkjoin button'); if (B1.disabled) return; tkErr('');
   try { const v = tkNick($('#tkn').value); B1.disabled = true; await tkTok(); TK.me.nick = v; await tkKeep(); TK.html.clear(); tkForm(); tkDraw(true); $('#tkt').focus(); } catch (x) { tkErr(x.message); } finally { B1.disabled = false; }
 };
+// 수정은 글 쓰는 칸에서 한다. 쓰던 글은 두었다가 수정이 끝나면 돌려준다
+function tkEdit(id) {
+  const T = $('#tkt'), x = TK.m.get(id); if (!TK.ed) TK.draft = T.value; TK.ed = x ? id : ''; T.value = x ? x.x : TK.draft || ''; $('#tked').hidden = !x; $('#tkgo').textContent = x ? '저장' : '보내기'; tkErr(''); tkPin(); tkGrow(); T.focus(); T.setSelectionRange(T.value.length, T.value.length);
+}
+$('#tked button').onclick = () => tkEdit('');
 async function tkSend() {
   const T = $('#tkt'), x = T.value.replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim(), B1 = $('#tkgo'); if (TK.busy) return; tkErr(''); if (!x) return T.focus();
-  if (x.length > 300) return tkErr(`300자까지 쓸 수 있어요. 지금 ${x.length}자예요.`); if (/:\/\/|www\.|\.[a-z]{2,6}\//i.test(x)) return tkErr('링크는 넣을 수 없어요.'); if (Date.now() - TK.sent < 3500) return tkErr('조금 천천히 써 주세요. 3초 뒤에 보낼 수 있어요.');
+  if (x.length > 300) return tkErr(`300자까지 쓸 수 있어요. 지금 ${x.length}자예요.`); if (/:\/\/|www\.|\.[a-z]{2,6}\//i.test(x)) return tkErr('링크는 넣을 수 없어요.'); if (TK.ed && TK.m.get(TK.ed)?.x === x) return tkEdit(''); if (Date.now() - TK.sent < 3500) return tkErr('조금 천천히 써 주세요. 3초 뒤에 보낼 수 있어요.');
   TK.busy = B1.disabled = true;
+  if (TK.ed) {
+    const id = TK.ed; try { await tkDb('msgs/' + id, 'PATCH', { x, e: { '.sv': 'timestamp' } }); TK.sent = Date.now(); tkSet('/' + id + '/x', x); tkSet('/' + id + '/e', Date.now()); tkEdit(''); tkDraw(); toast('글을 수정했어요.'); }
+    catch (e) { tkErr(e.st !== 401 ? e.message : TK.m.has(id) ? '수정하지 못했어요. 잠시 뒤 다시 해 주세요.' : '이미 삭제된 글이에요.'); } finally { TK.busy = B1.disabled = false; } return;
+  }
   try {
     await tkTok(); const u = TK.me.uid, id = 'm' + [...crypto.getRandomValues(new Uint8Array(12))].map(b => (b % 36).toString(36)).join('') + Date.now().toString(36), now = { '.sv': 'timestamp' };
     await tkDb('', 'PATCH', { ['msgs/' + id]: { u, n: TK.me.nick, t: now, x, ...(TK.at ? { p: TK.at } : {}) }, ['last/' + u]: { t: now, id } });
@@ -6329,10 +6339,10 @@ $('#tkmore').onclick = async e => {
 };
 $('#tkl').onclick = async e => {
   const B1 = e.target.closest('[data-tk]'), id = B1?.closest('[data-id]')?.dataset.id, x = TK.m.get(id); if (!x) return; const a = B1.dataset.tk;
-  if (a === 'sel') { const old = TK.sel; TK.sel = old === id ? '' : id; TK.sure = ''; return tkDraw(); } if (a === 'go') return tkGo(x.p);
+  if (a === 'sel') { const old = TK.sel; TK.sel = old === id ? '' : id; TK.sure = ''; return tkDraw(); } if (a === 'go') return tkGo(x.p); if (a === 'edit') { TK.sel = TK.sure = ''; tkDraw(); return tkEdit(id); }
   if (a !== 'unhide' && a !== 'unban' && TK.sure !== a) { TK.sure = a; return tkDraw(); } TK.sure = ''; B1.disabled = true;
   try {
-    if (a === 'del') { await tkDb('msgs/' + id, 'DELETE'); tkPut(id, null); toast('글을 지웠어요.'); }
+    if (a === 'del') { await tkDb('msgs/' + id, 'DELETE'); if (TK.ed === id) tkEdit(''); tkPut(id, null); toast('글을 삭제했어요.'); }
     if (a === 'rep') { await tkDb('', 'PATCH', { [`msgs/${id}/r`]: { '.sv': { increment: 1 } }, [`reports/${id}/${await tkTok() && TK.me.uid}`]: true }); toast('신고했어요.'); }
     if (a === 'mute') { TK.me.mute[x.u] = x.n.slice(0, 12); await tkKeep(); toast('이 사람 글을 더 보이지 않게 했어요.'); }
     if (a === 'ban') { await tkDb('bans/' + x.u, 'PUT', x.n.slice(0, 12)); TK.bans[x.u] = x.n; toast('차단했어요. 이 사람은 이제 글을 쓸 수 없어요.'); }
@@ -6341,6 +6351,8 @@ $('#tkl').onclick = async e => {
     TK.sel = '';
   } catch (y) { toast(y.st !== 401 ? y.message : a === 'rep' ? '이미 신고한 글이거나 신고할 수 없는 글이에요.' : '할 수 없었어요. 잠시 뒤 다시 해 주세요.'); } if (TK.me.nick && TK.me.uid) tkInfo(); tkDraw();
 };
+const tkClose = () => { if (TK.sel) { TK.sel = TK.sure = ''; if (view === 'chat') tkDraw(); } };
+addEventListener('click', e => { if (TK.sel && !e.target.closest?.('.tkr,.tkm')) tkClose(); }, true); addEventListener('keydown', e => { if (e.key === 'Escape') { if (TK.sel) tkClose(); else if (TK.ed && view === 'chat') tkEdit(''); } }); // 메뉴 바깥을 누르면 닫는다
 $('#tkset').onclick = async e => {
   const B1 = e.target.closest('[data-ti]'); if (!B1) return; const a = B1.dataset.ti, u = B1.dataset.u;
   try {
