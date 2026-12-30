@@ -10,5 +10,5 @@ addEventListener('fetch', e => {
   e.respondWith(caches.open(C).then(async c => { const old = await c.match(key), net = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(key, r.clone()); return r; }); if (old) { e.waitUntil(net.catch(() => {})); return iso(old); } return iso(await net); }));
 });
 // 복습 알림
-addEventListener('push', e => { let d = {}; try { d = e.data.json(); } catch {} e.waitUntil(registration.showNotification(d.title || '체화노트', { body: d.body || '오늘 복습할 것이 있어요.', icon: 'icon-192.png', tag: 'rev', renotify: true })); });
-addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => { const w = l[0]; if (w) { w.postMessage('rev'); return w.focus(); } return clients.openWindow('./#rev'); })); });
+addEventListener('push', e => { let d = {}; try { d = e.data.json(); } catch {} e.waitUntil(registration.showNotification(d.title || '체화노트', { body: d.body || '오늘 복습할 것이 있어요.', icon: 'icon-192.png', tag: d.go || 'rev', renotify: true, data: d.go || 'rev' })); });
+addEventListener('notificationclick', e => { const go = e.notification.data || 'rev'; e.notification.close(); e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => { const w = l[0]; if (w) { w.postMessage(go); return w.focus(); } return clients.openWindow('./#' + go); })); });
