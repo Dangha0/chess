@@ -22,7 +22,7 @@ header{display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap;padding:8px 1
 .pan{background:var(--pan);border-radius:4px;padding:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><h1><button id="brand" data-v="home">체화노트</button></h1><nav><button data-v="work">연습</button><button data-v="rev">복습</button><button data-v="games">경기</button><button data-v="study">연구</button><button data-v="setup">설정</button></nav>
+<header><h1><button id="brand" data-v="home">체화노트</button></h1><nav><button data-v="work">연습</button><button data-v="rev">복습</button><button data-v="games">경기</button><button data-v="study">연구</button><button data-v="chat">대화</button><button data-v="setup">설정</button></nav>
 <div id="sync"><span id="syncmsg" class="sub" role="status"></span><button id="syncbtn">새 경기 가져오기</button></div></header>
 <div id="upd" role="status" hidden>새 버전이 있어요. <button id="updgo" class="go">지금 바꾸기</button></div>
 <div id="install" hidden><b>먼저 홈 화면에 추가해 주세요.</b> 사파리의 공유 버튼에서 <b>홈 화면에 추가</b>를 누르고, 새로 생긴 체화노트 아이콘으로 여세요. 여기서 쌓은 기록은 그 앱으로 옮겨지지 않아요.</div>
@@ -104,19 +104,28 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 .rmx{border:0;background:none;color:var(--sub);font-size:24px;line-height:1;width:40px;padding:0}.rmx:hover{color:var(--red)}
 .stu .ck,.ch .ck{display:flex;gap:4px;align-items:center;font-weight:400;min-height:36px;cursor:pointer}.stu.dim b{color:var(--sub);font-weight:500}.fgs{display:flex;flex-direction:column;align-items:flex-start}.fgo{min-height:32px;border:0;background:none;padding:2px 0;font:inherit;font-weight:400;color:var(--acc);text-align:left}.fgo b{white-space:normal!important}.fgo:hover{text-decoration:underline}.fgo.sub{color:var(--sub)}.fbtn{width:100%;margin-top:8px;flex:none}.ehd{display:flex;align-items:center;gap:8px}.ehd p{margin-right:auto}.ehd .txt{min-height:26px;padding:0 4px;font-size:13px}.nxt{margin:18px 0 8px;font-size:18px}.rows+h3{margin-top:18px}.steps{display:inline-flex;flex-wrap:wrap;gap:4px;margin-right:4px}.steps span{font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--sub)}.steps .ok{color:var(--ok);border-color:var(--ok)}.steps .now{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
 #slist{display:contents}.tools{display:flex;gap:8px;flex-wrap:wrap}.sbox{position:relative;display:flex;flex:1 1 200px;min-width:0}.sbox input{flex:1;width:100%;min-width:0;padding-right:48px}.sbox .sgo{position:absolute;right:1px;top:1px;bottom:1px;width:44px;min-height:0;padding:0;border:0;border-left:1px solid var(--line);border-radius:0 5px 5px 0;background:none;display:grid;place-items:center;color:var(--sub)}.sgo:hover{color:var(--acc)}.sgo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.tools select{width:auto}@media(max-width:640px){.rw{grid-template-columns:92px minmax(0,1fr);gap:12px}.rw .act{grid-column:1/-1}.rw.g{grid-template-columns:minmax(0,1fr)}}
-</style><section id="v-home" hidden></section><section id="v-rev" class="page" hidden></section><section id="v-games" class="page" hidden></section><section id="v-study" class="page" hidden></section><section id="v-work" hidden>
+</style><section id="v-home" hidden></section><section id="v-rev" class="page" hidden></section><section id="v-games" class="page" hidden></section><section id="v-study" class="page" hidden></section><section id="v-chat" class="page" hidden><div class="tkt"><h2>대화</h2><details id="tkinfo" hidden><summary>내 정보</summary><div id="tkset" class="pan stack"></div></details></div>
+<div class="tkw"><button id="tkmore" class="txt" hidden>이전 글 보기</button><ol id="tkl"></ol><p id="tks" class="sub" role="status" hidden></p></div>
+<div id="tkb"><button id="tknew" class="go" hidden>새 글 보기</button><p id="tke" class="small bad" role="alert" hidden></p>
+<form id="tkjoin" hidden><label for="tkn">닉네임을 정하면 글을 쓸 수 있어요</label><div class="row"><input id="tkn" maxlength="12" placeholder="12자까지" autocomplete="off"><button class="go">시작하기</button></div><p class="small sub">쓴 글과 닉네임은 누구나 볼 수 있고 구글 서버에 저장됩니다. 전화번호 같은 개인정보는 쓰지 마세요.</p></form>
+<form id="tksend" hidden><div id="tkat" hidden></div><div class="tki"><button type="button" id="tkpin" hidden>자리 붙이기</button><textarea id="tkt" rows="1" maxlength="300" aria-label="보낼 글" placeholder="글 쓰기"></textarea><button id="tkgo" class="go">보내기</button></div></form></div></section><section id="v-work" hidden>
 <div id="left" class="pan"><div id="lhead"></div><div id="list"></div></div>
 <div id="mid"><div id="bwrap"><div id="board" aria-label="체스판"></div></div><div id="bar"></div></div>
 <div id="right" class="pan"><div id="note" hidden></div><div class="ph" id="mvhead"><h3 id="mvh">기보</h3><button id="opn" aria-expanded="false" hidden><span></span></button><button id="tabm" hidden>기보</button><button id="engbtn" hidden>엔진</button><button id="dbbtn" hidden>DB</button><button id="allbtn" hidden>전체 라인</button></div><div id="eng" hidden></div><div id="rp" hidden></div><div id="moves"></div><div id="why" hidden></div><div id="db" hidden></div><div id="alts" class="row" hidden></div><div id="navb"><button data-n="first" title="처음으로 (Home)" aria-label="처음으로"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-8 7 8 7"/></svg></button><button data-n="prev" title="이전 수 (←)" aria-label="이전 수"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg></button><button data-n="next" title="다음 수 (→)" aria-label="다음 수"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button><button data-n="last" title="마지막으로 (End)" aria-label="마지막으로"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l8 7-8 7"/></svg></button><button data-n="flip" title="판 뒤집기 (F)" aria-label="판 뒤집기"><svg viewBox="0 0 24 24"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg></button></div></div>
 <div id="rest" class="pan" hidden></div>
 </section>
 <style>
+#v-chat{max-width:760px;padding-bottom:0;gap:10px;min-height:calc(100dvh - 62px);grid-template-rows:auto 1fr auto}.tkt{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.tkt h2{margin-right:auto}#tkinfo{display:contents}#tkinfo summary{padding-top:4px}#tkinfo[open] #tkset{flex:1 0 100%}#tkset input{flex:1 1 140px;width:auto}
+.tkw{align-self:end}#tkl{list-style:none;margin:0;padding:0}#tkl li{padding:8px 0}#tkl .tkd{text-align:center;font-size:13px;padding:14px 0 6px}.tkh{display:flex;align-items:baseline;gap:7px;font-size:13px}.tkh b{font-size:15px}.tkh b.me{color:var(--acc)}.tkm{margin-left:auto;border:0;background:none;min-height:28px;min-width:40px;padding:0;color:var(--sub);font-size:18px;line-height:1}.tkx{font-size:16px;white-space:pre-wrap}.tkr{margin-top:2px}.tkr .txt{min-height:36px}.tkr .bad{color:var(--red)}
+.tkp{display:grid;gap:2px;width:200px;margin-top:6px;padding:0;border:0;background:none;text-align:left;font-weight:400}.tkp .mini{margin:0}button.tkp:hover .mini{outline:3px solid var(--acc)}#tkat{display:flex;align-items:flex-end;gap:10px;margin-bottom:8px}#tkat .tkp{width:120px;margin:0}#tkmore{display:block;margin:0 auto}#tks{text-align:center;padding:18px 0}
+#tkb{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(12px + env(safe-area-inset-bottom))}#tkjoin{display:grid;gap:6px}#tkjoin input{flex:1 1 160px;width:auto}.tki{display:flex;align-items:flex-end;gap:8px}.tki button{flex:none;min-height:42px}#tkt{flex:1;width:auto;min-height:42px;max-height:140px;resize:none;font-size:16px;background:var(--pan)}#tknew{position:absolute;left:50%;transform:translateX(-50%);top:-50px;border-radius:20px}#tke{margin-bottom:6px}body:has(#v-chat:not([hidden])){padding-bottom:0}body:has(#v-chat:not([hidden])) #toast{bottom:calc(90px + env(safe-area-inset-bottom))}
+@media(max-width:640px){#v-chat{min-height:calc(100dvh - 100px);padding:12px 12px 0}.tki button{padding:0 10px;font-size:14px}}@media(max-width:400px){header nav button{padding:0 6px}}
 #v-setup{max-width:760px;margin:0 auto;padding:20px 16px 60px}#v-setup>div{padding:22px 0;border-bottom:1px solid var(--line)}
 .ch{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;padding:4px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}details summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px}
 @media(max-width:560px){.two{grid-template-columns:1fr}.ch{grid-template-columns:minmax(0,1fr) 120px;gap:6px}}
 </style>
 <section id="v-setup" hidden><h2>설정</h2>
-<p style="margin-top:8px"><b>1번과 2번만 하면 바로 시작할 수 있어요.</b> 나머지는 필요할 때 보면 됩니다. 연결한 내용과 기록은 지금 쓰는 기기에 저장되고, 체화노트를 만든 사람에게는 전달되지 않아요.</p>
+<p style="margin-top:8px"><b>1번과 2번만 하면 바로 시작할 수 있어요.</b> 나머지는 필요할 때 보면 됩니다. 연결한 내용과 기록은 지금 쓰는 기기에 저장되고, 체화노트를 만든 사람에게는 전달되지 않아요. 대화 탭에 직접 쓴 글과 붙인 자리만 다른 사람에게 보입니다.</p>
 <div class="stack"><h3>1. 체스닷컴 경기</h3>
 <p>아이디만 적으면 내 경기를 읽어 옵니다. 비밀번호나 로그인은 필요 없어요.</p>
 <div class="two"><div><label for="user">체스닷컴 아이디</label><input id="user" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
@@ -137,7 +146,8 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <p id="studymsg" role="status"></p><div id="studies" class="stack"></div></div>
 <div class="stack"><h3>3. 연습 방식</h3><label><input type="checkbox" id="strict">핵심 수만 정답으로 인정</label>
 <ul class="sub small" style="margin:0;padding-left:20px"><li><b>핵심 수:</b> 연구에서 ! 또는 !!를 붙인 수예요. 붙인 수가 없으면 챕터에 첫 번째로 적은 수를 핵심 수로 봅니다.</li><li><b>끄면:</b> 연구에 적어 둔 내 수는 모두 정답이고, 핵심 수가 따로 있으면 알려 줍니다.</li><li><b>켜면:</b> 핵심 수를 둬야만 정답이에요.</li><li>?, ??, ?! 를 붙인 수는 언제나 오답입니다.</li></ul><label><input type="checkbox" id="bubon">보드에 말풍선 띄우기</label>
-<p class="sub small">꺼도 같은 내용이 코멘트 칸에 나옵니다.</p><label><input type="checkbox" id="arrows">문제를 푸는 중에도 연구 화살표 보기</label>
+<p class="sub small">꺼도 같은 내용이 코멘트 칸에 나옵니다.</p><label><input type="checkbox" id="chaton">대화 탭 보이기</label>
+<p class="sub small">체화노트를 쓰는 사람들과 이야기하는 곳이에요. 끄면 탭이 사라집니다.</p><label><input type="checkbox" id="arrows">문제를 푸는 중에도 연구 화살표 보기</label>
 <p class="sub small">연구에 그려 둔 화살표와 동그라미예요. 정답을 화살표로 그려 두었다면 답이 미리 보일 수 있으니, 스스로 떠올리고 싶으면 끄세요. 꺼도 답을 맞히면 그 수에 그려 둔 화살표는 보입니다.</p>
 <label>경기에서 벗어난 자리를 맞힌 뒤, 이어서 더 풀 수<select id="depth" style="margin-top:6px"><option value="0">없음</option><option value="3">3수</option><option value="4">4수</option><option value="5">5수</option><option value="99">연구 끝까지</option></select></label><div><p><b>마스터 선수 기보</b></p><div id="msset" class="stack" style="margin-top:6px"></div></div><div><p><b>엔진</b></p><div id="engset" class="stack" style="margin-top:6px"></div><p class="sub small">엔진을 켜면 지금 보는 자리를 리체스에 물어, 이미 깊게 분석된 결과가 있으면 먼저 보여 줍니다.</p></div></div>
 <div class="stack" id="igbox"></div>
@@ -159,7 +169,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <ul class="sub small" style="margin:0;padding-left:20px"><li>5번 동기화가 연결되어 있어야 합니다. 알림을 받을 기기마다 위 단추를 한 번씩 누르세요. 시간은 모든 기기가 같습니다.</li><li>깃허브가 붐비면 정한 시간보다 늦게 올 수 있어요.</li><li>PC는 크롬이 켜져 있을 때 뜹니다. 꺼져 있었다면 크롬을 켤 때 나와요.</li><li>아이폰과 아이패드는 홈 화면에 추가한 체화노트에서만 됩니다.</li></ul></div>
 <div class="stack"><h3>7. 백업</h3><p>기록을 파일 하나로 저장해 둡니다. 기록은 지금 쓰는 브라우저(또는 앱) 안에 있어서, 인터넷 사용 기록을 지우거나 앱을 삭제하면 함께 사라질 수 있어요. 가끔 백업해 두세요.</p>
 <p class="sub small">백업을 불러오면 이 기기의 기록이 백업 내용으로 바뀝니다. 5번 동기화를 켜 두었다면 바뀌지 않고 합쳐져요. 백업 파일에 토큰은 들어가지 않습니다.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 30일 17시 36분</span></p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 30일 18시 28분</span></p></div>
 <div class="stack"><h3>8. 내 연구를 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 <p class="sub small" style="text-align:center;padding-top:18px">체화노트 · 만든이 <b>Dangha0</b> · 2026 · 무단 복제 금지</p></section></main>
@@ -5806,10 +5816,11 @@ function fkLeave() {
   runId = b.id; const D = W.D; if (D?.q) { D.lock = false; D.away = false; go(D.q, { still: true }); } else if (W.cur) go(D && !D.done && D.lastMine || W.cur, { still: true }); if (W.cur) renderBox();
 }
 function show(v) {
+  if (v === 'chat' && !tkOn()) v = 'home';
   if (pickTm && v !== 'setup') { clearTimeout(pickTm); pickTm = 0; W = null; renderShare(); save('studies'); } note(); // 고르던 연구를 바로 반영(계산은 아래에서)
-  if (v !== 'work') fkLeave(); view = v; if (v !== 'work') lim = 60; for (const k of ['home', 'work', 'rev', 'games', 'study', 'setup']) $('#v-' + k).hidden = k !== v;
+  if (v !== 'work') fkLeave(); view = v; if (v !== 'work') lim = 60; for (const k of ['home', 'work', 'rev', 'games', 'study', 'chat', 'setup']) $('#v-' + k).hidden = k !== v;
   $$('header [data-v]').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  if (v !== 'work') { scrollTo(0, 0); if (E.on || DB.on) { toolsOff(); if (W?.cur && !W.skip) { renderEng(); renderDb(); renderBox(); paintShapes(); /* 엔진 화살표도 지운다 */ } } } if (v === 'setup') renderSetup(); else { if (idle()) recalc(); refresh(); }
+  if (v !== 'work') { scrollTo(0, 0); if (E.on || DB.on) { toolsOff(); if (W?.cur && !W.skip) { renderEng(); renderDb(); renderBox(); paintShapes(); /* 엔진 화살표도 지운다 */ } } } if (v === 'setup') renderSetup(); else { if (idle()) recalc(); refresh(); } if (v === 'chat') tkOpen(); else tkShut();
 }
 $$('header [data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
 function renderIgnored() { const ig = Object.entries(S.ignored); $('#igbox').innerHTML = ig.length ? `<h3>연습에서 제외한 수</h3>${ig.map(([k, m]) => `<div class="row"><span>${esc(moveText(String(m).split(' ')))}</span><button class="txt" data-un="${esc(k)}">되돌리기</button></div>`).join('')}` : ''; $('#igbox').hidden = !ig.length; }
@@ -6037,7 +6048,7 @@ function renderEngSet() {
 }
 $('#engset').onclick = async e => { if (e.target.id === 'engget') enGet(); else if (e.target.id === 'engdel') { await caches.delete(EC); E.has = false; engKill(); renderEngSet(); toast('강한 엔진을 지웠어요.'); } };
 $('#engset').onchange = e => { if (e.target.id === 'engfull') { enWant(e.target.checked ? 'full' : 'lite'); engKill(); } };
-function renderSetup() { renderMs(); if (MS.ix === undefined) msIndex(); renderEngSet(); enHas().then(renderEngSet); renderShare(); renderAlarm(); $('#user').value = S.cfg.user; $('#months').value = S.cfg.months; $('#strict').checked = S.cfg.strict; $('#bubon').checked = S.cfg.bub !== false; $('#arrows').checked = S.cfg.arrows; setTheme(); $('#depth').value = S.cfg.depth; renderIgnored(); $('#token').value = S.cfg.token; $('#ghtoken').value = S.cfg.gh; $('#ghoff').hidden = !S.cfg.gh; $('#ghhow').open = !S.cfg.gh; $('#tkhow').open = !S.cfg.token; $$('#tcs input').forEach(i => i.checked = S.cfg.tc.includes(i.value)); $('#rtd').value = S.cfg.rated; renderStudies(); }
+function renderSetup() { renderMs(); if (MS.ix === undefined) msIndex(); renderEngSet(); enHas().then(renderEngSet); renderShare(); renderAlarm(); $('#user').value = S.cfg.user; $('#months').value = S.cfg.months; $('#strict').checked = S.cfg.strict; $('#bubon').checked = S.cfg.bub !== false; $('#chaton').checked = tkOn(); $('#arrows').checked = S.cfg.arrows; setTheme(); $('#depth').value = S.cfg.depth; renderIgnored(); $('#token').value = S.cfg.token; $('#ghtoken').value = S.cfg.gh; $('#ghoff').hidden = !S.cfg.gh; $('#ghhow').open = !S.cfg.gh; $('#tkhow').open = !S.cfg.token; $$('#tcs input').forEach(i => i.checked = S.cfg.tc.includes(i.value)); $('#rtd').value = S.cfg.rated; renderStudies(); }
 function renderStudies() {
   if (liveSt().length !== $$('#sharebox [data-sh]').length) renderShare();
   const open = new Set($$('#studies details[open]').map(d => d.dataset.i)), foc = document.activeElement?.closest?.('#studies') && document.activeElement.id, some = S.studies.length;
@@ -6113,6 +6124,7 @@ function setTheme() {
 }
 $('#themebox').hidden = !CSS.supports('color', 'light-dark(#fff,#000)');
 $('#themebox').onchange = e => { S.cfg.theme = e.target.value; save('cfg'); setTheme(); };
+$('#chaton').onchange = e => { S.cfg.chat = e.target.checked; save('cfg'); tkTab(); };
 $('#bubon').onchange = e => { S.cfg.bub = e.target.checked; save('cfg'); };
 $('#arrows').onchange = e => { S.cfg.arrows = e.target.checked; save('cfg'); if (W?.cur) paintShapes(); };
 $('#strict').onchange = e => { S.cfg.strict = e.target.checked; save('cfg'); recalc(); W = null; };
@@ -6196,7 +6208,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && Da
   if (!S.cfg.rmig) { if (Object.keys(S.games).length) S.months = {}; S.cfg.rmig = 1; try { await save('cfg', 'months'); } catch { /* 기록 못 쓰면 그냥 넘어감 */ } } // 옛 경기의 레이팅/비레이팅을 다음 가져오기 때 다시 매긴다
   recalc(true); { const ks = new Set(S.picks.filter(u => u in S.pd && S.rev[revKey(u)]).map(revKey)); if (ks.size) dropPicks(ks); } // 이미 복습에 있는 푼 것
   if (giftNew() && !S.studies.length) await takeGift(); // 처음 여는 사람은 바로 쓸 수 있게
-  setTheme(); show('home'); if (S.cfg.user) sync(); if (S.cfg.gh) cloud(); if (location.hash === '#rev') { history.replaceState(history.state, '', location.pathname); show('rev'); }
+  setTheme(); tkTab(); show('home'); if (S.cfg.user) sync(); if (S.cfg.gh) cloud(); if (location.hash === '#rev') { history.replaceState(history.state, '', location.pathname); show('rev'); }
   if (alOn() && alCan() && S.cfg.gh && Notification.permission === 'granted') alSave().then(alProg).catch(() => {}); })(); // 기기의 알림 주소는 바뀔 수 있어 열 때마다 맞춘다
 // 웹 주소로 열었을 때만: 인터넷 없이도 열리게 저장해 두고, 아이폰 사파리에서는 먼저 홈 화면에 추가하도록 안내한다(홈 화면 앱은 기록을 따로 저장한다)
 if (/^http/.test(location.protocol)) {
@@ -6209,6 +6221,140 @@ if (/^http/.test(location.protocol)) {
   const again = () => { if (document.hidden || !$('#upd').hidden || Date.now() - lookAt < 6e4) return; lookAt = Date.now(); fetch('./').catch(() => {}); look(); };
   document.addEventListener('visibilitychange', again); setInterval(again, 5 * 6e4); $('#updgo').onclick = () => location.reload();
 }
+// ---------- 대화 ----------
+// 구글 Firebase의 무료 데이터베이스에 글을 둔다. 대화 탭을 열었을 때만 연결하고, 리체스 연구나 연습 기록은 보내지 않는다(보드의 자리는 직접 붙일 때만).
+// 아래 값은 비밀번호가 아니라 공개되는 주소다. 누가 무엇을 쓰고 지울 수 있는지는 Firebase의 보안 규칙(rules.json)이 정한다
+const TKC = { key: 'AIzaSyBGhHPRgymxQrnJvEyO150AMZAQn_HY2Q4', db: 'https://chehwa-note-default-rtdb.asia-southeast1.firebasedatabase.app', auth: 'https://identitytoolkit.googleapis.com/v1/accounts:signUp', tok: 'https://securetoken.googleapis.com/v1/token' };
+const TKN = 50, TKHIDE = 3;
+// me: 이 기기의 나(백업과 동기화에 넣지 않는다), m: 받은 글, from: 실시간으로 지켜보는 가장 오래된 시각
+const TK = { me: null, m: new Map(), adm: new Set(), bans: {}, es: null, run: 0, from: 0, more: false, say: '', sel: '', sure: '', at: null, sent: 0, busy: false, tm: 0, idle: 0, html: new Map() };
+const tkOn = () => S.cfg.chat !== false, tkAdm = () => !!TK.me?.uid && TK.adm.has(TK.me.uid);
+const tkTag = u => { let h = 7; for (const c of String(u)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return String(h % 10000).padStart(4, '0'); };
+async function tkLoad() { try { const db = await idb; const v = await new Promise((ok, no) => { const r = db.transaction('kv').objectStore('kv').get('chat'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); TK.me = { nick: '', uid: '', rt: '', mute: {}, ...v, ...(TK.me?.tok && TK.me.uid === v?.uid ? { tok: TK.me.tok, exp: TK.me.exp } : {}) }; } catch { TK.me ||= { nick: '', uid: '', rt: '', mute: {} }; } }
+async function tkKeep() { try { const { nick, uid, rt, mute } = TK.me, db = await idb; await new Promise((ok, no) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put({ nick, uid, rt, mute }, 'chat'); tx.oncomplete = ok; tx.onerror = tx.onabort = () => no(tx.error); }); } catch { /* 저장이 안 되면 이번에만 기억한다 */ } }
+async function tkReq(url, opt) {
+  let r; try { r = await fetch(url, { cache: 'no-store', ...opt }); } catch { throw new Oops('연결하지 못했어요. 인터넷 연결을 확인해 주세요.'); }
+  let d = null; try { d = await r.json(); } catch {} if (r.ok) return d;
+  const e = new Oops(r.status === 401 || r.status === 403 ? '대화방에서 받아 주지 않았어요.' : r.status === 429 || r.status >= 500 || r.status === 402 ? '지금은 대화방이 붐벼요. 잠시 뒤 다시 해 주세요.' : '대화방에 연결하지 못했어요.'); e.st = r.status; e.why = d?.error?.message || d?.error || ''; throw e;
+}
+// 이 기기의 열쇠. 한 시간마다 새로 받고, 처음이면 익명으로 하나 만든다
+let tkTokP = null; const tkTok = () => tkTokP ||= (async () => {
+  if (TK.me.tok && TK.me.exp > Date.now() + 6e4) return TK.me.tok; await tkLoad();
+  if (TK.me.rt) {
+    try { const d = await tkReq(`${TKC.tok}?key=${TKC.key}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: TK.me.rt }) }); Object.assign(TK.me, { tok: d.id_token, rt: d.refresh_token, exp: Date.now() + d.expires_in * 1e3 }); await tkKeep(); return TK.me.tok; }
+    catch (e) { if (!/USER_NOT_FOUND|USER_DISABLED|TOKEN_EXPIRED|INVALID_REFRESH_TOKEN/.test(e.why)) throw e; } // 구글 쪽에서 없어진 열쇠면 새로 만든다
+  }
+  const d = await tkReq(`${TKC.auth}?key=${TKC.key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"returnSecureToken":true}' });
+  Object.assign(TK.me, { tok: d.idToken, rt: d.refreshToken, uid: d.localId, exp: Date.now() + d.expiresIn * 1e3 }); await tkKeep(); return TK.me.tok;
+})().finally(() => { tkTokP = null; });
+const tkDb = async (path, method, body) => { const t = await tkTok(); return tkReq(`${TKC.db}/${path}.json?auth=${t}`, method ? { method, body: body === undefined ? undefined : JSON.stringify(body) } : {}); };
+const tkBy = q => tkReq(`${TKC.db}/msgs.json?orderBy=${encodeURIComponent('"t"')}&${q}`);
+const tkGood = v => v && typeof v === 'object' && typeof v.u === 'string' && typeof v.n === 'string' && typeof v.x === 'string' && typeof v.t === 'number';
+const tkPut = (id, v) => { TK.html.delete(id); tkGood(v) ? TK.m.set(id, v) : TK.m.delete(id); };
+function tkSet(path, v) { // 서버가 알려 주는 바뀐 곳: '/', '/글', '/글/칸'
+  const [id, f] = path.split('/').filter(Boolean);
+  if (!id) { for (const [k, x] of TK.m) if (x.t >= TK.from) TK.m.delete(k); TK.html.clear(); for (const k in v || {}) tkPut(k, v[k]); }
+  else if (!f) tkPut(id, v); else { const x = TK.m.get(id); if (x) { x[f] = v; TK.html.delete(id); } }
+}
+async function tkOpen() {
+  const run = ++TK.run; clearTimeout(TK.tm); await tkLoad(); if (run !== TK.run) return; tkForm(); if (TK.es) return tkDraw(true);
+  TK.say = TK.m.size ? '' : '대화를 불러오는 중'; tkDraw(true);
+  try {
+    if (!TK.from) { const l = Object.entries(await tkBy(`limitToLast=${TKN}`) || {}); if (run !== TK.run) return; for (const [k, v] of l) tkPut(k, v); TK.more = l.length >= TKN; TK.from = Math.min(...[...TK.m.values()].map(x => x.t), Infinity); if (TK.from === Infinity) TK.from = 1; TK.say = ''; tkDraw(true); }
+    const a = await tkReq(`${TKC.db}/admins.json`); if (run !== TK.run) return; TK.adm = new Set(Object.keys(a || {})); TK.html.clear(); TK.say = ''; tkForm(); tkDraw(); if (tkAdm()) tkBans();
+    const es = TK.es = new EventSource(`${TKC.db}/msgs.json?orderBy=${encodeURIComponent('"t"')}&startAt=${TK.from}`);
+    const got = merge => e => { if (es !== TK.es) return; const d = JSON.parse(e.data); if (!d) return; if (merge) for (const k in d.data) tkSet(d.path + '/' + k, d.data[k]); else tkSet(d.path, d.data); TK.say = ''; tkSoon(); };
+    es.addEventListener('put', got(false)); es.addEventListener('patch', got(true)); es.addEventListener('cancel', () => tkLost(es)); es.onerror = () => { if (es === TK.es && es.readyState === 2) tkLost(es); };
+  } catch (e) { if (run !== TK.run) return; TK.say = e.st === 401 || e.st === 404 ? '대화방이 아직 열리지 않았어요.' : e.message; tkDraw(); if (e.st !== 401 && e.st !== 404) TK.tm = setTimeout(tkOpen, 15e3); }
+}
+function tkLost(es) { if (es !== TK.es) return; tkShut(); TK.say = '연결이 끊겨 다시 연결하고 있어요.'; tkDraw(); TK.tm = setTimeout(tkOpen, 5e3); }
+function tkShut() { ++TK.run; clearTimeout(TK.tm); clearTimeout(TK.idle); TK.es?.close(); TK.es = null; }
+document.addEventListener('visibilitychange', () => { if (view !== 'chat') return; clearTimeout(TK.idle); if (document.hidden) TK.idle = setTimeout(tkShut, 6e4); else if (!TK.es) tkOpen(); }); // 안 보고 있으면 1분 뒤 끊는다
+async function tkBans() { try { TK.bans = await tkDb('bans') || {}; } catch { TK.bans = {}; } tkInfo(); }
+let tkSoonT = 0; const tkSoon = () => { tkSoonT ||= setTimeout(() => { tkSoonT = 0; if (view === 'chat') tkDraw(); }, 30); };
+// 그리기. 글은 모두 글자로만 넣는다(esc)
+const tkDay = t => { const d = new Date(t); return `${d.getFullYear() === new Date().getFullYear() ? '' : d.getFullYear() + '년 '}${d.getMonth() + 1}월 ${d.getDate()}일`; }, tkHm = t => new Date(t).toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
+function tkPos(p) { // 붙은 자리가 진짜 체스 자리인지 확인하고, 첫 수부터의 기보가 맞으면 그것도 쓴다
+  if (!p || typeof p.f !== 'string') return null; let fen; try { fen = new Chess(p.f).fen(); } catch { return null; }
+  const eq = f => f.split(' ').slice(0, 2).join(' '), side = p.s === 'b' ? 'b' : 'w'; let l = [], last = null;
+  if (typeof p.m === 'string' && p.m) try { const c = new Chess(); for (const s of p.m.split(' ')) last = c.move(s); if (eq(c.fen()) === eq(fen)) l = c.history(); } catch {} return { fen, side, l, last: l.length ? last : null };
+}
+function tkBoard(p) { const q = tkPos(p); if (!q) return ''; const n = q.l.length, i = Math.max(0, n - 4) & ~1; return `${mini(q.fen, q.side, q.last, 'last')}<span class="small">${n ? esc((i ? '… ' : '') + moveText(q.l.slice(i), i)) : q.fen.split(' ')[1] === 'w' ? '백 차례' : '흑 차례'}</span>`; }
+function tkRow(id, x) {
+  const had = TK.html.get(id); if (had && TK.sel !== id) return had; const mine = x.u === TK.me.uid, adm = tkAdm(), hid = x.r >= TKHIDE, b = (a, t, c = '') => `<button class="txt ${c}" data-tk="${a}">${TK.sure === a ? '한 번 더 누르면 ' + t : t}</button>`;
+  const h = `<li data-id="${esc(id)}"><div class="tkh"><b class="${mine ? 'me' : ''}">${esc(x.n.slice(0, 12))}</b><span class="sub">${TK.adm.has(x.u) ? '만든이' : '#' + tkTag(x.u)}</span><span class="sub">${tkHm(x.t)}</span>${adm && x.r > 0 ? `<span class="bad">신고 ${x.r}번</span>` : ''}<button class="tkm" data-tk="sel" aria-label="이 글 메뉴" aria-expanded="${TK.sel === id}">⋯</button></div>${hid && !adm ? '<p class="sub">신고가 쌓여 가려진 글이에요.</p>' : `<p class="tkx">${esc(x.x.slice(0, 300))}</p>${x.p ? (t => t && `<button class="tkp" data-tk="go" aria-label="붙은 자리를 보드에서 열기">${t}</button>`)(tkBoard(x.p)) : ''}`}${TK.sel === id ? `<div class="row tkr">${mine || adm ? b('del', '지우기', 'bad') : ''}${mine ? '' : b('rep', '신고하기') + b('mute', '이 사람 글 안 보기')}${adm && !mine ? (TK.bans[x.u] !== undefined ? b('unban', '차단 풀기') : b('ban', '차단하기', 'bad')) : ''}${adm && hid ? b('unhide', '가리기 풀기') : ''}</div>` : ''}</li>`;
+  TK.sel === id ? TK.html.delete(id) : TK.html.set(id, h); return h;
+}
+const tkEnd = () => scrollTo(0, document.documentElement.scrollHeight), tkLow = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 90;
+function tkDraw(down) {
+  if (!TK.me) return; const low = down || tkLow(), L = $('#tkl'), l = [...TK.m].filter(([, x]) => !TK.me.mute[x.u]).sort((a, b) => a[1].t - b[1].t); let day = '', n0 = L.dataset.t || 0, h = '';
+  for (const [id, x] of l) { const d = tkDay(x.t); if (d !== day) h += `<li class="tkd sub">${day = d}</li>`; h += tkRow(id, x); }
+  L.innerHTML = h; const t = l.at(-1)?.[1].t || 0; L.dataset.t = t; $('#tkmore').hidden = !TK.more; $('#tks').textContent = TK.say || (l.length ? '' : '아직 글이 없어요. 첫 글을 남겨 보세요.'); $('#tks').hidden = !$('#tks').textContent;
+  if (low) { tkEnd(); $('#tknew').hidden = true; } else if (t > n0) $('#tknew').hidden = false; // 위쪽을 읽는 중이면 끌어내리지 않는다
+}
+function tkInfo() {
+  const me = TK.me, m = Object.entries(me.mute), b = tkAdm() ? Object.entries(TK.bans) : [];
+  $('#tkset').innerHTML = `<div class="row"><input id="tkn2" maxlength="12" aria-label="닉네임" value="${esc(me.nick)}" autocomplete="off"><button data-ti="nick">닉네임 바꾸기</button></div>${m.length ? `<p class="small"><b>안 보기로 한 사람</b></p>${m.map(([u, n]) => `<div class="row"><span>${esc(n)} #${tkTag(u)}</span><button class="txt" data-ti="unmute" data-u="${esc(u)}">다시 보기</button></div>`).join('')}` : ''}${b.length ? `<p class="small"><b>차단한 사람</b></p>${b.map(([u, n]) => `<div class="row"><span>${esc(n)} #${tkTag(u)}</span><button class="txt" data-ti="unban" data-u="${esc(u)}">풀기</button></div>`).join('')}` : ''}<p class="small sub">쓴 글과 닉네임은 누구나 볼 수 있고 구글 서버에 저장됩니다. 닉네임 뒤 번호는 기기마다 달라요. 브라우저 기록을 지우면 번호가 바뀌고, 전에 쓴 글을 직접 지울 수 없어요.</p>${me.uid ? `<div class="row"><button class="txt small" data-ti="uid">내 고유 번호 복사</button></div>` : ''}`;
+}
+function tkForm() { const on = !!TK.me.nick && !!TK.me.uid; $('#tkjoin').hidden = on; $('#tksend').hidden = !on; $('#tkinfo').hidden = !on; if (on) { tkInfo(); tkPin(); } }
+// 연습 탭의 보드에 마지막으로 떠 있던 자리를 붙인다
+function tkNow() { const n = W?.nodes && !W.skip && W.cur; if (!n || !n.parent && (n.fen || START) === START) return null; const m = (W.root.fen || START) === START ? sansTo(n).join(' ') : ''; return { f: fenOf(n), ...(m && m.length <= 1200 ? { m } : {}), s: (W.side === 'b') !== !!W.flip ? 'b' : 'w' }; }
+function tkPin() { let now = null; try { now = tkNow(); } catch {} $('#tkpin').hidden = !now || !!TK.at; $('#tkat').hidden = !TK.at; $('#tkat').innerHTML = TK.at ? `<div class="tkp">${tkBoard(TK.at)}</div><button class="txt" id="tkoff">떼기</button>` : ''; }
+const tkNick = v => { v = v.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, '').replace(/\s+/g, ' ').trim(); if (!v) throw new Oops('닉네임을 적어 주세요.'); if (v.length > 12) throw new Oops('닉네임은 12자까지예요.'); if (!tkAdm() && /만든이|운영자|관리자|dangha/i.test(v)) throw new Oops('쓸 수 없는 닉네임이에요.'); return v; };
+const tkErr = t => { $('#tke').textContent = t; $('#tke').hidden = !t; };
+$('#tkjoin').onsubmit = async e => {
+  e.preventDefault(); const B1 = $('#tkjoin button'); if (B1.disabled) return; tkErr('');
+  try { const v = tkNick($('#tkn').value); B1.disabled = true; await tkTok(); TK.me.nick = v; await tkKeep(); TK.html.clear(); tkForm(); tkDraw(true); $('#tkt').focus(); } catch (x) { tkErr(x.message); } finally { B1.disabled = false; }
+};
+async function tkSend() {
+  const T = $('#tkt'), x = T.value.replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim(), B1 = $('#tkgo'); if (TK.busy) return; tkErr(''); if (!x) return T.focus();
+  if (x.length > 300) return tkErr(`300자까지 쓸 수 있어요. 지금 ${x.length}자예요.`); if (/:\/\/|www\.|\.[a-z]{2,6}\//i.test(x)) return tkErr('링크는 넣을 수 없어요.'); if (Date.now() - TK.sent < 3500) return tkErr('조금 천천히 써 주세요. 3초 뒤에 보낼 수 있어요.');
+  TK.busy = B1.disabled = true;
+  try {
+    await tkTok(); const u = TK.me.uid, id = 'm' + [...crypto.getRandomValues(new Uint8Array(12))].map(b => (b % 36).toString(36)).join('') + Date.now().toString(36), now = { '.sv': 'timestamp' };
+    await tkDb('', 'PATCH', { ['msgs/' + id]: { u, n: TK.me.nick, t: now, x, ...(TK.at ? { p: TK.at } : {}) }, ['last/' + u]: { t: now, id } });
+    TK.sent = Date.now(); T.value = ''; tkGrow(); TK.at = null; tkPin(); if (!TK.es) tkOpen(); else tkEnd();
+  } catch (e) { let t = e.message; if (e.st === 401) { t = '보내지 못했어요. 잠시 뒤 다시 해 주세요.'; try { if (await tkDb('bans/' + TK.me.uid) !== null) t = '이 대화방에 글을 쓸 수 없도록 차단되어 있어요.'; } catch {} } tkErr(t); }
+  finally { TK.busy = B1.disabled = false; if (!PH.matches) T.focus(); }
+}
+const tkGrow = () => { const T = $('#tkt'); T.style.height = 'auto'; T.style.height = Math.min(T.scrollHeight + 2, 140) + 'px'; };
+$('#tksend').onsubmit = e => { e.preventDefault(); tkSend(); };
+$('#tkt').oninput = () => { tkErr(''); tkGrow(); };
+$('#tkt').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229 && !matchMedia('(pointer:coarse)').matches) { e.preventDefault(); tkSend(); } }; // 휴대폰에서는 줄바꿈
+$('#tkpin').onclick = () => { TK.at = tkNow(); tkPin(); }; $('#tkat').onclick = e => { if (e.target.id === 'tkoff') { TK.at = null; tkPin(); } };
+$('#tknew').onclick = () => { tkEnd(); $('#tknew').hidden = true; }; addEventListener('scroll', () => { if (view === 'chat' && tkLow()) $('#tknew').hidden = true; }, { passive: true });
+$('#tkmore').onclick = async e => {
+  const B1 = e.currentTarget; B1.disabled = true; const t0 = Math.min(...[...TK.m.values()].map(x => x.t));
+  try { const l = Object.entries(await tkBy(`endAt=${t0 - 1}&limitToLast=${TKN}`) || {}); for (const [k, v] of l) tkPut(k, v); TK.more = l.length >= TKN; const h = document.documentElement.scrollHeight, y = scrollY; tkDraw(); scrollTo(0, y + document.documentElement.scrollHeight - h); } catch (x) { toast(x.message); } finally { B1.disabled = false; }
+};
+$('#tkl').onclick = async e => {
+  const B1 = e.target.closest('[data-tk]'), id = B1?.closest('[data-id]')?.dataset.id, x = TK.m.get(id); if (!x) return; const a = B1.dataset.tk;
+  if (a === 'sel') { const old = TK.sel; TK.sel = old === id ? '' : id; TK.sure = ''; return tkDraw(); } if (a === 'go') return tkGo(x.p);
+  if (a !== 'unhide' && a !== 'unban' && TK.sure !== a) { TK.sure = a; return tkDraw(); } TK.sure = ''; B1.disabled = true;
+  try {
+    if (a === 'del') { await tkDb('msgs/' + id, 'DELETE'); tkPut(id, null); toast('글을 지웠어요.'); }
+    if (a === 'rep') { await tkDb('', 'PATCH', { [`msgs/${id}/r`]: { '.sv': { increment: 1 } }, [`reports/${id}/${await tkTok() && TK.me.uid}`]: true }); toast('신고했어요.'); }
+    if (a === 'mute') { TK.me.mute[x.u] = x.n.slice(0, 12); await tkKeep(); toast('이 사람 글을 더 보이지 않게 했어요.'); }
+    if (a === 'ban') { await tkDb('bans/' + x.u, 'PUT', x.n.slice(0, 12)); TK.bans[x.u] = x.n; toast('차단했어요. 이 사람은 이제 글을 쓸 수 없어요.'); }
+    if (a === 'unban') { await tkDb('bans/' + x.u, 'DELETE'); delete TK.bans[x.u]; toast('차단을 풀었어요.'); }
+    if (a === 'unhide') { await tkDb(`msgs/${id}/r`, 'PUT', 0); toast('다시 보이게 했어요.'); }
+    TK.sel = '';
+  } catch (y) { toast(y.st !== 401 ? y.message : a === 'rep' ? '이미 신고한 글이거나 신고할 수 없는 글이에요.' : '할 수 없었어요. 잠시 뒤 다시 해 주세요.'); } if (TK.me.nick && TK.me.uid) tkInfo(); tkDraw();
+};
+$('#tkset').onclick = async e => {
+  const B1 = e.target.closest('[data-ti]'); if (!B1) return; const a = B1.dataset.ti, u = B1.dataset.u;
+  try {
+    if (a === 'nick') { TK.me.nick = tkNick($('#tkn2').value); await tkKeep(); toast('닉네임을 바꿨어요. 전에 쓴 글의 이름은 그대로예요.'); }
+    if (a === 'uid') return void copyText(TK.me.uid, '내 고유 번호를 복사했어요.');
+    if (a === 'unmute') { delete TK.me.mute[u]; await tkKeep(); } if (a === 'unban') { await tkDb('bans/' + u, 'DELETE'); delete TK.bans[u]; toast('차단을 풀었어요.'); }
+  } catch (x) { return toast(x.message); } tkInfo(); tkDraw();
+};
+function tkGo(p) { // 붙은 자리를 분석 보드에 연다. 두던 분석은 뒤로 가기로 돌아갈 수 있다
+  const q = tkPos(p); if (!q) return; note(); if (W?.D && !W.D.done) holdOn(); W = { nodes: new Map(), skip: true }; show('work'); FREE = null; openFree(true, true); const w = W; if (!q.l.length) { w.nodes.clear(); w.root = w.q0 = w.cur = newRoot(q.fen); }
+  FREE = w; w.title = '대화에 올라온 자리'; w.side = q.side; let n = w.root; for (const s of q.l) n = tryAdd(n, s); freeMv(); go(n, { still: true }); if (PH.matches) setTab('moves'); renderBox(); paintList(); scrollTo(0, 0);
+}
+function tkTab() { $('header [data-v=chat]').hidden = !tkOn(); }
+
 // 자정이 지나면 오늘 복습이 바뀐다
 let today = midnight(Date.now()); setInterval(() => { const t = midnight(Date.now()); if (t !== today) { today = t; idle() || view === 'games' ? refresh() : badge(); } }, 6e4);
 }
