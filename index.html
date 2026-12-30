@@ -115,6 +115,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <div id="rest" class="pan" hidden></div>
 </section>
 <style>
+#v-study .myt{gap:4px 14px;margin-top:2px;align-items:center}#v-study .myt .txt{padding:0;min-height:32px}.abtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--pan2);color:var(--ink);text-decoration:none;font-weight:600}.abtn.go{background:var(--acc);color:var(--on);border-color:var(--acc)}
 #v-chat{max-width:760px;padding-bottom:0;gap:10px;min-height:calc(100dvh - 62px);grid-template-rows:auto 1fr auto}.tkt{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.tkt h2{margin-right:auto}#tkinfo{display:contents}#tkinfo summary{padding-top:4px}#tkinfo[open] #tkset{flex:1 0 100%}#tkset input{flex:1 1 140px;width:auto}
 .tkw{align-self:end}#tkl{list-style:none;margin:0;padding:0}#tkl li{padding:8px 0}#tkl .tkd{text-align:center;font-size:13px;padding:14px 0 6px}.tkh{display:flex;align-items:baseline;gap:7px;font-size:13px}.tkh b{font-size:15px}.tkh b.me{color:var(--acc)}.tkm{margin-left:auto;border:0;background:none;min-height:28px;min-width:40px;padding:0;color:var(--sub);font-size:18px;line-height:1}.tkx{font-size:16px;white-space:pre-wrap}#tkl li{position:relative}.tkr{position:absolute;right:0;top:36px;z-index:4;display:grid;min-width:150px;padding:5px;background:var(--pan);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 24px #0006}.tkr.upw{top:auto;bottom:calc(100% - 6px)}@media(min-width:1100px){.tkr{right:auto;left:calc(100% + 4px);top:4px}.tkr.upw{bottom:calc(100% - 38px)}}.tkr button{border:0;background:none;text-align:left;font-weight:450;min-height:38px;padding:0 12px;white-space:nowrap}.tkr button:hover{background:var(--pan2)}.tkr .bad{color:var(--red)}
 .tkp{display:grid;gap:2px;width:200px;margin-top:6px;padding:0;border:0;background:none;text-align:left;font-weight:400}.tkp .mini{margin:0}button.tkp:hover .mini{outline:3px solid var(--acc)}#tkat{display:flex;align-items:flex-end;gap:10px;margin-bottom:8px}#tkat .tkp{width:120px;margin:0}#tked{justify-content:space-between}#tked button{min-height:32px}#tkmore{display:block;margin:0 auto}#tks{text-align:center;padding:18px 0}
@@ -169,7 +170,7 @@ button.in{color:var(--ok);border-color:var(--ok);background:none}
 <ul class="sub small" style="margin:0;padding-left:20px"><li>5번 동기화가 연결되어 있어야 합니다. 알림을 받을 기기마다 위 단추를 한 번씩 누르세요. 시간은 모든 기기가 같습니다.</li><li>깃허브가 붐비면 정한 시간보다 늦게 올 수 있어요.</li><li>PC는 크롬이 켜져 있을 때 뜹니다. 꺼져 있었다면 크롬을 켤 때 나와요.</li><li>아이폰과 아이패드는 홈 화면에 추가한 체화노트에서만 됩니다.</li></ul></div>
 <div class="stack"><h3>7. 백업</h3><p>기록을 파일 하나로 저장해 둡니다. 기록은 지금 쓰는 브라우저(또는 앱) 안에 있어서, 인터넷 사용 기록을 지우거나 앱을 삭제하면 함께 사라질 수 있어요. 가끔 백업해 두세요.</p>
 <p class="sub small">백업을 불러오면 이 기기의 기록이 백업 내용으로 바뀝니다. 5번 동기화를 켜 두었다면 바뀌지 않고 합쳐져요. 백업 파일에 토큰은 들어가지 않습니다.</p>
-<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 30일 23시 52분</span></p></div>
+<div class="row"><button id="export">백업 파일 저장</button><button id="import">백업 불러오기</button><input type="file" id="importfile" accept=".json" hidden></div><p id="bakmsg" role="status"></p><p class="small sub">체화노트 버전: <span id="build">2026년 12월 31일 01시 45분</span></p></div>
 <div class="stack"><h3>8. 내 연구를 다른 사람에게 주기</h3><div id="sharebox" class="stack"></div></div>
 <p class="sub small" style="padding-top:18px">체스 말 그림: Cburnett, Rfc1394 (CC BY-SA 3.0), shaack 수정본. 규칙 처리: chess.js (BSD). 엔진: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (GPLv3, Chess.com과 Stockfish 개발진). Chess.com, Lichess와 제휴한 프로그램이 아닙니다.</p>
 <p class="sub small" style="text-align:center;padding-top:18px">체화노트 · 만든이 <b>Dangha0</b> · 2026 · 무단 복제 금지</p></section></main>
@@ -4032,6 +4033,7 @@ function merge3(b, l, r, clash = l => l) {
 const SYMAPS = ['lines', 'train', 'memos', 'marks', 'ignored', 'chLast', 'rev', 'ed', 'ord', 'add', 'st', 'pd'];
 function mergeAll(B, L, R) {
   const M = { v: 1 }; for (const k of SYMAPS) M[k] = merge3(B?.[k], L[k], R[k] || {}, CLASH[k]);
+  M.my = R.my ? merge3(B?.my, L.my || {}, R.my, (l, r) => (r.at || 0) > (l.at || 0) ? r : l) : { ...L.my }; // 내 라인을 모르는 옛 버전이 올린 기록이면 이 기기의 것을 지킨다
   M.sd = { ...L.sd, ...R.sd }; for (const k in L.sd) if (B?.sd && k in B.sd && B.sd[k] !== L.sd[k]) M.sd[k] = L.sd[k]; // 백/흑 지정은 지우지 않는다
   for (const k of ['picks', 'views']) { // 차례가 있는 목록: 이 기기 차례를 따르고 저쪽에서 새로 온 것을 앞에
     const m = a => Object.fromEntries((a || []).map(x => [x.u, x])), o = merge3(B && m(B[k]), m(L[k]), m(R[k]), CLASH[k]), mine = new Set(L[k].map(x => x.u));
@@ -4512,6 +4514,7 @@ function openMenu(n, x, y) {
     ${book && !fr ? b('note', '이 수에 코멘트 달기') + `<div class="gs" aria-label="기호 달기">${['!', '!!', '!?', '?!', '?', '??'].map(v => `<button class="${gc(v)}" data-g="${v}" aria-pressed="${g === v}">${v}</button>`).join('')}</div>` : ''}
     ${b('memo', S.memos[memoKey(n)] ? '내 메모 고치기' : '내 메모 남기기')}
     ${free && !book && (!fr || liveSt().length && !known(n)) ? b('add', '내 레파토리에 추가') : ''}
+    ${free && !W.back ? b('mine', '이 라인을 내 라인에 저장') : ''}
     ${b('red', isRed(n) ? '빨간색 지우기' : '빨간색 입히기')}${W.all ? b('fold', W.fold ? '변화 모두 펴기' : '변화 모두 접기') : ''}${b('pgn', 'PGN 복사')}
     ${tried(n) ? b('del', '여기부터 삭제') : free && book ? b('del', '레파토리에서 지우기') : ''}</div>`);
   const M = $('#menu'), w = M.offsetWidth, h = M.offsetHeight; M.style.left = Math.max(6, Math.min(x, innerWidth - w - 6)) + 'px'; M.style.top = Math.max(6, Math.min(y, innerHeight - h - 6)) + 'px';
@@ -4531,6 +4534,7 @@ const busyBack = () => { const D = W.back?.W?.D; return !!D && !D.done; };
 const solving = () => W.back || (W.D && !W.D.done);
 function setGlyph(n, g) { edit(n, { g: GNUM[g] || 0 }); const mv = mvIn(W.r, W.side, markKey(n).split('|')[0], n.s); refit(n, solving() ? () => { if (n.mv) Object.assign(n.mv, { g, key: g === '!' || g === '!!' }); if (mv) mv.g = g; } : null); }
 function menuDo(a, n, forks) {
+  if (a === 'mine') { let q = n; while (q.kids.length) q = q.kids[0]; return myBox(new Set(upTo(q).filter(x => x.parent))); }
   if (a === 'red') return toggleRed(n);
   if (a === 'fold') { W.fold = !W.fold; return paintMoves(); }
   if (a === 'note') return noteBox(n); if (a === 'memo') return memoBox(memoKey(n));
@@ -5300,7 +5304,7 @@ function renderBox() {
     else if (RV) { const n = revReady().length; t = RV.games ? '오늘 경기를 모두 풀었어요' : '오늘 복습을 마쳤어요'; act = b('revend', RV.games ? '경기 탭으로' : '복습 탭으로', n ? '' : 'go') + (n ? b('revall', `${n}개 복습에 넣기`, 'go') : ''); }
     else if (picks().length) { const n = revReady().length; t = '담은 것을 모두 풀었어요'; act = b('again', '처음부터 다시', n ? '' : 'go') + (n ? b('revall', `${n}개 복습에 넣기`, 'go') : ''); } else t = '말을 움직여 자유롭게 분석해 보세요'; if (W && S.studies.length && !RV) act += b('fpgn', '기보 붙여넣기') + toolBtn;
   } else if (W.back?.fork) { t = W.back.say ? esc(W.title || '') : `${esc(W.title || '')}. 보고 나서 돌아가 정하세요`; act = (W.url ? link(W.url, '리체스') : '') + b('all', W.back.say || '정하던 자리로', 'go'); }
-  else if (W.kind === 'free') { const u = listNow().some(x => !(x in doneNow())); t = esc(W.title || '분석 보드'); act = (W.root.kids.length || W.root.fen !== START ? b('fnew', '새로 시작') : '') + toolBtn + (canRp() ? b('rp', '경기 분석') : '') + (u ? b('fout', '연습으로', 'go') : ''); }
+  else if (W.kind === 'free') { const u = listNow().some(x => !(x in doneNow())); t = esc(W.title || '분석 보드'); act = (W.root.kids.length || W.root.fen !== START ? b('fnew', '새로 시작') : '') + toolBtn + (canRp() ? b('rp', '경기 분석') : '') + (W.root.kids.length ? b('mysave', W.my && myAt(W.my) ? '저장' : '내 라인에 저장') : '') + (u ? b('fout', '연습으로', 'go') : ''); }
   else if (W.back) { const q = busyBack(); t = q ? '문제를 잠시 멈췄어요' : `연구의 같은 자리예요: ${esc(W.title || '')}`; act = b('all', q ? '문제로 돌아가기' : '돌아가기', 'go'); }
   else if (!D) {
     if (W.kind === 'game') { const a = W.res, no = (a.ply >> 1) + 1; t = { mine: `${no}수 <span class="bad">${esc(a.played)}</span>에서 내가 벗어났어요`, opp: `${no}수 ${esc(a.played)}, 연구에 없는 상대 수예요`, done: endedAt(W.g, a) ? `연구대로 두다가 ${(a.ply + 1) >> 1}수에 끝난 경기예요` : '레파토리 끝까지 지켰어요', none: '레파토리에 없는 오프닝이에요' }[a.t]; if (a.t === 'mine' && !a.ignored) act = b('fromgame', '연습', inP ? '' : 'go'); if (a.t === 'opp' && !E.on && !DB.on) act += b('eng', '엔진과 DB', inP ? '' : 'go'); if (canRp()) act = b('rp', '경기 분석') + act; if (inP) act += b('next', '다음', 'go'); }
@@ -5379,7 +5383,7 @@ $('#bar').addEventListener('click', e => {
   else if (a === 'back') { D.away = false; go(D.q); renderBox(); }
   else if (a === 'drill') W.kind === 'card' ? openCard(cards.find(c => c.id === W.c.id) || W.c, 'drill', W.o) : openChapter(W.si, W.ci, 'drill', W.ks);
   else if (a === 'fromgame') { const c = cards.find(x => x.id === W.res.id); openCard(c, 'drill', c.occ.find(x => x.g.u === W.g.u)); }
-  else if (a === 'rp') { rpStart(); if (PH.matches) setTab('moves'); } else if (a === 'fpgn') pgnBox(); else if (a === 'skip') { D.skip = true; D.resume?.(); } else if (a === 'fnew') { const sd = W.side; FREE = null; openFree(false, true); if (sd !== W.side) nav('flip'); renderBox(); paintList(); } else if (a === 'fout') { W = null; refresh(); } else if (a === 'qrev') questionToRev(); else if (a === 'torev') toRev([curU()]); else if (a === 'revall') toRev(revReady()); else if (a === 'revend') endRV(); else if (a === 'again') { S.pd = {}; save('pd'); openPick(picks()[0]); } else if (a === 'next') advance();
+  else if (a === 'rp') { rpStart(); if (PH.matches) setTab('moves'); } else if (a === 'fpgn') pgnBox(); else if (a === 'mysave') myBox(); else if (a === 'skip') { D.skip = true; D.resume?.(); } else if (a === 'fnew') { const sd = W.side; FREE = null; openFree(false, true); if (sd !== W.side) nav('flip'); renderBox(); paintList(); } else if (a === 'fout') { W = null; refresh(); } else if (a === 'qrev') questionToRev(); else if (a === 'torev') toRev([curU()]); else if (a === 'revall') toRev(revReady()); else if (a === 'revend') endRV(); else if (a === 'again') { S.pd = {}; save('pd'); openPick(picks()[0]); } else if (a === 'next') advance();
 });
 const endRV = () => { const v = RV?.games ? 'games' : 'rev'; RV = null; ++runId; W = null; show(v); };
 function advance() {
@@ -5690,6 +5694,74 @@ function delBar() {
 }
 document.addEventListener('click', e => { const v = e.target.closest?.('[data-delfix]')?.dataset.delfix; if (!v) return; e.stopPropagation(); delAsked(true); if (v === '1') { let n = 0; for (const k in S.fix.ed) if (S.fix.ed[k].del) { const { del, p, ...o } = S.fix.ed[k]; n++; Object.keys(o).length ? S.fix.ed[k] = { ...o, p } : delete S.fix.ed[k]; } save('fix'); if (idle()) { W = null; recalc(true); } else stale = dirty = true; toast(`${n}개를 되살렸어요.`); } keep(refresh); }, true);
 
+// ---------- 내 라인: 분석 보드에서 저장한 라인 ----------
+// 체화노트 안에만 있는 연구 하나로 다룬다. 그래서 연습, 복습, 경기 비교가 다른 연구와 똑같이 된다. 리체스에는 보내지 않고, PGN으로 복사해 직접 옮긴다
+// 챕터의 url은 이름을 바꿔도 변하지 않는 열쇠로만 쓴다('my:…', 실제 주소가 아니다)
+const MY = 'pgn:my', mySt = () => S.studies.find(s => s.id === MY), myAt = id => mySt()?.chapters.find(c => c.id === id);
+const opNameAt = n => { for (; n; n = n.parent) { fenOf(n); const t = OPS?.get(n.k); if (t) return t.slice(4); } return ''; };
+// 보드의 나무를 챕터의 수 목록으로. only가 있으면 그 수만
+function treeEdges(root, only) {
+  const out = [], had = new Set(), q = [root];
+  while (q.length) { const p = q.pop(), l = p.kids.filter(x => !only || only.has(x)); fenOf(p); for (const n of l) { fenOf(n); const k = markKey(n).split('|')[0], id = k + '|' + n.s; if (!had.has(id)) { had.add(id); out.push({ k, s: n.s, t: n.k, m: n.ply % 2 ? 'w' : 'b' }); } } q.push(...l.reverse()); } return out;
+}
+async function myDone() { // 바뀐 라인을 곳곳에 반영한다. 푸는 중이면 문제는 그대로 둔다
+  stale = true; if (idle()) recalc(true); else dirty = true; for (const x of [W, W?.back?.W]) if (x?.kind === 'chapter') { const h = findCh(x.uk, true); if (h) { x.si = h.i; x.ci = h.j; } else if (x === W) W = null; }
+  if (W?.kind === 'free' && W.cur) { freeMv(); go(W.cur, { still: true }); renderBox(); } if (view === 'work') paintList(); else if (view === 'study') keep(renderStudyPage); badge(); await save('studies');
+}
+// 저장 창. only: 저장할 수(없으면 보드 전체)
+function myBox(only) {
+  const w0 = W, edges = treeEdges(W.root, only); if (!edges.length) return toast('저장할 수가 없어요.'); const start = W.root.fen, old = !only && W.my && myAt(W.my); let end = W.root; if (only) for (const n of only) { if (n.ply > end.ply) end = n; } else while (end.kids.length) end = end.kids[0];
+  const same = old ? [] : (mySt()?.chapters || []).filter(c => !gone(c) && (c.start || START) === start), side = old ? sideOf(old) : W.side, nm0 = old?.name || (opNameAt(end) || '새 라인').slice(0, 60);
+  document.body.insertAdjacentHTML('beforeend', `<div id="dlg"><form class="pan stack"><h3>${old ? '내 라인 고치기' : '내 라인에 저장'}</h3>${same.length ? `<div><label for="myto">저장할 곳</label><select id="myto"><option value="">새 라인</option>${same.map(c => `<option value="${esc(c.id)}">${esc(c.name)}에 합치기 (${SIDE[sideOf(c)] || '비교 안 함'})</option>`).join('')}</select></div>` : ''}
+    <div class="stack" id="mynew"><div><label for="mynm">이름</label><input id="mynm" maxlength="60" autocomplete="off" value="${esc(nm0)}"></div><div><label for="mysd">내 쪽</label><select id="mysd"><option value="w" ${side !== 'b' ? 'selected' : ''}>백 레파토리</option><option value="b" ${side === 'b' ? 'selected' : ''}>흑 레파토리</option></select></div></div>
+    <p class="small sub">수 ${edges.length}개를 저장합니다. 체화노트에만 저장되고 리체스에는 들어가지 않아요. 연습과 경기 비교에 다른 연구와 함께 쓰입니다.</p><div class="row"><button class="go">저장</button><button type="button" data-x>취소</button></div></form></div>`);
+  const X = $('#dlg'), T = $('#mynm'), to = $('#myto'); if (matchMedia('(pointer:fine)').matches) { T.focus(); T.select(); } if (to) to.onchange = () => { $('#mynew').hidden = !!to.value; };
+  X.onclick = e => { if (e.target === X || 'x' in e.target.dataset) X.remove(); }; X.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') X.remove(); };
+  X.firstChild.onsubmit = async e => {
+    e.preventDefault(); const at = to?.value, name = T.value.trim() || nm0, sd = $('#mysd').value; X.remove(); let st = mySt(); if (!st) S.studies.push(st = { id: MY, v: 4, name: '내 라인', chapters: [], at: Date.now() });
+    const eid = x => x.k + '|' + x.s; let c = at ? myAt(at) : old, i = c ? st.chapters.indexOf(c) : -1, n = 0;
+    if (at && c) { const had = new Set(c.edges.map(eid)), more = edges.filter(x => !had.has(eid(x))); n = more.length; c = { ...c, edges: [...c.edges, ...more], at: Date.now() }; }
+    else { const was = new Map((c?.edges || []).map(x => [eid(x), x])), id = c?.id || newId(); c = { ...c, id, url: 'my:' + id, name, study: '내 라인', orient: sd, side: sd, start, edges: edges.map(x => ({ ...was.get(eid(x)), ...x })), bad: 0, at: Date.now() }; }
+    // 레파토리에서 지웠던 수를 다시 저장했으면 되살린다
+    let fx = false; for (const x of edges) if (S.fix.ed[eid(x)]?.del) { delete S.fix.ed[eid(x)].del; fx = true; } if (fx) save('fix');
+    i < 0 ? st.chapters.push(c) : st.chapters[i] = c; if (W === w0 && W.kind === 'free' && !only) { W.my = c.id; W.title = c.name; }
+    await myDone(); toast(at ? n ? `${c.name}에 수 ${n}개를 더했어요.` : '이미 모두 들어 있어요.' : old ? '고친 내용을 저장했어요.' : '내 라인에 저장했어요. 연구 탭에서 볼 수 있어요.');
+  };
+}
+function myEdit(id) { // 분석 보드에 펼쳐 고친다
+  const c = myAt(id); if (!c) return; note(); if (W?.D && !W.D.done) holdOn(); const r = chapterRep(c), E1 = r.r[r.side], w0 = { nodes: new Map(), skip: true }; W = w0; show('work'); FREE = null; openFree(true, true); const w = W; w.nodes.clear(); w.root = w.q0 = w.cur = newRoot(c.start || START); w.side = r.side; w.title = c.name; w.my = id; FREE = w;
+  const had = new Set(), q = [w.root]; while (q.length) { const p = q.pop(); fenOf(p); if (had.has(p.k)) continue; had.add(p.k); const l = (E1.get(p.k)?.moves || []).map(m => tryAdd(p, m.s)); q.push(...l.reverse()); }
+  freeMv(); w.root.last = w.root.kids[0] || null; go(w.root, { still: true }); if (PH.matches) setTab('moves'); renderBox(); paintList(); scrollTo(0, 0);
+}
+// 챕터를 PGN으로. 코멘트, 기호, 내 메모, 화살표까지 담는다
+function myPgn(c) {
+  const { side, r } = chapterRep(c), E1 = r[side], start = c.start || START, had = new Set(), q = s => String(s).replace(/[\\"]/g, "'"), cut = s => s.replace(/[{}]/g, m => m === '{' ? '(' : ')').trim(), NAG = { '!': 1, '?': 2, '!!': 3, '??': 4, '!?': 5, '?!': 6 };
+  const say = (t, sh) => { const L = [...new Set(sh.map(x => (x[0] === 'P' || x[0] === 'V' ? 'B' : x[0]) + x.slice(1)))], a = L.filter(x => x.length === 5), b = L.filter(x => x.length === 3), s = [b.length && `[%csl ${b.join(',')}]`, a.length && `[%cal ${a.join(',')}]`, ...t.map(cut)].filter(Boolean).join(' '); return s ? ` { ${s} }` : ''; };
+  const memoAt = k => [S.memos[side + k]].filter(Boolean), mv = (m, ply, f) => { const mine = (ply % 2 ? 'b' : 'w') === side; return `${ply % 2 ? f ? (ply + 1 >> 1) + '... ' : '' : ply / 2 + 1 + '. '}${m.s}${NAG[m.g] ? ' $' + NAG[m.g] : ''}${say([...m.notes.map(x => x.c), ...(mine ? [] : memoAt(m.t))], [...m.sh, ...(mine ? [] : inkOf(side + m.t))])}`; };
+  const go1 = (k, ply, f) => { // 본줄을 먼저 펼쳐, 순서만 다른 길은 곁가지에서 끊는다
+    const l = had.has(k) ? null : E1.get(k)?.moves; if (!l?.length) return ''; had.add(k); const [m0, ...vs] = l, h = mv(m0, ply, f), tail = go1(m0.t, ply + 1, vs.length || h.endsWith('}')); return ` ${h}${vs.map(v => { const x = mv(v, ply, true); return ` (${x}${go1(v.t, ply + 1, x.endsWith('}'))} )`; }).join('')}${tail}`;
+  };
+  const k0 = keyOf(start), p0 = plyOf(start), mine0 = start.split(' ')[1] === side, pre = say(mine0 ? memoAt(k0) : [], [...(c.sh || []), ...(mine0 ? inkOf(side + k0) : [])]);
+  return `[Event "${q(c.name)}"]\n[ChapterName "${q(c.name)}"]\n[Orientation "${side === 'b' ? 'black' : 'white'}"]\n${start === START ? '' : `[FEN "${start}"]\n[SetUp "1"]\n`}\n${(pre + go1(k0, p0, true)).trim()} *\n`;
+}
+// 리체스 연구에 이미 있는 라인인지, 가장 많이 겹치는 연구는 무엇인지
+let myHad = null, myHadRep = null;
+function myOnLi(c) {
+  if (myHadRep !== rep) { myHadRep = rep; myHad = S.studies.filter(s => LID.test(s.id) && !off(s)).map(s => ({ s, w: new Set(), b: new Set() })); for (const x of myHad) for (const h of x.s.chapters) if (SIDE[h.side]) for (const e of h.edges) x[h.side].add(e.k + '|' + e.s); }
+  const sd = sideOf(c), l = SIDE[sd] ? c.edges.map(e => e.k + '|' + e.s) : [], all = l.length > 0 && l.every(x => myHad.some(h => h[sd].has(x))); let best = null, n = 0; if (SIDE[sd]) for (const h of myHad) { const k = l.filter(x => h[sd].has(x)).length; if (k > n) { n = k; best = h.s; } } return { all, best };
+}
+async function myCopy(c) {
+  const { best } = myOnLi(c); await copyText(myPgn(c), 'PGN을 복사했어요.');
+  document.body.insertAdjacentHTML('beforeend', `<div id="dlg"><div class="pan stack"><h3>PGN을 복사했어요</h3><ol class="stack" style="margin:0;padding-left:22px"><li>리체스에서 옮길 연구를 엽니다.</li><li>챕터 목록 아래의 <b>새 챕터 추가하기</b>를 누르고 <b>PGN</b> 칸에 붙여 넣습니다.</li><li>방향이 <b>${SIDE[sideOf(c)] === '흑' ? '흑' : '백'}</b>인지 확인하고 챕터를 만듭니다.</li></ol><p class="small sub">체화노트가 연구를 다시 읽으면 이 라인에 '리체스에 있음'이라고 표시됩니다. 그때 내 라인에서 지워도 익힌 기록은 남아요.</p><div class="row">${best ? `<a class="abtn go" href="https://lichess.org/study/${best.id}" target="_blank" rel="noopener">${esc(best.name)} 열기</a>` : ''}<a class="abtn ${best ? '' : 'go'}" href="https://lichess.org/study" target="_blank" rel="noopener">${best ? '다른 연구 고르기' : '리체스 연구 열기'}</a><button type="button" data-x>닫기</button></div></div></div>`);
+  const X = $('#dlg'); X.onclick = e => { if (e.target === X || 'x' in e.target.dataset) X.remove(); }; X.querySelector('[data-x]').focus({ preventScroll: true }); X.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') X.remove(); };
+}
+function myDel(id) {
+  const st = mySt(), i = st?.chapters.findIndex(c => c.id === id) ?? -1; if (i < 0) return; const [c] = st.chapters.splice(i, 1); if (!st.chapters.length) S.studies = S.studies.filter(s => s !== st); myDone();
+  toast(`${c.name} 라인을 지웠어요.`, () => { let s = mySt(); if (!s) S.studies.push(s = { ...st, chapters: [] }); if (!s.chapters.some(x => x.id === id)) s.chapters.splice(i, 0, { ...c, at: Date.now() }); myDone(); });
+}
+function myTools(c) { return `<div class="row myt">${myOnLi(c).all ? '<span class="ok small">리체스에 있음</span>' : ''}<button class="txt small" data-my="edit,${esc(c.id)}">고치기</button>${myOnLi(c).all ? '' : `<button class="txt small" data-my="pgn,${esc(c.id)}">리체스로 옮기기</button>`}<button class="txt small" data-my="del,${esc(c.id)}">지우기</button></div>`; }
+const myHint = () => mySt()?.chapters.some(c => !gone(c)) || sq.trim() ? '' : '<div class="pan sec"><h3>내 라인</h3><p class="small sub">연습 탭의 분석 보드에서 수를 두고 <b>내 라인에 저장</b>을 누르면 여기에 모입니다. 다른 챕터처럼 연습할 수 있어요.</p></div>';
+
 // ---------- 연구 ----------
 const edited = x => x.del || x.c !== undefined || x.g !== undefined;
 // 이 자리까지 어떻게 가는지: 그 색 연구에서 가장 짧은 길. 연구에 없으면 내 경기에서 찾는다
@@ -5738,7 +5810,7 @@ function chapterInfo(x, c, i, j, miss) {
 }
 function chapterRow({ x, c, i, j, real, drill, hit }, flat) {
   const [n, ok] = learned(c), key = c.edges.filter(e => e.m === c.side && (e.n === 1 || e.n === 3)).length, wrong = [real && `실전에서 ${real}번 벗어남`, drill && `연습에서 ${drill}번 틀림`].filter(Boolean).join(', ');
-  return `<div class="rw g" data-row="${i},${j}"><div><p><b>${esc(c.name)}</b></p><p class="small sub">${flat ? esc(x.name) + ', ' : ''}${SIDE[c.side] ? SIDE[c.side] + ' 레파토리' : '비교 안 함'}${n ? `, 내 수 ${n}개 중 ${ok}개 익힘` : ''}${key ? `, 핵심 수 ${key}개` : ''}${wrong ? `, <span class="bad">${wrong}</span>` : ''}</p>${hit ? `<p class="small">코멘트: ${esc(cutAt(hit))}</p>` : ''}${n ? `<div class="meter"><i style="width:${ok / n * 100}%"></i></div>` : ''}${progKeys(c).length ? `<button class="txt small" style="padding:0;min-height:30px" data-pr="${i},${j}">진행도 리셋</button>` : ''}</div><div class="row act">${n ? pickBtn([chKey(x, c)]) : ''}${n ? `<button data-pq="${esc(chKey(x, c))}">문제 고르기</button>` : ''}<button data-ch="${i},${j}">전체 라인</button>${link(c.url, '리체스')}</div></div>`;
+  return `<div class="rw g" data-row="${i},${j}"><div><p><b>${esc(c.name)}</b></p><p class="small sub">${flat ? esc(x.name) + ', ' : ''}${SIDE[c.side] ? SIDE[c.side] + ' 레파토리' : '비교 안 함'}${n ? `, 내 수 ${n}개 중 ${ok}개 익힘` : ''}${key ? `, 핵심 수 ${key}개` : ''}${wrong ? `, <span class="bad">${wrong}</span>` : ''}</p>${hit ? `<p class="small">코멘트: ${esc(cutAt(hit))}</p>` : ''}${n ? `<div class="meter"><i style="width:${ok / n * 100}%"></i></div>` : ''}${progKeys(c).length ? `<button class="txt small" style="padding:0;min-height:30px" data-pr="${i},${j}">진행도 리셋</button>` : ''}${x.id === MY ? myTools(c) : ''}</div><div class="row act">${n ? pickBtn([chKey(x, c)]) : ''}${n ? `<button data-pq="${esc(chKey(x, c))}">문제 고르기</button>` : ''}<button data-ch="${i},${j}">전체 라인</button>${link(c.url, '리체스')}</div></div>`;
 }
 function studyList() {
   const miss = new Map(); for (const c of myCards) miss.set(c.side + c.k, c.occ.length);
@@ -5747,7 +5819,7 @@ function studyList() {
   if (S.cfg.stSort === 'bad') { // 연구를 나누지 않고 실전에서 많이 벗어난 챕터부터. 연습에서 틀린 횟수는 보지 않고, 횟수가 같으면 원래 순서
     const l = all.flat().sort((a, b) => b.real - a.real); return l.length ? `<div class="pan sec">${rows(l, true)}</div>` : none;
   }
-  return S.studies.map((x, i) => { const l = all[i]; return !l.length && (sq.trim() || x.chapters.some(gone)) ? '' : `<div class="pan sec"><div class="ph"><h3>${esc(x.name)}</h3>${pickBtn(l.filter(v => learned(v.c)[0]).map(v => chKey(x, v.c)), true)}</div>${rows(l)}</div>`; }).join('') || none;
+  return myHint() + S.studies.map((x, i) => [x, i]).sort((a, b) => (b[0].id === MY) - (a[0].id === MY)).map(([x, i]) => { const l = all[i]; return !l.length && (sq.trim() || x.chapters.some(gone)) ? '' : `<div class="pan sec"><div class="ph"><h3>${esc(x.name)}</h3>${pickBtn(l.filter(v => learned(v.c)[0]).map(v => chKey(x, v.c)), true)}</div>${rows(l)}</div>`; }).join('') || none;
 }
 // 전체 라인에서 연구 탭의 그 챕터로
 function goStudy(u) {
@@ -5755,11 +5827,11 @@ function goStudy(u) {
   const x = $(`#slist [data-row="${h.i},${h.j}"]`); if (!x) return; x.scrollIntoView({ block: 'center' }); x.classList.add('here'); setTimeout(() => x.classList.remove('here'), 2000);
 }
 function renderStudyPage() {
-  $('#v-study').innerHTML = `<div class="ph"><h2 style="margin-right:auto">내 연구 ${liveSt().length}개</h2>${S.studies.some(x => x.chapters.some(c => progKeys(c).length)) ? '<button data-pr="all">진행도 모두 리셋</button>' : ''}${S.studies.some(x => !x.id.startsWith('pgn:')) ? '<button data-h="refetch">연구 새로 받기</button>' : ''}<button data-h="setup">연구 추가, 백/흑 지정</button></div>${S.studies.length ? `<div class="tools"><span class="sbox"><input id="sq" type="search" placeholder="연구, 챕터, 코멘트 찾기" aria-label="연구, 챕터, 코멘트 찾기" value="${esc(sq)}"><button type="button" class="sgo" data-go="sq" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></span>${sel('stsort', '정렬', S.cfg.stSort || 'own', [['own', '연구 순서대로'], ['bad', '많이 벗어난 순']])}</div>` : ''}<div id="fkbar">${delBar()}${forkBar()}</div>${fixHtml()}<div id="slist">${studyList()}</div>`;
+  $('#v-study').innerHTML = `<div class="ph"><h2 style="margin-right:auto">내 연구 ${liveSt().filter(x => x.id !== MY).length}개</h2>${S.studies.some(x => x.chapters.some(c => progKeys(c).length)) ? '<button data-pr="all">진행도 모두 리셋</button>' : ''}${S.studies.some(x => !x.id.startsWith('pgn:')) ? '<button data-h="refetch">연구 새로 받기</button>' : ''}<button data-h="setup">연구 추가, 백/흑 지정</button></div>${S.studies.length ? `<div class="tools"><span class="sbox"><input id="sq" type="search" placeholder="연구, 챕터, 코멘트 찾기" aria-label="연구, 챕터, 코멘트 찾기" value="${esc(sq)}"><button type="button" class="sgo" data-go="sq" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></span>${sel('stsort', '정렬', S.cfg.stSort || 'own', [['own', '연구 순서대로'], ['bad', '많이 벗어난 순']])}</div>` : ''}<div id="fkbar">${delBar()}${forkBar()}</div>${fixHtml()}<div id="slist">${studyList()}</div>`;
 }
 $('#v-study').onchange = e => { if (e.target.id === 'stsort') { S.cfg.stSort = e.target.value; save('cfg'); $('#slist').innerHTML = studyList(); } };
 $('#v-study').oninput = e => { if (e.target.id === 'sq') { sq = e.target.value; $('#slist').innerHTML = studyList(); } };
-$('#v-study').onclick = e => { const d = e.target.closest('button')?.dataset; if (!d || forkClick(d)) return; if (d.fsee) return fixSee(d.fsee);
+$('#v-study').onclick = e => { const d = e.target.closest('button')?.dataset; if (!d || forkClick(d)) return; if (d.my) { const [a, id] = d.my.split(','), c = myAt(id); return !c ? undefined : a === 'edit' ? myEdit(id) : a === 'pgn' ? myCopy(c) : myDel(id); } if (d.fsee) return fixSee(d.fsee);
   if (d.fa !== undefined || d.fo !== undefined) { const old = JSON.parse(JSON.stringify(S.fix)), put = () => { save('fix'); if (idle()) { W = null; recalc(true); } else stale = dirty = true; badge(); keep(renderStudyPage); }; d.fa !== undefined ? S.fix.add.splice(+d.fa, 1) : delete S.fix.ord[d.fo]; put(); if ($('#fixd')) $('#fixd').open = true; return toast(d.fa !== undefined ? '추가한 수를 뺐어요.' : '순서를 되돌렸어요.', () => { S.fix = old; put(); }); }
   if (d.pq) return pickBox(d.pq); if (d.pr) { const [i, j] = d.pr.split(','), c = S.studies[i]?.chapters[j]; return c ? resetProg([c], c.name) : resetProg(S.studies.flatMap(x => x.chapters), '모든 챕터의'); } if (d.fx || 'fxall' in d) { const only = l => Object.fromEntries(l.flatMap(([k, { yes, no }]) => yes ? [[k, { yes }]] : no ? [[k, { no }]] : [])); if (d.fx) { const l = only([[d.fx, S.fix.ed[d.fx]]]); delete S.fix.ed[d.fx]; Object.assign(S.fix.ed, l); } else S.fix = { ed: only(Object.entries(S.fix.ed)), ord: {}, add: [] }; /* 정한 수는 남긴다 */ save('fix'); W = null; recalc(true); return keep(renderStudyPage); } if (d.pk) { setPick(d.pk.split('\n').filter(Boolean), !d.on); return keep(renderStudyPage); } d.h === 'refetch' ? sync('study') : d.h === 'setup' ? show('setup') : act(d); };
 
@@ -5916,7 +5988,7 @@ function pack() {
   const st = {}, sd = {}, g = {}, add = {}; for (const s of S.studies) if (LID.test(s.id)) { st[s.id] = 1; for (const c of s.chapters) if (c.side) sd[chKey(s, c)] = c.side; }
   for (const id of CL.m.pend) st[id] ??= 1; for (const a of S.fix.add) add[addKey(a)] = a;
   const picks = S.picks.map(u => ({ u })); for (const x of [...picks, ...S.views, ...Object.values(S.rev)]) if (S.games[x.u]) g[x.u] = S.games[x.u];
-  const D = { v: 1, st, sd, g, add, ed: S.fix.ed, ord: S.fix.ord, picks, views: S.views }; for (const k of ['lines', 'train', 'memos', 'marks', 'ignored', 'chLast', 'rev', 'pd']) D[k] = S[k];
+  const my = {}; for (const c of mySt()?.chapters || []) my[c.id] = c; const D = { v: 1, st, sd, g, add, my, ed: S.fix.ed, ord: S.fix.ord, picks, views: S.views }; for (const k of ['lines', 'train', 'memos', 'marks', 'ignored', 'chLast', 'rev', 'pd']) D[k] = S[k];
   return JSON.parse(JSON.stringify(D)); // 그 순간의 사본
 }
 function putSides(sd) { let n = 0; for (const s of S.studies) if (LID.test(s.id)) for (const c of s.chapters) { const v = sd[chKey(s, c)]; if (v && v !== c.side) { c.side = v; n++; } } return n; }
@@ -5925,6 +5997,7 @@ function unpack(M0) {
   S.picks = M.picks.map(x => x.u); const fix = { ed: M.ed, ord: M.ord, add: Object.values(M.add) }; if (!sameV(fix, S.fix)) { S.fix = fix; stale = true; }
   for (const u in M.g) if (!S.games[u] || M.g[u].f && !S.games[u].f) S.games[u] = M.g[u]; else if (M.g[u].ec) S.games[u].ec ||= M.g[u].ec;
   const keep = S.studies.filter(s => !LID.test(s.id) || s.id in M.st); if (keep.length !== S.studies.length) { S.studies = keep; stale = true; }
+  { const l = Object.values(M.my || {}).sort((a, b) => a.id < b.id ? -1 : 1), had = mySt(), m0 = Object.fromEntries((had?.chapters || []).map(c => [c.id, c])); if (!sameV(m0, M.my || {})) { const ord = (had?.chapters || []).map(c => c.id), at = c => { const i = ord.indexOf(c.id); return i < 0 ? 1e9 : i; }; l.sort((a, b) => at(a) - at(b)); if (!l.length) S.studies = S.studies.filter(s => s.id !== MY); else if (had) had.chapters = l; else S.studies.push({ id: MY, v: 4, name: '내 라인', chapters: l, at: Date.now() }); stale = true; } }
   if (putSides(M.sd)) stale = true; const had = new Set(S.studies.map(s => s.id)); CL.m.pend = Object.keys(M.st).filter(id => !had.has(id));
 }
 async function gh(path, opt = {}) {
